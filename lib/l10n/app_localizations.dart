@@ -188,6 +188,12 @@ abstract class AppLocalizations {
   /// **'Cancel'**
   String get createCancel;
 
+  /// No description provided for @createSaveError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save. Try again.'**
+  String get createSaveError;
+
   /// No description provided for @confirmTitle.
   ///
   /// In en, this message translates to:

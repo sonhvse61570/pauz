@@ -55,6 +55,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get createCancel => 'Huỷ';
 
   @override
+  String get createSaveError => 'Không thể lưu. Thử lại.';
+
+  @override
   String get confirmTitle => 'Đã lưu snapshot';
 
   @override

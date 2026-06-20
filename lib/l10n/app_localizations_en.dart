@@ -55,6 +55,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get createCancel => 'Cancel';
 
   @override
+  String get createSaveError => 'Could not save. Try again.';
+
+  @override
   String get confirmTitle => 'Snapshot saved';
 
   @override
