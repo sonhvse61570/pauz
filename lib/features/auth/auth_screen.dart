@@ -55,15 +55,14 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
                 ),
                 const SizedBox(height: 12),
               ],
+              // Sign in with Apple is deferred until an Apple Developer account
+              // exists. To re-enable: add a FilledButton (key 'auth_apple')
+              // calling ref.read(supabaseAuthProvider).signInWithApple — the
+              // wrapper method and the authContinueApple ARB key already exist.
               FilledButton(
-                key: const Key('auth_apple'),
-                onPressed: () => _run(ref.read(supabaseAuthProvider).signInWithApple),
-                child: Text(t.authContinueApple),
-              ),
-              const SizedBox(height: 12),
-              FilledButton.tonal(
                 key: const Key('auth_google'),
-                onPressed: () => _run(ref.read(supabaseAuthProvider).signInWithGoogle),
+                onPressed: () =>
+                    _run(ref.read(supabaseAuthProvider).signInWithGoogle),
                 child: Text(t.authContinueGoogle),
               ),
             ],
