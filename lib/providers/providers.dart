@@ -34,7 +34,7 @@ final deviceUserProvider = Provider<DeviceUser>((ref) {
 final snapshotRepositoryProvider = Provider<SnapshotRepository>((ref) {
   return SnapshotRepository(
     ref.watch(databaseProvider),
-    ref.watch(deviceUserProvider),
+    resolveUserId: ref.watch(currentUserIdResolverProvider),
   );
 });
 
