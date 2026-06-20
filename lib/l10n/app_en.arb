@@ -45,5 +45,15 @@
   "@timeMinutesAgo": { "placeholders": { "count": { "type": "int" } } },
   "timeHoursAgo": "{count}h ago",
   "@timeHoursAgo": { "placeholders": { "count": { "type": "int" } } },
-  "cardNextPrefix": "Next · "
+  "cardNextPrefix": "Next · ",
+  "authContinueGoogle": "Continue with Google",
+  "authContinueApple": "Continue with Apple",
+  "authTagline": "Pause the chaos.\nResume with clarity.",
+  "authError": "Sign-in failed. Please try again.",
+  "settingsSignInToSync": "Sign in to sync",
+  "settingsSignedInAs": "Signed in as {name}",
+  "@settingsSignedInAs": { "placeholders": { "name": {} } },
+  "settingsSyncOn": "Sync is on",
+  "settingsSyncOff": "Sync is off",
+  "settingsSignOut": "Sign out"
 }

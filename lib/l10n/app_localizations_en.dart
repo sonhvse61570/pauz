@@ -145,4 +145,33 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cardNextPrefix => 'Next · ';
+
+  @override
+  String get authContinueGoogle => 'Continue with Google';
+
+  @override
+  String get authContinueApple => 'Continue with Apple';
+
+  @override
+  String get authTagline => 'Pause the chaos.\nResume with clarity.';
+
+  @override
+  String get authError => 'Sign-in failed. Please try again.';
+
+  @override
+  String get settingsSignInToSync => 'Sign in to sync';
+
+  @override
+  String settingsSignedInAs(Object name) {
+    return 'Signed in as $name';
+  }
+
+  @override
+  String get settingsSyncOn => 'Sync is on';
+
+  @override
+  String get settingsSyncOff => 'Sync is off';
+
+  @override
+  String get settingsSignOut => 'Sign out';
 }
