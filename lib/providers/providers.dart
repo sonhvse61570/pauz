@@ -8,6 +8,7 @@ import '../app/env.dart';
 import '../app/router.dart';
 import '../data/local/database.dart';
 import '../data/local/device_user.dart';
+import '../data/remote/supabase_auth.dart';
 import '../data/repositories/snapshot_repository.dart';
 
 final envProvider = Provider<Env>((ref) => throw UnimplementedError('override in bootstrap'));
@@ -75,3 +76,22 @@ class LocaleNotifier extends Notifier<Locale> {
 final localeProvider = NotifierProvider<LocaleNotifier, Locale>(LocaleNotifier.new);
 
 final routerProvider = Provider<GoRouter>((ref) => buildRouter());
+
+final supabaseAuthProvider = Provider<SupabaseAuth>(
+  (ref) => SupabaseAuth(ref.watch(supabaseClientProvider)),
+);
+
+final authStateProvider = StreamProvider<User?>((ref) {
+  final auth = ref.watch(supabaseAuthProvider);
+  return auth.authStateChanges().map((s) => s.session?.user);
+});
+
+/// Resolver used by the repository to stamp writes with the active identity.
+final currentUserIdResolverProvider = Provider<Future<String> Function()>((ref) {
+  final auth = ref.watch(supabaseAuthProvider);
+  final deviceUser = ref.watch(deviceUserProvider);
+  return () => resolveCurrentUserId(
+        authUserId: auth.currentUserId,
+        deviceUser: deviceUser,
+      );
+});
