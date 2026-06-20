@@ -6,18 +6,16 @@ import '../data/remote/snapshot_remote.dart';
 
 class SyncEngine {
   SyncEngine({
-    required this._db,
-    required this._remote,
+    required AppDatabase db,
+    required SnapshotRemote remote,
     required Box<String> settingsBox,
-    int Function()? now,
-  }) : _now = now ?? (() => DateTime.now().millisecondsSinceEpoch) {
-    // settingsBox and _now are reserved for Phase 2 pull/watermark
-  }
+  })  : _db = db,
+        _remote = remote,
+        _box = settingsBox;
 
   final AppDatabase _db;
   final SnapshotRemote _remote;
-  // ignore: unused_field — used by Phase 2 pull/watermark
-  final int Function() _now;
+  final Box<String> _box;
 
   RemoteSnapshot _toRemote(Snapshot s) => RemoteSnapshot(
         id: s.id,

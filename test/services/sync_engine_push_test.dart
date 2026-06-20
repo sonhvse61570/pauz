@@ -16,7 +16,7 @@ void main() {
     box = await Hive.openBox<String>('sync_push');
     db = AppDatabase(NativeDatabase.memory());
     remote = FakeSnapshotRemote();
-    engine = SyncEngine(db: db, remote: remote, settingsBox: box, now: () => 100);
+    engine = SyncEngine(db: db, remote: remote, settingsBox: box);
   });
   tearDown(() async {
     await db.close();
