@@ -32,6 +32,10 @@ dependencies:
   # Utils
   uuid: ^4.4.0
 
+  # Remote + sync
+  supabase_flutter: ^2.8.0
+  connectivity_plus: ^7.1.1
+
 dev_dependencies:
   flutter_test:
     sdk: flutter

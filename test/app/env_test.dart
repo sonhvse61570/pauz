@@ -19,4 +19,10 @@ void main() {
   test('qc env shows a banner', () {
     expect(const Env.qc().showBanner, isTrue);
   });
+
+  test('env exposes supabase fields (empty when no dart-define)', () {
+    const env = Env.dev();
+    expect(env.supabaseUrl, isA<String>());
+    expect(env.supabaseAnonKey, isA<String>());
+  });
 }
