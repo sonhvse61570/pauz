@@ -44,6 +44,27 @@ class SnapshotConfirmScreen extends ConsumerWidget {
                 ),
                 orElse: () => const SizedBox(),
               ),
+              Container(
+                margin: const EdgeInsets.only(top: 14),
+                padding: const EdgeInsets.all(14),
+                decoration: BoxDecoration(
+                  color: AppColors.primary.withValues(alpha: 0.10),
+                  borderRadius: BorderRadius.circular(kCardRadius),
+                  border: Border.all(color: AppColors.primary.withValues(alpha: 0.25)),
+                ),
+                child: Row(
+                  children: [
+                    const Icon(Icons.lock_outline, size: 20, color: AppColors.primary),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Text(
+                        t.confirmWidgetHint,
+                        style: const TextStyle(fontSize: 12.5, color: AppColors.textSecondary, height: 1.45),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
               const Spacer(),
               FilledButton(onPressed: () => context.go('/'), child: Text(t.confirmDone)),
             ],

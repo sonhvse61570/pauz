@@ -22,6 +22,8 @@ class SnapshotRepository {
     List<SnapshotLink> links = const [],
   }) async {
     final id = _uuid.v4();
+    // Phase 2: re-stamp this userId from the device UUID to the real auth.uid()
+    // on first login before the initial sync push (see spec §4.2 / §10).
     final userId = await _deviceUser.getOrCreateId();
     final ts = _now();
     await _db.insertSnapshot(SnapshotsCompanion.insert(
