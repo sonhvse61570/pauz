@@ -1,21 +1,12 @@
-import 'package:hive/hive.dart';
-
 import '../data/local/converters.dart';
 import '../data/local/database.dart';
 import '../data/remote/snapshot_remote.dart';
 
 class SyncEngine {
-  SyncEngine({
-    required AppDatabase db,
-    required SnapshotRemote remote,
-    required Box<String> settingsBox,
-  })  : _db = db,
-        _remote = remote,
-        _box = settingsBox;
+  SyncEngine({required this._db, required this._remote});
 
   final AppDatabase _db;
   final SnapshotRemote _remote;
-  final Box<String> _box;
 
   RemoteSnapshot _toRemote(Snapshot s) => RemoteSnapshot(
         id: s.id,
