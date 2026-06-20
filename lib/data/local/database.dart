@@ -97,6 +97,11 @@ class AppDatabase extends _$AppDatabase {
       ),
     );
   }
+
+  Future<List<String>> getPendingRestampRows(String oldUserId) async {
+    final rows = await (select(snapshots)..where((t) => t.userId.equals(oldUserId))).get();
+    return rows.map((r) => r.id).toList();
+  }
 }
 
 LazyDatabase openConnection() {
