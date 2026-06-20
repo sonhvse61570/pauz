@@ -22,6 +22,15 @@
 - **Multilingual**: `intl` (6 languages)
 - **Environments**: 3 flavors (dev, qc, prod)
 
+## Current Status
+**Phase 1 (Core Loop - Offline MVP)** has been completed:
+- Core user flows (Create, View, Confirm Snapshots)
+- Timeline and Stats dashboard
+- Local-first architecture (Drift SQLite)
+- Environment flavors (dev, qc, prod)
+- Internationalization (en, vi)
+- Complete unit and widget tests for Phase 1 components
+
 ## Getting Started
 
 1. Set up your Flutter environment (using FVM is recommended).
@@ -30,7 +39,10 @@
    ```bash
    flutter pub run build_runner build --delete-conflicting-outputs
    ```
-4. Run the app: `flutter run`
+4. Run the app using the development flavor:
+   ```bash
+   flutter run -t lib/main_dev.dart --flavor dev
+   ```
 
 ## Documentation
 For more detailed information about the product decisions, user flow, data model, and development roadmap, please check the [docs/core](docs/core) directory.
