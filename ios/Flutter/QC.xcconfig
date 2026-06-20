@@ -1,0 +1,3 @@
+#include "Generated.xcconfig"
+PRODUCT_BUNDLE_IDENTIFIER = app.pauz.qc
+DISPLAY_NAME = Pauz QC
