@@ -138,4 +138,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String timeHoursAgo(int count) {
     return '$count giờ trước';
   }
+
+  @override
+  String get cardNextPrefix => 'Tiếp · ';
 }

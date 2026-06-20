@@ -139,4 +139,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String timeHoursAgo(int count) {
     return '${count}h ago';
   }
+
+  @override
+  String get cardNextPrefix => 'Next · ';
 }

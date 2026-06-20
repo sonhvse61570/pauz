@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../app/theme.dart';
 import '../../data/local/database.dart';
+import '../../l10n/app_localizations.dart';
 
 class SnapshotCard extends StatelessWidget {
   const SnapshotCard({super.key, required this.snapshot, this.onTap, this.trailing});
@@ -31,7 +32,7 @@ class SnapshotCard extends StatelessWidget {
                 const SizedBox(height: 6),
                 Row(
                   children: [
-                    const Text('Next · ', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.primary)),
+                    Text(AppLocalizations.of(context).cardNextPrefix, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.primary)),
                     Expanded(child: Text(snapshot.nextStep!, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 13, color: AppColors.textSecondary))),
                   ],
                 ),

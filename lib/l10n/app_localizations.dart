@@ -343,6 +343,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count}h ago'**
   String timeHoursAgo(int count);
+
+  /// No description provided for @cardNextPrefix.
+  ///
+  /// In en, this message translates to:
+  /// **'Next · '**
+  String get cardNextPrefix;
 }
 
 class _AppLocalizationsDelegate

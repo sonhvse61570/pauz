@@ -43,5 +43,6 @@
   "timeMinutesAgo": "{count} phút trước",
   "@timeMinutesAgo": { "placeholders": { "count": { "type": "int" } } },
   "timeHoursAgo": "{count} giờ trước",
-  "@timeHoursAgo": { "placeholders": { "count": { "type": "int" } } }
+  "@timeHoursAgo": { "placeholders": { "count": { "type": "int" } } },
+  "cardNextPrefix": "Tiếp · "
 }
