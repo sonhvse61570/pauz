@@ -14,8 +14,7 @@ Future<void> bootstrap(Env env) async {
   final settingsBox = await Hive.openBox<String>('settings');
   await Supabase.initialize(
     url: env.supabaseUrl,
-    // ignore: deprecated_member_use
-    anonKey: env.supabaseAnonKey,
+    publishableKey: env.supabaseAnonKey,
     authOptions: const FlutterAuthClientOptions(authFlowType: AuthFlowType.pkce),
   );
   runApp(
