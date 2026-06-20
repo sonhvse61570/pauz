@@ -132,3 +132,8 @@ app.*.symbols
 # FVM Version Cache
 .fvm/
 .fvmrc
+
+# Generated
+*.g.dart
+# macOS
+.DS_Store
