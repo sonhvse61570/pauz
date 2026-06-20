@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -117,7 +119,6 @@ final restampServiceProvider = Provider<RestampService>((ref) {
   return RestampService(
     db: ref.watch(databaseProvider),
     deviceUser: ref.watch(deviceUserProvider),
-    settingsBox: ref.watch(settingsBoxProvider),
   );
 });
 
@@ -127,8 +128,12 @@ final syncControllerProvider = Provider<void>((ref) {
   ref.listen<AsyncValue<User?>>(authStateProvider, (prev, next) async {
     final user = next.value;
     if (user == null) return; // loading, error, or logged out: sync idle
-    await ref.read(restampServiceProvider).restampIfNeeded(user.id);
-    await ref.read(syncEngineProvider).syncNow(user.id);
+    try {
+      await ref.read(restampServiceProvider).restampIfNeeded(user.id);
+      await ref.read(syncEngineProvider).syncNow(user.id);
+    } catch (e) {
+      log('sync failed', name: 'sync', error: e);
+    }
   }, fireImmediately: true);
 
   // Connectivity trigger: re-sync when network returns.
