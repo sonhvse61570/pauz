@@ -1,12 +1,31 @@
+// ignore_for_file: prefer_initializing_formals
+import 'package:drift/drift.dart' show Value;
+import 'package:hive/hive.dart';
 import '../data/local/converters.dart';
 import '../data/local/database.dart';
 import '../data/remote/snapshot_remote.dart';
 
+const _watermarkKey = 'sync_watermark';
+
 class SyncEngine {
-  SyncEngine({required this._db, required this._remote});
+  SyncEngine({
+    required AppDatabase db,
+    required SnapshotRemote remote,
+    required Box<String> settingsBox,
+  })  : _db = db,
+        _remote = remote,
+        _box = settingsBox;
 
   final AppDatabase _db;
   final SnapshotRemote _remote;
+  final Box<String> _box;
+
+  // ── watermark ──────────────────────────────────────────────────────────────
+
+  int get watermark => int.tryParse(_box.get(_watermarkKey) ?? '0') ?? 0;
+  set watermark(int v) => _box.put(_watermarkKey, v.toString());
+
+  // ── push ───────────────────────────────────────────────────────────────────
 
   RemoteSnapshot _toRemote(Snapshot s) => RemoteSnapshot(
         id: s.id,
@@ -41,5 +60,36 @@ class SyncEngine {
         return; // keep this and subsequent ops queued; retry later
       }
     }
+  }
+
+  // ── pull ───────────────────────────────────────────────────────────────────
+
+  SnapshotsCompanion _fromRemote(RemoteSnapshot r) => SnapshotsCompanion.insert(
+        id: r.id,
+        userId: r.userId,
+        task: r.task,
+        progress: Value(r.progress),
+        nextStep: Value(r.nextStep),
+        projectId: Value(r.projectId),
+        tags: Value(encodeTags(r.tags)),
+        links: Value(r.linksJson),
+        status: Value(r.status),
+        createdAt: r.createdAt,
+        updatedAt: r.updatedAt,
+        resumedAt: Value(r.resumedAt),
+        isSynced: const Value(true),
+      );
+
+  Future<void> pullSince(String userId) async {
+    final remotes = await _remote.fetchUpdatedSince(watermark, userId);
+    var maxSeen = watermark;
+    for (final r in remotes) {
+      final local = await _db.getSnapshotById(r.id);
+      if (remoteWins(r.updatedAt, local?.updatedAt ?? -1)) {
+        await _db.upsertSnapshotFromRemote(_fromRemote(r));
+      }
+      if (r.updatedAt > maxSeen) maxSeen = r.updatedAt;
+    }
+    watermark = maxSeen;
   }
 }

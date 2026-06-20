@@ -1,5 +1,6 @@
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hive/hive.dart';
 import 'package:pauz/data/local/database.dart';
 import 'package:pauz/data/remote/snapshot_remote.dart';
 import 'package:pauz/services/sync_engine.dart';
@@ -8,14 +9,23 @@ void main() {
   late AppDatabase db;
   late FakeSnapshotRemote remote;
   late SyncEngine engine;
+  late Box<String> box;
 
   setUp(() async {
+    Hive.init('./.dart_tool/hive_test');
+    if (Hive.isBoxOpen('sync_push')) {
+      box = Hive.box<String>('sync_push');
+      await box.clear();
+    } else {
+      box = await Hive.openBox<String>('sync_push');
+    }
     db = AppDatabase(NativeDatabase.memory());
     remote = FakeSnapshotRemote();
-    engine = SyncEngine(db: db, remote: remote);
+    engine = SyncEngine(db: db, remote: remote, settingsBox: box);
   });
   tearDown(() async {
     await db.close();
+    await box.clear();
   });
 
   Future<void> seedInsert(String id) async {
