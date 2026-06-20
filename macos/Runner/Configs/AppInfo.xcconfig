@@ -8,7 +8,7 @@
 PRODUCT_NAME = pauz
 
 // The application's bundle identifier
-PRODUCT_BUNDLE_IDENTIFIER = com.sonhoang.pauz.pauz
+PRODUCT_BUNDLE_IDENTIFIER = com.sonhoang.pauz
 
 // The copyright displayed in application information
-PRODUCT_COPYRIGHT = Copyright © 2026 com.sonhoang.pauz. All rights reserved.
+PRODUCT_COPYRIGHT = Copyright © 2026 com.sonhoang. All rights reserved.
