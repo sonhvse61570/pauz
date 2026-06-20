@@ -1,3 +1,4 @@
+import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -8,8 +9,12 @@ import '../app/env.dart';
 import '../app/router.dart';
 import '../data/local/database.dart';
 import '../data/local/device_user.dart';
+import '../data/remote/snapshot_remote.dart';
 import '../data/remote/supabase_auth.dart';
+import '../data/remote/supabase_snapshot_remote.dart';
 import '../data/repositories/snapshot_repository.dart';
+import '../services/restamp_service.dart';
+import '../services/sync_engine.dart';
 
 final envProvider = Provider<Env>((ref) => throw UnimplementedError('override in bootstrap'));
 
@@ -95,3 +100,67 @@ final currentUserIdResolverProvider = Provider<Future<String> Function()>((ref) 
         deviceUser: deviceUser,
       );
 });
+
+final snapshotRemoteProvider = Provider<SnapshotRemote>(
+  (ref) => SupabaseSnapshotRemote(ref.watch(supabaseClientProvider)),
+);
+
+final syncEngineProvider = Provider<SyncEngine>((ref) {
+  return SyncEngine(
+    db: ref.watch(databaseProvider),
+    remote: ref.watch(snapshotRemoteProvider),
+    settingsBox: ref.watch(settingsBoxProvider),
+  );
+});
+
+final restampServiceProvider = Provider<RestampService>((ref) {
+  return RestampService(
+    db: ref.watch(databaseProvider),
+    deviceUser: ref.watch(deviceUserProvider),
+    settingsBox: ref.watch(settingsBoxProvider),
+  );
+});
+
+/// Watches auth; on login re-stamps then syncs and wires connectivity/lifecycle
+/// triggers. Eager — must be activated via [ref.watch] in bootstrap.
+final syncControllerProvider = Provider<void>((ref) {
+  ref.listen<AsyncValue<User?>>(authStateProvider, (prev, next) async {
+    final user = next.value;
+    if (user == null) return; // loading, error, or logged out: sync idle
+    await ref.read(restampServiceProvider).restampIfNeeded(user.id);
+    await ref.read(syncEngineProvider).syncNow(user.id);
+  }, fireImmediately: true);
+
+  // Connectivity trigger: re-sync when network returns.
+  final connectivitySub = Connectivity().onConnectivityChanged.listen(
+    (results) async {
+      final hasConnection = results.any((r) => r != ConnectivityResult.none);
+      if (!hasConnection) return;
+      final userId = ref.read(supabaseAuthProvider).currentUserId;
+      if (userId == null) return;
+      await ref.read(syncEngineProvider).syncNow(userId);
+    },
+  );
+  ref.onDispose(connectivitySub.cancel);
+
+  // App-lifecycle trigger: re-sync on resume.
+  final observer = _SyncLifecycleObserver(onResume: () async {
+    final userId = ref.read(supabaseAuthProvider).currentUserId;
+    if (userId == null) return;
+    await ref.read(syncEngineProvider).syncNow(userId);
+  });
+  WidgetsBinding.instance.addObserver(observer);
+  ref.onDispose(() => WidgetsBinding.instance.removeObserver(observer));
+});
+
+class _SyncLifecycleObserver extends WidgetsBindingObserver {
+  _SyncLifecycleObserver({required this.onResume});
+  final Future<void> Function() onResume;
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      onResume();
+    }
+  }
+}

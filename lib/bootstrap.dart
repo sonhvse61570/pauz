@@ -34,6 +34,7 @@ class PauzApp extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    ref.watch(syncControllerProvider); // eagerly start auth listener + triggers
     final env = ref.watch(envProvider);
     final locale = ref.watch(localeProvider);
     final router = ref.watch(routerProvider);

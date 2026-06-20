@@ -80,6 +80,11 @@ class SyncEngine {
         isSynced: const Value(true),
       );
 
+  Future<void> syncNow(String userId) async {
+    await pushPending();
+    await pullSince(userId);
+  }
+
   Future<void> pullSince(String userId) async {
     final remotes = await _remote.fetchUpdatedSince(watermark, userId);
     var maxSeen = watermark;
