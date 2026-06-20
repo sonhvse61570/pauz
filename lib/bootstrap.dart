@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive_flutter/hive_flutter.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'app/env.dart';
 import 'app/theme.dart';
@@ -11,11 +12,18 @@ Future<void> bootstrap(Env env) async {
   WidgetsFlutterBinding.ensureInitialized();
   await Hive.initFlutter();
   final settingsBox = await Hive.openBox<String>('settings');
+  await Supabase.initialize(
+    url: env.supabaseUrl,
+    // ignore: deprecated_member_use
+    anonKey: env.supabaseAnonKey,
+    authOptions: const FlutterAuthClientOptions(authFlowType: AuthFlowType.pkce),
+  );
   runApp(
     ProviderScope(
       overrides: [
         envProvider.overrideWithValue(env),
         settingsBoxProvider.overrideWithValue(settingsBox),
+        supabaseClientProvider.overrideWithValue(Supabase.instance.client),
       ],
       child: const PauzApp(),
     ),
