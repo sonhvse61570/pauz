@@ -1,0 +1,67 @@
+import 'package:drift/drift.dart';
+import 'package:uuid/uuid.dart';
+
+import '../local/converters.dart';
+import '../local/database.dart';
+import '../local/device_user.dart';
+
+class SnapshotRepository {
+  SnapshotRepository(this._db, this._deviceUser, {int Function()? now})
+      : _now = now ?? (() => DateTime.now().millisecondsSinceEpoch);
+
+  final AppDatabase _db;
+  final DeviceUser _deviceUser;
+  final int Function() _now;
+  static const _uuid = Uuid();
+
+  Future<String> create({
+    required String task,
+    String? progress,
+    String? nextStep,
+    List<String> tags = const [],
+    List<SnapshotLink> links = const [],
+  }) async {
+    final id = _uuid.v4();
+    final userId = await _deviceUser.getOrCreateId();
+    final ts = _now();
+    await _db.insertSnapshot(SnapshotsCompanion.insert(
+      id: id,
+      userId: userId,
+      task: task,
+      progress: Value(progress),
+      nextStep: Value(nextStep),
+      tags: Value(encodeTags(tags)),
+      links: Value(encodeLinks(links)),
+      createdAt: ts,
+      updatedAt: ts,
+    ));
+    await _db.enqueue(SyncQueueCompanion.insert(
+      operation: 'insert',
+      syncTableName: 'snapshots',
+      rowId: id,
+      payload: '{}',
+      createdAt: ts,
+    ));
+    return id;
+  }
+
+  Future<void> markResumed(String id) async {
+    final existing = await _db.getSnapshotById(id);
+    if (existing == null) return;
+    final ts = _now();
+    await _db.updateSnapshotRow(existing
+        .copyWith(status: 'resumed', resumedAt: Value(ts), updatedAt: ts)
+        .toCompanion(true));
+    await _db.enqueue(SyncQueueCompanion.insert(
+      operation: 'update',
+      syncTableName: 'snapshots',
+      rowId: id,
+      payload: '{}',
+      createdAt: ts,
+    ));
+  }
+
+  Stream<List<Snapshot>> watchRecent() => _db.watchRecentSnapshots();
+  Stream<List<Snapshot>> watchAll() => _db.watchAllSnapshots();
+  Stream<Snapshot?> watchById(String id) => _db.watchSnapshotById(id);
+}
