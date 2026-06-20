@@ -36,13 +36,14 @@ class _State extends ConsumerState<SnapshotCreateScreen> {
   Future<void> _save(SnapshotDraft d) async {
     final messenger = ScaffoldMessenger.of(context);
     final router = GoRouter.of(context);
+    final t = AppLocalizations.of(context);
     try {
       final id = await ref.read(snapshotRepositoryProvider).create(
             task: d.task, progress: d.progress, nextStep: d.nextStep, tags: d.tags,
           );
       router.go('/snapshot/confirm?id=$id');
     } catch (_) {
-      messenger.showSnackBar(const SnackBar(content: Text('Could not save. Try again.')));
+      messenger.showSnackBar(SnackBar(content: Text(t.createSaveError)));
     }
   }
 

@@ -15,6 +15,7 @@
   "createNextStep": "Bước tiếp theo",
   "createSave": "Lưu snapshot",
   "createCancel": "Huỷ",
+  "createSaveError": "Không thể lưu. Thử lại.",
   "confirmTitle": "Đã lưu snapshot",
   "confirmSubtitle": "Xong rồi. Quay lại là tiếp tục được ngay.",
   "confirmTask": "Công việc",

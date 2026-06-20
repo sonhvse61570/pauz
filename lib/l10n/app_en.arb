@@ -15,6 +15,7 @@
   "createNextStep": "Next step",
   "createSave": "Save snapshot",
   "createCancel": "Cancel",
+  "createSaveError": "Could not save. Try again.",
   "confirmTitle": "Snapshot saved",
   "confirmSubtitle": "You're good to go. Resume the moment you sit back down.",
   "confirmTask": "Task",
