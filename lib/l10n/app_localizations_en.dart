@@ -1,0 +1,142 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for English (`en`).
+class AppLocalizationsEn extends AppLocalizations {
+  AppLocalizationsEn([String locale = 'en']) : super(locale);
+
+  @override
+  String get appTitle => 'Pauz';
+
+  @override
+  String get homeGreetingEvening => 'Good evening';
+
+  @override
+  String get homeFocusToday => 'Focus today';
+
+  @override
+  String get homeInterrupted => 'Interrupted';
+
+  @override
+  String get homeRecent => 'Recent';
+
+  @override
+  String get homeSeeAll => 'See all';
+
+  @override
+  String get homeSnapshotNow => 'Snapshot now';
+
+  @override
+  String get homeEmpty =>
+      'No snapshots yet. Capture your first one before you step away.';
+
+  @override
+  String get createTitle => 'New snapshot';
+
+  @override
+  String get createSubtitle => 'Capture your context before you step away.';
+
+  @override
+  String get createTask => 'What are you working on?';
+
+  @override
+  String get createProgress => 'Where did you get to?';
+
+  @override
+  String get createNextStep => 'Next step';
+
+  @override
+  String get createSave => 'Save snapshot';
+
+  @override
+  String get createCancel => 'Cancel';
+
+  @override
+  String get confirmTitle => 'Snapshot saved';
+
+  @override
+  String get confirmSubtitle =>
+      'You\'re good to go. Resume the moment you sit back down.';
+
+  @override
+  String get confirmTask => 'Task';
+
+  @override
+  String get confirmGotTo => 'Got to';
+
+  @override
+  String get confirmNextStep => 'Next step';
+
+  @override
+  String get confirmWidgetHint =>
+      'Add the Pauz widget to your Lock Screen to resume in one glance.';
+
+  @override
+  String get confirmDone => 'Done';
+
+  @override
+  String get resumeWhereLeftOff => 'Where you left off';
+
+  @override
+  String get resumeNextStep => 'Next step';
+
+  @override
+  String get resumeStart => 'Start working';
+
+  @override
+  String resumePausedAgo(Object time) {
+    return 'Paused $time';
+  }
+
+  @override
+  String get resumeNotFound => 'Snapshot not found';
+
+  @override
+  String get resumeBackHome => 'Back to home';
+
+  @override
+  String get timelineTitle => 'Timeline';
+
+  @override
+  String get timelineToday => 'Today';
+
+  @override
+  String get timelineYesterday => 'Yesterday';
+
+  @override
+  String get timelineAllTags => 'All';
+
+  @override
+  String get timelineEmpty => 'Nothing here yet.';
+
+  @override
+  String get navHome => 'Home';
+
+  @override
+  String get navTimeline => 'Timeline';
+
+  @override
+  String get navStats => 'Stats';
+
+  @override
+  String get navSettings => 'Settings';
+
+  @override
+  String get comingSoon => 'Coming soon';
+
+  @override
+  String get timeJustNow => 'just now';
+
+  @override
+  String timeMinutesAgo(int count) {
+    return '$count min ago';
+  }
+
+  @override
+  String timeHoursAgo(int count) {
+    return '${count}h ago';
+  }
+}

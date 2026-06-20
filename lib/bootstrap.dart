@@ -2,27 +2,31 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'app/env.dart';
+import 'app/router.dart';
+import 'app/theme.dart';
+import 'l10n/app_localizations.dart';
 
-/// Shared entry used by every flavor. The full app widget is wired in Task 5.
 Future<void> bootstrap(Env env) async {
   WidgetsFlutterBinding.ensureInitialized();
-  runApp(
-    ProviderScope(
-      child: _BootstrapApp(env: env),
-    ),
-  );
+  runApp(ProviderScope(child: PauzApp(env: env)));
 }
 
-/// Temporary root until the router + MaterialApp land in Task 5.
-class _BootstrapApp extends StatelessWidget {
-  const _BootstrapApp({required this.env});
+class PauzApp extends StatelessWidget {
+  const PauzApp({super.key, required this.env});
   final Env env;
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    return MaterialApp.router(
       title: env.appName,
-      home: Scaffold(body: Center(child: Text(env.appName))),
+      debugShowCheckedModeBanner: env.showBanner,
+      theme: lightTheme,
+      darkTheme: darkTheme,
+      themeMode: ThemeMode.system,
+      locale: const Locale('en'),
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      routerConfig: buildRouter(),
     );
   }
 }

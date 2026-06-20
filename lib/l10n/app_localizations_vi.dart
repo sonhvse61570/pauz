@@ -1,0 +1,141 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Vietnamese (`vi`).
+class AppLocalizationsVi extends AppLocalizations {
+  AppLocalizationsVi([String locale = 'vi']) : super(locale);
+
+  @override
+  String get appTitle => 'Pauz';
+
+  @override
+  String get homeGreetingEvening => 'Chào buổi tối';
+
+  @override
+  String get homeFocusToday => 'Tập trung hôm nay';
+
+  @override
+  String get homeInterrupted => 'Bị ngắt';
+
+  @override
+  String get homeRecent => 'Gần đây';
+
+  @override
+  String get homeSeeAll => 'Xem tất cả';
+
+  @override
+  String get homeSnapshotNow => 'Snapshot ngay';
+
+  @override
+  String get homeEmpty =>
+      'Chưa có snapshot nào. Ghi lại cái đầu tiên trước khi bạn rời đi.';
+
+  @override
+  String get createTitle => 'Snapshot mới';
+
+  @override
+  String get createSubtitle => 'Ghi lại ngữ cảnh trước khi bạn rời đi.';
+
+  @override
+  String get createTask => 'Bạn đang làm gì?';
+
+  @override
+  String get createProgress => 'Đến đâu rồi?';
+
+  @override
+  String get createNextStep => 'Bước tiếp theo';
+
+  @override
+  String get createSave => 'Lưu snapshot';
+
+  @override
+  String get createCancel => 'Huỷ';
+
+  @override
+  String get confirmTitle => 'Đã lưu snapshot';
+
+  @override
+  String get confirmSubtitle => 'Xong rồi. Quay lại là tiếp tục được ngay.';
+
+  @override
+  String get confirmTask => 'Công việc';
+
+  @override
+  String get confirmGotTo => 'Đã đến';
+
+  @override
+  String get confirmNextStep => 'Bước tiếp theo';
+
+  @override
+  String get confirmWidgetHint =>
+      'Thêm widget Pauz vào Màn hình khoá để tiếp tục chỉ trong một cái nhìn.';
+
+  @override
+  String get confirmDone => 'Xong';
+
+  @override
+  String get resumeWhereLeftOff => 'Bạn đang dừng ở đâu';
+
+  @override
+  String get resumeNextStep => 'Bước tiếp theo';
+
+  @override
+  String get resumeStart => 'Bắt đầu làm việc';
+
+  @override
+  String resumePausedAgo(Object time) {
+    return 'Đã tạm dừng $time';
+  }
+
+  @override
+  String get resumeNotFound => 'Không tìm thấy snapshot';
+
+  @override
+  String get resumeBackHome => 'Về trang chủ';
+
+  @override
+  String get timelineTitle => 'Dòng thời gian';
+
+  @override
+  String get timelineToday => 'Hôm nay';
+
+  @override
+  String get timelineYesterday => 'Hôm qua';
+
+  @override
+  String get timelineAllTags => 'Tất cả';
+
+  @override
+  String get timelineEmpty => 'Chưa có gì ở đây.';
+
+  @override
+  String get navHome => 'Trang chủ';
+
+  @override
+  String get navTimeline => 'Dòng thời gian';
+
+  @override
+  String get navStats => 'Thống kê';
+
+  @override
+  String get navSettings => 'Cài đặt';
+
+  @override
+  String get comingSoon => 'Sắp ra mắt';
+
+  @override
+  String get timeJustNow => 'vừa xong';
+
+  @override
+  String timeMinutesAgo(int count) {
+    return '$count phút trước';
+  }
+
+  @override
+  String timeHoursAgo(int count) {
+    return '$count giờ trước';
+  }
+}
