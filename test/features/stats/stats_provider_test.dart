@@ -31,8 +31,6 @@ void main() {
       ],
     );
     addTearDown(container.dispose);
-    // Drive the stream to its first value.
-    container.read(allSnapshotsProvider);
     container.read(statsPeriodProvider.notifier).set(StatsPeriod.all);
 
     final stats = container.read(statsProvider);
