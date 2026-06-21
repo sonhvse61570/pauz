@@ -27,8 +27,10 @@ void main() {
     await tester.pump();
 
     // Sanity: directionality resolved to RTL for he.
-    expect(Directionality.of(tester.element(find.byType(OnboardingScreen))),
-        TextDirection.rtl);
+    expect(
+      Directionality.of(tester.element(find.byType(OnboardingScreen))),
+      TextDirection.rtl,
+    );
 
     await expectLater(
       find.byType(OnboardingScreen),

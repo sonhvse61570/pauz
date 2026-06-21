@@ -26,10 +26,7 @@ GoRouter buildRouter({bool Function()? isOnboardingDone}) {
       return null;
     },
     routes: [
-      GoRoute(
-        path: '/onboarding',
-        builder: (c, s) => const OnboardingScreen(),
-      ),
+      GoRoute(path: '/onboarding', builder: (c, s) => const OnboardingScreen()),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navShell) =>
             _ScaffoldWithNav(shell: navShell),

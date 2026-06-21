@@ -41,7 +41,7 @@ dependencies:
   flutter_local_notifications: ^18.0.1
   timezone: ^0.9.4
   posthog_flutter: ^5.28.0
-  sentry_flutter: ^8.14.2
+  sentry_flutter: ^9.0.0
 
 dev_dependencies:
   flutter_test:

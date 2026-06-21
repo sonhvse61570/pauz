@@ -379,9 +379,7 @@ final aiSummaryServiceProvider = Provider<AiSummaryService>((ref) {
         body: {'date': date, 'locale': locale},
       );
       final data = res.data;
-      return data is Map
-          ? data.cast<String, dynamic>()
-          : <String, dynamic>{};
+      return data is Map ? data.cast<String, dynamic>() : <String, dynamic>{};
     },
   );
 });

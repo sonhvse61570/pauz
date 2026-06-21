@@ -33,11 +33,11 @@ void main() {
   GoRouter router() => GoRouter(
     initialLocation: '/onboarding',
     routes: [
-      GoRoute(path: '/', builder: (c, s) => const Scaffold(body: Text('home'))),
       GoRoute(
-        path: '/onboarding',
-        builder: (c, s) => const OnboardingScreen(),
+        path: '/',
+        builder: (c, s) => const Scaffold(body: Text('home')),
       ),
+      GoRoute(path: '/onboarding', builder: (c, s) => const OnboardingScreen()),
     ],
   );
 

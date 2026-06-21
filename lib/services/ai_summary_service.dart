@@ -57,9 +57,7 @@ class AiSummaryService {
     final key = _key(day, locale);
     final cached = cache.get(key);
     if (cached != null) {
-      return AiSummary.fromJson(
-        jsonDecode(cached) as Map<String, dynamic>,
-      );
+      return AiSummary.fromJson(jsonDecode(cached) as Map<String, dynamic>);
     }
     final result = await invoke(ReminderPolicy.dateKey(day), locale);
     final summary = AiSummary.fromJson(result);

@@ -19,8 +19,11 @@ void main() {
     expect(s.isDone(), isTrue);
   });
 
-  test('markDone persists across new service instances on the same box', () async {
-    await OnboardingService(box).markDone();
-    expect(OnboardingService(box).isDone(), isTrue);
-  });
+  test(
+    'markDone persists across new service instances on the same box',
+    () async {
+      await OnboardingService(box).markDone();
+      expect(OnboardingService(box).isDone(), isTrue);
+    },
+  );
 }

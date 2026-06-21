@@ -26,32 +26,30 @@ Future<void> bootstrap(Env env) async {
   if (env.posthogApiKey.isNotEmpty) {
     final config = PostHogConfig(env.posthogApiKey)
       ..host = env.posthogHost
-      ..captureApplicationLifecycleEvents = false; // we emit app_opened ourselves
+      ..captureApplicationLifecycleEvents =
+          false; // we emit app_opened ourselves
     await Posthog().setup(config);
   }
 
   Widget app() => ProviderScope(
-        overrides: [
-          envProvider.overrideWithValue(env),
-          settingsBoxProvider.overrideWithValue(settingsBox),
-          supabaseClientProvider.overrideWithValue(Supabase.instance.client),
-        ],
-        child: const PauzApp(),
-      );
+    overrides: [
+      envProvider.overrideWithValue(env),
+      settingsBoxProvider.overrideWithValue(settingsBox),
+      supabaseClientProvider.overrideWithValue(Supabase.instance.client),
+    ],
+    child: const PauzApp(),
+  );
 
   if (env.sentryDsn.isEmpty) {
     runApp(app());
     return;
   }
 
-  await SentryFlutter.init(
-    (options) {
-      options.dsn = env.sentryDsn;
-      options.environment = env.flavor.name;
-      options.tracesSampleRate = env.isProd ? 0.2 : 1.0;
-    },
-    appRunner: () => runApp(app()),
-  );
+  await SentryFlutter.init((options) {
+    options.dsn = env.sentryDsn;
+    options.environment = env.flavor.name;
+    options.tracesSampleRate = env.isProd ? 0.2 : 1.0;
+  }, appRunner: () => runApp(app()));
 }
 
 class PauzApp extends ConsumerWidget {

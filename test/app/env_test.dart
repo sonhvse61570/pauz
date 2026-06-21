@@ -32,12 +32,15 @@ void main() {
     expect(const Env.prod().appGroupId, 'group.app.pauz');
   });
 
-  test('env exposes analytics + monitoring fields (empty when no dart-define)', () {
-    const env = Env.dev();
-    expect(env.posthogApiKey, isA<String>());
-    expect(env.posthogHost, isNotEmpty); // has a default host
-    expect(env.sentryDsn, isA<String>());
-  });
+  test(
+    'env exposes analytics + monitoring fields (empty when no dart-define)',
+    () {
+      const env = Env.dev();
+      expect(env.posthogApiKey, isA<String>());
+      expect(env.posthogHost, isNotEmpty); // has a default host
+      expect(env.sentryDsn, isA<String>());
+    },
+  );
 
   test('isProd is true only for the prod flavor', () {
     expect(const Env.prod().isProd, isTrue);

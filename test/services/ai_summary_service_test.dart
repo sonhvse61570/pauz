@@ -17,7 +17,11 @@ void main() {
       cache: box,
       invoke: (date, locale) async {
         calls++;
-        return {'summary': 'Good focus today.', 'focusTime': 90, 'interruptCount': 3};
+        return {
+          'summary': 'Good focus today.',
+          'focusTime': 90,
+          'interruptCount': 3,
+        };
       },
     );
 
@@ -50,8 +54,11 @@ void main() {
   test('separate cache entries per locale', () async {
     final service = AiSummaryService(
       cache: box,
-      invoke: (date, locale) async =>
-          {'summary': 'sum-$locale', 'focusTime': 1, 'interruptCount': 1},
+      invoke: (date, locale) async => {
+        'summary': 'sum-$locale',
+        'focusTime': 1,
+        'interruptCount': 1,
+      },
     );
 
     final en = await service.forDay(DateTime(2026, 6, 21), 'en');
