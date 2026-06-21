@@ -2,6 +2,7 @@ import 'dart:developer';
 
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hive_flutter/hive_flutter.dart';
@@ -15,6 +16,10 @@ import '../data/remote/snapshot_remote.dart';
 import '../data/remote/supabase_auth.dart';
 import '../data/remote/supabase_snapshot_remote.dart';
 import '../data/repositories/snapshot_repository.dart';
+import '../l10n/app_localizations.dart';
+import '../services/fln_reminder_notifier.dart';
+import '../services/reminder_notifier.dart';
+import '../services/reminder_service.dart';
 import '../services/restamp_service.dart';
 import '../services/sync_engine.dart';
 
@@ -178,6 +183,75 @@ class _SyncLifecycleObserver extends WidgetsBindingObserver {
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) {
       onResume();
+    }
+  }
+}
+
+final reminderNotifierProvider = Provider<ReminderNotifier>(
+  (ref) => FlnReminderNotifier(FlutterLocalNotificationsPlugin()),
+);
+
+final reminderServiceProvider = Provider<ReminderService>((ref) {
+  return ReminderService(
+    notifier: ref.watch(reminderNotifierProvider),
+    box: ref.watch(settingsBoxProvider),
+  );
+});
+
+/// Reactive view of the reminders-enabled flag for the Settings switch.
+class ReminderEnabledNotifier extends Notifier<bool> {
+  @override
+  bool build() => ref.watch(reminderServiceProvider).isEnabled;
+
+  Future<void> set(bool value) async {
+    await ref.read(reminderServiceProvider).setEnabled(value);
+    state = value;
+  }
+}
+
+final reminderEnabledProvider =
+    NotifierProvider<ReminderEnabledNotifier, bool>(ReminderEnabledNotifier.new);
+
+/// Eager — initializes notifications, routes taps, requests permission on first
+/// launch when enabled, and schedules interrupt reminders on app pause.
+/// Activate via [ref.watch] in bootstrap (like [syncControllerProvider]).
+final reminderControllerProvider = Provider<void>((ref) {
+  final notifier = ref.watch(reminderNotifierProvider);
+  final service = ref.watch(reminderServiceProvider);
+
+  if (notifier is FlnReminderNotifier) {
+    notifier.onTap = (payload) => ref.read(routerProvider).go(payload);
+    notifier.init();
+  }
+  if (service.isEnabled) {
+    Future.microtask(notifier.requestPermission);
+  }
+
+  final observer = _ReminderLifecycleObserver(
+    onPaused: (activeForeground) async {
+      final l = await AppLocalizations.delegate.load(ref.read(localeProvider));
+      await service.onAppPaused(
+        activeForeground: activeForeground,
+        title: l.reminderTitle,
+        body: l.reminderBody,
+      );
+    },
+  );
+  WidgetsBinding.instance.addObserver(observer);
+  ref.onDispose(() => WidgetsBinding.instance.removeObserver(observer));
+});
+
+class _ReminderLifecycleObserver extends WidgetsBindingObserver {
+  _ReminderLifecycleObserver({required this.onPaused});
+  final Future<void> Function(Duration activeForeground) onPaused;
+  DateTime _resumedAt = DateTime.now();
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      _resumedAt = DateTime.now();
+    } else if (state == AppLifecycleState.paused) {
+      onPaused(DateTime.now().difference(_resumedAt));
     }
   }
 }
