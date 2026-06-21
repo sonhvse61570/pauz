@@ -4,6 +4,8 @@ import 'package:go_router/go_router.dart';
 import '../features/auth/auth_screen.dart';
 import '../features/projects/projects_screen.dart';
 import '../features/home/home_screen.dart';
+import '../features/onboarding/onboarding_screen.dart';
+import '../features/settings/language_screen.dart';
 import '../features/settings/settings_screen.dart';
 import '../features/snapshot/snapshot_confirm_screen.dart';
 import '../features/snapshot/snapshot_create_screen.dart';
@@ -12,10 +14,19 @@ import '../features/stats/stats_screen.dart';
 import '../features/timeline/timeline_screen.dart';
 import '../l10n/app_localizations.dart';
 
-GoRouter buildRouter() {
+GoRouter buildRouter({bool Function()? isOnboardingDone}) {
   return GoRouter(
     initialLocation: '/',
+    redirect: (context, state) {
+      if (isOnboardingDone == null) return null; // gate disabled (e.g. tests)
+      final done = isOnboardingDone();
+      final atOnboarding = state.matchedLocation == '/onboarding';
+      if (!done && !atOnboarding) return '/onboarding';
+      if (done && atOnboarding) return '/';
+      return null;
+    },
     routes: [
+      GoRoute(path: '/onboarding', builder: (c, s) => const OnboardingScreen()),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navShell) =>
             _ScaffoldWithNav(shell: navShell),
@@ -48,6 +59,7 @@ GoRouter buildRouter() {
       ),
       GoRoute(path: '/auth', builder: (c, s) => const AuthScreen()),
       GoRoute(path: '/projects', builder: (c, s) => const ProjectsScreen()),
+      GoRoute(path: '/language', builder: (c, s) => const LanguageScreen()),
       GoRoute(
         path: '/snapshot/create',
         builder: (c, s) => const SnapshotCreateScreen(),

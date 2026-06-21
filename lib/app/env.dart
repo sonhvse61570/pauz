@@ -12,6 +12,9 @@ class Env {
     required this.supabaseUrl,
     required this.supabaseAnonKey,
     required this.appGroupId,
+    required this.posthogApiKey,
+    required this.posthogHost,
+    required this.sentryDsn,
   });
 
   const Env.dev()
@@ -20,7 +23,13 @@ class Env {
       bannerColor = const Color(0xFFB7472A),
       supabaseUrl = const String.fromEnvironment('SUPABASE_URL_SHARED'),
       supabaseAnonKey = const String.fromEnvironment('SUPABASE_KEY_SHARED'),
-      appGroupId = 'group.app.pauz.dev';
+      appGroupId = 'group.app.pauz.dev',
+      posthogApiKey = const String.fromEnvironment('POSTHOG_KEY_SHARED'),
+      posthogHost = const String.fromEnvironment(
+        'POSTHOG_HOST',
+        defaultValue: 'https://us.i.posthog.com',
+      ),
+      sentryDsn = const String.fromEnvironment('SENTRY_DSN_SHARED');
 
   const Env.qc()
     : flavor = Flavor.qc,
@@ -28,7 +37,13 @@ class Env {
       bannerColor = const Color(0xFF1D9E75),
       supabaseUrl = const String.fromEnvironment('SUPABASE_URL_SHARED'),
       supabaseAnonKey = const String.fromEnvironment('SUPABASE_KEY_SHARED'),
-      appGroupId = 'group.app.pauz.qc';
+      appGroupId = 'group.app.pauz.qc',
+      posthogApiKey = const String.fromEnvironment('POSTHOG_KEY_SHARED'),
+      posthogHost = const String.fromEnvironment(
+        'POSTHOG_HOST',
+        defaultValue: 'https://us.i.posthog.com',
+      ),
+      sentryDsn = const String.fromEnvironment('SENTRY_DSN_SHARED');
 
   const Env.prod()
     : flavor = Flavor.prod,
@@ -36,7 +51,13 @@ class Env {
       bannerColor = const Color(0xFF534AB7),
       supabaseUrl = const String.fromEnvironment('SUPABASE_URL_PROD'),
       supabaseAnonKey = const String.fromEnvironment('SUPABASE_KEY_PROD'),
-      appGroupId = 'group.app.pauz';
+      appGroupId = 'group.app.pauz',
+      posthogApiKey = const String.fromEnvironment('POSTHOG_KEY_PROD'),
+      posthogHost = const String.fromEnvironment(
+        'POSTHOG_HOST',
+        defaultValue: 'https://us.i.posthog.com',
+      ),
+      sentryDsn = const String.fromEnvironment('SENTRY_DSN_PROD');
 
   final Flavor flavor;
   final String appName;
@@ -44,6 +65,10 @@ class Env {
   final String supabaseUrl;
   final String supabaseAnonKey;
   final String appGroupId;
+  final String posthogApiKey;
+  final String posthogHost;
+  final String sentryDsn;
 
   bool get showBanner => flavor != Flavor.prod;
+  bool get isProd => flavor == Flavor.prod;
 }

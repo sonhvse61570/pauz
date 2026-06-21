@@ -6,7 +6,11 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/intl.dart' as intl;
 
 import 'app_localizations_en.dart';
+import 'app_localizations_es.dart';
+import 'app_localizations_he.dart';
+import 'app_localizations_ja.dart';
 import 'app_localizations_vi.dart';
+import 'app_localizations_zh.dart';
 
 // ignore_for_file: type=lint
 
@@ -95,7 +99,11 @@ abstract class AppLocalizations {
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
     Locale('en'),
+    Locale('es'),
+    Locale('he'),
+    Locale('ja'),
     Locale('vi'),
+    Locale('zh'),
   ];
 
   /// No description provided for @appTitle.
@@ -577,6 +585,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Filter by project'**
   String get filterByProject;
+
+  /// No description provided for @onbSlide1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause the chaos.'**
+  String get onbSlide1Title;
+
+  /// No description provided for @onbSlide1Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Getting interrupted costs you ~23 minutes to refocus. Pauz saves your place so you don\'t lose it.'**
+  String get onbSlide1Body;
+
+  /// No description provided for @onbSlide2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Capture in 30 seconds.'**
+  String get onbSlide2Title;
+
+  /// No description provided for @onbSlide2Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Three quick fields — what you\'re doing, where you got to, the next step. That\'s your snapshot.'**
+  String get onbSlide2Body;
+
+  /// No description provided for @onbSlide3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume with clarity.'**
+  String get onbSlide3Title;
+
+  /// No description provided for @onbSlide3Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the Lock Screen widget and you\'re back in flow in under five seconds.'**
+  String get onbSlide3Body;
+
+  /// No description provided for @onbPermTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay on track'**
+  String get onbPermTitle;
+
+  /// No description provided for @onbPermBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A gentle nudge after an interruption helps you come back. We send at most two a day — never spammy.'**
+  String get onbPermBody;
+
+  /// No description provided for @onbEnableReminders.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable reminders'**
+  String get onbEnableReminders;
+
+  /// No description provided for @onbMaybeLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Maybe later'**
+  String get onbMaybeLater;
+
+  /// No description provided for @onbNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get onbNext;
+
+  /// No description provided for @onbGetStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Get started'**
+  String get onbGetStarted;
+
+  /// No description provided for @onbSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get onbSkip;
+
+  /// No description provided for @settingsLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get settingsLanguage;
+
+  /// No description provided for @languageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get languageTitle;
+
+  /// No description provided for @statsAiSummaryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Today’s summary'**
+  String get statsAiSummaryTitle;
 }
 
 class _AppLocalizationsDelegate
@@ -589,8 +693,14 @@ class _AppLocalizationsDelegate
   }
 
   @override
-  bool isSupported(Locale locale) =>
-      <String>['en', 'vi'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>[
+    'en',
+    'es',
+    'he',
+    'ja',
+    'vi',
+    'zh',
+  ].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
@@ -601,8 +711,16 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
   switch (locale.languageCode) {
     case 'en':
       return AppLocalizationsEn();
+    case 'es':
+      return AppLocalizationsEs();
+    case 'he':
+      return AppLocalizationsHe();
+    case 'ja':
+      return AppLocalizationsJa();
     case 'vi':
       return AppLocalizationsVi();
+    case 'zh':
+      return AppLocalizationsZh();
   }
 
   throw FlutterError(

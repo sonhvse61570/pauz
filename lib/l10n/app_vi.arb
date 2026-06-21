@@ -83,5 +83,21 @@
   "projectDeleteConfirm": "Xoá dự án này? Các snapshot vẫn giữ lại, không thuộc dự án nào.",
   "projectNone": "Không có dự án",
   "snapshotProject": "Dự án",
-  "filterByProject": "Lọc theo dự án"
+  "filterByProject": "Lọc theo dự án",
+  "onbSlide1Title": "Tạm dừng sự hỗn loạn.",
+  "onbSlide1Body": "Mỗi lần bị ngắt quãng tốn khoảng 23 phút để lấy lại tập trung. Pauz giữ lại mạch làm việc cho bạn.",
+  "onbSlide2Title": "Lưu lại trong 30 giây.",
+  "onbSlide2Body": "Ba trường nhanh gọn — đang làm gì, đến đâu, bước tiếp theo. Đó là snapshot của bạn.",
+  "onbSlide3Title": "Quay lại rõ ràng.",
+  "onbSlide3Body": "Chạm widget trên màn hình khoá và trở lại mạch làm việc trong chưa đầy năm giây.",
+  "onbPermTitle": "Giữ đúng nhịp",
+  "onbPermBody": "Một lời nhắc nhẹ nhàng sau khi bị gián đoạn giúp bạn quay lại. Tối đa hai lần mỗi ngày — không làm phiền.",
+  "onbEnableReminders": "Bật nhắc nhở",
+  "onbMaybeLater": "Để sau",
+  "onbNext": "Tiếp tục",
+  "onbGetStarted": "Bắt đầu",
+  "onbSkip": "Bỏ qua",
+  "settingsLanguage": "Ngôn ngữ",
+  "languageTitle": "Ngôn ngữ",
+  "statsAiSummaryTitle": "Tóm tắt hôm nay"
 }

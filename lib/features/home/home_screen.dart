@@ -58,7 +58,7 @@ class HomeScreen extends ConsumerWidget {
             ),
             const SizedBox(height: 18),
             FilledButton.icon(
-              onPressed: () => context.go('/snapshot/create'),
+              onPressed: () => context.push('/snapshot/create'),
               icon: const Icon(Icons.pause),
               label: Text(t.homeSnapshotNow),
             ),
@@ -95,7 +95,7 @@ class HomeScreen extends ConsumerWidget {
                               s.createdAt,
                               nowMillis: now.millisecondsSinceEpoch,
                             ),
-                            onTap: () => context.go('/snapshot/${s.id}'),
+                            onTap: () => context.push('/snapshot/${s.id}'),
                           ),
                       ],
                     ),
