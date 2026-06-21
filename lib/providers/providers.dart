@@ -14,9 +14,12 @@ import '../app/env.dart';
 import '../app/router.dart';
 import '../data/local/database.dart';
 import '../data/local/device_user.dart';
+import '../data/remote/project_remote.dart';
 import '../data/remote/snapshot_remote.dart';
 import '../data/remote/supabase_auth.dart';
+import '../data/remote/supabase_project_remote.dart';
 import '../data/remote/supabase_snapshot_remote.dart';
+import '../data/repositories/project_repository.dart';
 import '../data/repositories/snapshot_repository.dart';
 import '../features/stats/period_stats.dart';
 import '../l10n/app_localizations.dart';
@@ -129,10 +132,36 @@ final snapshotRemoteProvider = Provider<SnapshotRemote>(
   (ref) => SupabaseSnapshotRemote(ref.watch(supabaseClientProvider)),
 );
 
+final projectRemoteProvider = Provider<ProjectRemote>(
+  (ref) => SupabaseProjectRemote(ref.watch(supabaseClientProvider)),
+);
+
+final projectRepositoryProvider = Provider<ProjectRepository>((ref) {
+  return ProjectRepository(
+    ref.watch(databaseProvider),
+    resolveUserId: ref.watch(currentUserIdResolverProvider),
+  );
+});
+
+final projectsProvider = StreamProvider.autoDispose<List<Project>>(
+  (ref) => ref.watch(projectRepositoryProvider).watchAll(),
+);
+
+class ProjectFilterNotifier extends Notifier<String?> {
+  @override
+  String? build() => null;
+  void set(String? id) => state = id;
+}
+
+final projectFilterProvider = NotifierProvider<ProjectFilterNotifier, String?>(
+  ProjectFilterNotifier.new,
+);
+
 final syncEngineProvider = Provider<SyncEngine>((ref) {
   return SyncEngine(
     db: ref.watch(databaseProvider),
     remote: ref.watch(snapshotRemoteProvider),
+    projectRemote: ref.watch(projectRemoteProvider),
     settingsBox: ref.watch(settingsBoxProvider),
   );
 });

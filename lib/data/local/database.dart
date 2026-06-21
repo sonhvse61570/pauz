@@ -35,12 +35,33 @@ class SyncQueue extends Table {
   IntColumn get createdAt => integer()();
 }
 
-@DriftDatabase(tables: [Snapshots, SyncQueue])
+class Projects extends Table {
+  TextColumn get id => text()();
+  TextColumn get userId => text()();
+  TextColumn get name => text()();
+  TextColumn get color => text().withDefault(const Constant('#534AB7'))();
+  IntColumn get createdAt => integer()();
+  IntColumn get updatedAt => integer()();
+  BoolColumn get isSynced => boolean().withDefault(const Constant(false))();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+@DriftDatabase(tables: [Snapshots, SyncQueue, Projects])
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
+
+  @override
+  MigrationStrategy get migration => MigrationStrategy(
+    onCreate: (m) => m.createAll(),
+    onUpgrade: (m, from, to) async {
+      if (from < 2) await m.createTable(projects);
+    },
+  );
 
   Stream<List<Snapshot>> watchRecentSnapshots({int limit = 20}) {
     return (select(snapshots)
@@ -103,6 +124,46 @@ class AppDatabase extends _$AppDatabase {
     final rows = await (select(
       snapshots,
     )..where((t) => t.userId.equals(oldUserId))).get();
+    return rows.map((r) => r.id).toList();
+  }
+
+  Stream<List<Project>> watchProjects() =>
+      (select(projects)..orderBy([(t) => OrderingTerm.asc(t.name)])).watch();
+
+  Future<Project?> getProjectById(String id) =>
+      (select(projects)..where((t) => t.id.equals(id))).getSingleOrNull();
+
+  Future<void> insertProject(ProjectsCompanion c) => into(projects).insert(c);
+
+  Future<void> updateProjectRow(ProjectsCompanion c) =>
+      update(projects).replace(c);
+
+  Future<void> deleteProjectRow(String id) =>
+      (delete(projects)..where((t) => t.id.equals(id))).go();
+
+  Future<void> upsertProjectFromRemote(ProjectsCompanion c) =>
+      into(projects).insertOnConflictUpdate(c);
+
+  Future<void> markProjectSynced(String id) =>
+      (update(projects)..where((t) => t.id.equals(id))).write(
+        const ProjectsCompanion(isSynced: Value(true)),
+      );
+
+  /// Nulls [projectId] on its snapshots (bump updatedAt, mark unsynced) and
+  /// returns the affected snapshot ids so the caller can enqueue their sync.
+  Future<List<String>> clearSnapshotsProject(String projectId, int now) async {
+    final rows = await (select(
+      snapshots,
+    )..where((t) => t.projectId.equals(projectId))).get();
+    await (update(
+      snapshots,
+    )..where((t) => t.projectId.equals(projectId))).write(
+      SnapshotsCompanion(
+        projectId: const Value(null),
+        updatedAt: Value(now),
+        isSynced: const Value(false),
+      ),
+    );
     return rows.map((r) => r.id).toList();
   }
 }

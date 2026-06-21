@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../data/local/converters.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../../providers/providers.dart';
 import 'tag_picker.dart';
 
 class SnapshotDraft {
@@ -10,31 +12,34 @@ class SnapshotDraft {
     this.nextStep,
     this.tags = const [],
     this.links = const [],
+    this.projectId,
   });
   final String task;
   final String? progress;
   final String? nextStep;
   final List<String> tags;
   final List<SnapshotLink> links;
+  final String? projectId;
 }
 
 const _tagOptions = ['iOS', 'Android', 'Backend', 'Design', 'P1'];
 
-class SnapshotForm extends StatefulWidget {
+class SnapshotForm extends ConsumerStatefulWidget {
   const SnapshotForm({super.key, required this.onSave});
   final void Function(SnapshotDraft) onSave;
 
   @override
-  State<SnapshotForm> createState() => _SnapshotFormState();
+  ConsumerState<SnapshotForm> createState() => _SnapshotFormState();
 }
 
-class _SnapshotFormState extends State<SnapshotForm> {
+class _SnapshotFormState extends ConsumerState<SnapshotForm> {
   final _task = TextEditingController();
   final _progress = TextEditingController();
   final _next = TextEditingController();
   final _selected = <String>{};
   final _linkRows =
       <({TextEditingController label, TextEditingController url})>[];
+  String? _projectId;
 
   @override
   void initState() {
@@ -87,6 +92,7 @@ class _SnapshotFormState extends State<SnapshotForm> {
         nextStep: _next.text.trim().isEmpty ? null : _next.text.trim(),
         tags: _selected.toList(),
         links: links,
+        projectId: _projectId,
       ),
     );
   }
@@ -129,6 +135,25 @@ class _SnapshotFormState extends State<SnapshotForm> {
                 : _selected.add(tag),
           ),
         ),
+        const SizedBox(height: 16),
+        _Label(t.snapshotProject),
+        ref
+            .watch(projectsProvider)
+            .maybeWhen(
+              data: (list) => DropdownButton<String?>(
+                key: const Key('project_dropdown'),
+                isExpanded: true,
+                value: _projectId,
+                hint: Text(t.projectNone),
+                items: [
+                  DropdownMenuItem(value: null, child: Text(t.projectNone)),
+                  for (final p in list)
+                    DropdownMenuItem(value: p.id, child: Text(p.name)),
+                ],
+                onChanged: (v) => setState(() => _projectId = v),
+              ),
+              orElse: () => const SizedBox.shrink(),
+            ),
         const SizedBox(height: 16),
         _Label(t.createLinks),
         for (var i = 0; i < _linkRows.length; i++)

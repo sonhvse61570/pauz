@@ -40,3 +40,32 @@ jobs:
 
       - name: Test
         run: flutter test
+
+  build-android:
+    name: Android build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.44.2
+          channel: stable
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      # Compiles the Android app (debug, dev flavor) so gradle/AGP/desugaring
+      # build breaks are caught on PRs — not at release-tag time. No Supabase
+      # secrets needed: Env falls back to empty String.fromEnvironment values.
+      - name: Build dev APK (debug)
+        run: flutter build apk --debug --flavor dev -t lib/main_dev.dart
