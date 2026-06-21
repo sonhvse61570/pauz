@@ -26,6 +26,7 @@ import '../l10n/app_localizations.dart';
 import '../features/widget/current_context.dart';
 import '../services/analytics.dart';
 import '../services/fln_reminder_notifier.dart';
+import '../services/onboarding_service.dart';
 import '../services/home_widget_gateway.dart';
 import '../services/reminder_notifier.dart';
 import '../services/reminder_service.dart';
@@ -62,6 +63,10 @@ final settingsBoxProvider = Provider<Box<String>>((ref) {
 final deviceUserProvider = Provider<DeviceUser>((ref) {
   return DeviceUser(ref.watch(settingsBoxProvider));
 });
+
+final onboardingServiceProvider = Provider<OnboardingService>(
+  (ref) => OnboardingService(ref.watch(settingsBoxProvider)),
+);
 
 final snapshotRepositoryProvider = Provider<SnapshotRepository>((ref) {
   return SnapshotRepository(
