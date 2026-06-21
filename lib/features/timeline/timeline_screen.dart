@@ -29,6 +29,8 @@ class TimelineScreen extends ConsumerWidget {
     final t = AppLocalizations.of(context);
     final all = ref.watch(allSnapshotsProvider);
     final tag = ref.watch(tagFilterProvider);
+    final projectId = ref.watch(projectFilterProvider);
+    final projects = ref.watch(projectsProvider).value ?? [];
     final now = DateTime.now();
 
     return Scaffold(
@@ -39,10 +41,57 @@ class TimelineScreen extends ConsumerWidget {
         data: (list) {
           final tags = {for (final s in list) ...decodeTags(s.tags)}.toList()
             ..sort();
-          final filtered = filterByTag(list, tag);
+          // Apply project filter first, then tag filter.
+          final projectFiltered = projectId == null
+              ? list
+              : [
+                  for (final s in list)
+                    if (s.projectId == projectId) s,
+                ];
+          final filtered = filterByTag(projectFiltered, tag);
           final groups = groupByDay(filtered, now: now);
           return Column(
             children: [
+              if (projects.isNotEmpty)
+                SizedBox(
+                  height: 52,
+                  child: ListView(
+                    scrollDirection: Axis.horizontal,
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.only(right: 8),
+                        child: FilterChip(
+                          label: Text(t.timelineAllTags),
+                          selected: projectId == null,
+                          onSelected: (_) => ref
+                              .read(projectFilterProvider.notifier)
+                              .set(null),
+                        ),
+                      ),
+                      for (final p in projects)
+                        Padding(
+                          padding: const EdgeInsets.only(right: 8),
+                          child: FilterChip(
+                            avatar: CircleAvatar(
+                              backgroundColor: Color(
+                                int.parse(
+                                  'FF${p.color.replaceFirst('#', '')}',
+                                  radix: 16,
+                                ),
+                              ),
+                              radius: 7,
+                            ),
+                            label: Text(p.name),
+                            selected: projectId == p.id,
+                            onSelected: (_) => ref
+                                .read(projectFilterProvider.notifier)
+                                .set(projectId == p.id ? null : p.id),
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
               if (tags.isNotEmpty)
                 SizedBox(
                   height: 52,
