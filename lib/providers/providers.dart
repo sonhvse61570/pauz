@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:developer';
 
 import 'package:connectivity_plus/connectivity_plus.dart';
@@ -221,8 +222,12 @@ final reminderControllerProvider = Provider<void>((ref) {
   final service = ref.watch(reminderServiceProvider);
 
   if (notifier is FlnReminderNotifier) {
-    notifier.onTap = (payload) => ref.read(routerProvider).go(payload);
-    notifier.init();
+    notifier.onTap = (payload) {
+      WidgetsBinding.instance.addPostFrameCallback(
+        (_) => ref.read(routerProvider).go(payload),
+      );
+    };
+    unawaited(notifier.init());
   }
   if (service.isEnabled) {
     Future.microtask(notifier.requestPermission);
