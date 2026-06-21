@@ -1,3 +1,4 @@
 #include "Generated.xcconfig"
 PRODUCT_BUNDLE_IDENTIFIER = app.pauz
 DISPLAY_NAME = Pauz
+APP_GROUP_ID = group.$(PRODUCT_BUNDLE_IDENTIFIER)
