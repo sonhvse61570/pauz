@@ -96,5 +96,7 @@
   "onbMaybeLater": "Maybe later",
   "onbNext": "Next",
   "onbGetStarted": "Get started",
-  "onbSkip": "Skip"
+  "onbSkip": "Skip",
+  "settingsLanguage": "Language",
+  "languageTitle": "Language"
 }

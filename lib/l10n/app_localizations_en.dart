@@ -304,4 +304,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get onbSkip => 'Skip';
+
+  @override
+  String get settingsLanguage => 'Language';
+
+  @override
+  String get languageTitle => 'Language';
 }

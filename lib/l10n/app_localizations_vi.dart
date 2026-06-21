@@ -304,4 +304,10 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get onbSkip => 'Bỏ qua';
+
+  @override
+  String get settingsLanguage => 'Ngôn ngữ';
+
+  @override
+  String get languageTitle => 'Ngôn ngữ';
 }

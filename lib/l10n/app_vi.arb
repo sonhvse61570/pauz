@@ -96,5 +96,7 @@
   "onbMaybeLater": "Để sau",
   "onbNext": "Tiếp tục",
   "onbGetStarted": "Bắt đầu",
-  "onbSkip": "Bỏ qua"
+  "onbSkip": "Bỏ qua",
+  "settingsLanguage": "Ngôn ngữ",
+  "languageTitle": "Ngôn ngữ"
 }
