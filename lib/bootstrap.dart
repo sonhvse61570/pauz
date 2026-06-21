@@ -9,6 +9,7 @@ import 'app/env.dart';
 import 'app/theme.dart';
 import 'l10n/app_localizations.dart';
 import 'providers/providers.dart';
+import 'shared/widgets/flavor_banner.dart';
 
 Future<void> bootstrap(Env env) async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -70,7 +71,7 @@ class PauzApp extends ConsumerWidget {
     }
     return MaterialApp.router(
       title: env.appName,
-      debugShowCheckedModeBanner: env.showBanner,
+      debugShowCheckedModeBanner: false,
       theme: lightTheme,
       darkTheme: darkTheme,
       themeMode: ThemeMode.system,
@@ -78,6 +79,8 @@ class PauzApp extends ConsumerWidget {
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       routerConfig: router,
+      builder: (context, child) =>
+          FlavorBanner(env: env, child: child ?? const SizedBox.shrink()),
     );
   }
 }
