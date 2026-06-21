@@ -19,7 +19,8 @@ class TodayStats {
         avgInterrupt: Duration.zero,
       );
     }
-    final sorted = [...todays]..sort((a, b) => a.createdAt.compareTo(b.createdAt));
+    final sorted = [...todays]
+      ..sort((a, b) => a.createdAt.compareTo(b.createdAt));
 
     // Focus time: sum of gaps between consecutive snapshots in the day.
     var focusMs = 0;

@@ -29,30 +29,71 @@ void main() {
   });
 
   test('pull inserts new remote rows and advances watermark', () async {
-    await remote.upsert(const RemoteSnapshot(
-        id: 'r1', userId: 'u', task: 'remote', tags: [], linksJson: '[]',
-        status: 'active', createdAt: 1, updatedAt: 50));
+    await remote.upsert(
+      const RemoteSnapshot(
+        id: 'r1',
+        userId: 'u',
+        task: 'remote',
+        tags: [],
+        linksJson: '[]',
+        status: 'active',
+        createdAt: 1,
+        updatedAt: 50,
+      ),
+    );
     await engine.pullSince('u');
     expect((await db.getSnapshotById('r1'))!.task, 'remote');
     expect(engine.watermark, 50);
   });
 
   test('pull respects last-write-wins (older remote ignored)', () async {
-    await db.insertSnapshot(SnapshotsCompanion.insert(
-        id: 'r2', userId: 'u', task: 'local-new', createdAt: 1, updatedAt: 80));
-    await remote.upsert(const RemoteSnapshot(
-        id: 'r2', userId: 'u', task: 'remote-old', tags: [], linksJson: '[]',
-        status: 'active', createdAt: 1, updatedAt: 30));
+    await db.insertSnapshot(
+      SnapshotsCompanion.insert(
+        id: 'r2',
+        userId: 'u',
+        task: 'local-new',
+        createdAt: 1,
+        updatedAt: 80,
+      ),
+    );
+    await remote.upsert(
+      const RemoteSnapshot(
+        id: 'r2',
+        userId: 'u',
+        task: 'remote-old',
+        tags: [],
+        linksJson: '[]',
+        status: 'active',
+        createdAt: 1,
+        updatedAt: 30,
+      ),
+    );
     await engine.pullSince('u');
     expect((await db.getSnapshotById('r2'))!.task, 'local-new');
   });
 
   test('pull applies newer remote over older local', () async {
-    await db.insertSnapshot(SnapshotsCompanion.insert(
-        id: 'r3', userId: 'u', task: 'local-old', createdAt: 1, updatedAt: 10));
-    await remote.upsert(const RemoteSnapshot(
-        id: 'r3', userId: 'u', task: 'remote-new', tags: [], linksJson: '[]',
-        status: 'active', createdAt: 1, updatedAt: 90));
+    await db.insertSnapshot(
+      SnapshotsCompanion.insert(
+        id: 'r3',
+        userId: 'u',
+        task: 'local-old',
+        createdAt: 1,
+        updatedAt: 10,
+      ),
+    );
+    await remote.upsert(
+      const RemoteSnapshot(
+        id: 'r3',
+        userId: 'u',
+        task: 'remote-new',
+        tags: [],
+        linksJson: '[]',
+        status: 'active',
+        createdAt: 1,
+        updatedAt: 90,
+      ),
+    );
     await engine.pullSince('u');
     expect((await db.getSnapshotById('r3'))!.task, 'remote-new');
   });

@@ -37,7 +37,8 @@ class TimelineScreen extends ConsumerWidget {
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (_, _) => Center(child: Text(t.timelineEmpty)),
         data: (list) {
-          final tags = {for (final s in list) ...decodeTags(s.tags)}.toList()..sort();
+          final tags = {for (final s in list) ...decodeTags(s.tags)}.toList()
+            ..sort();
           final filtered = filterByTag(list, tag);
           final groups = groupByDay(filtered, now: now);
           return Column(

@@ -29,11 +29,24 @@ void main() {
   });
 
   Future<void> seedInsert(String id) async {
-    await db.insertSnapshot(SnapshotsCompanion.insert(
-      id: id, userId: 'u', task: 'T', createdAt: 1, updatedAt: 1));
-    await db.enqueue(SyncQueueCompanion.insert(
-      operation: 'insert', syncTableName: 'snapshots', rowId: id,
-      payload: '{}', createdAt: 1));
+    await db.insertSnapshot(
+      SnapshotsCompanion.insert(
+        id: id,
+        userId: 'u',
+        task: 'T',
+        createdAt: 1,
+        updatedAt: 1,
+      ),
+    );
+    await db.enqueue(
+      SyncQueueCompanion.insert(
+        operation: 'insert',
+        syncTableName: 'snapshots',
+        rowId: id,
+        payload: '{}',
+        createdAt: 1,
+      ),
+    );
   }
 
   test('pushPending upserts queued snapshots and clears the queue', () async {

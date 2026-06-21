@@ -31,7 +31,10 @@ class RemoteSnapshot {
 abstract class SnapshotRemote {
   Future<void> upsert(RemoteSnapshot s);
   Future<void> deleteById(String id);
-  Future<List<RemoteSnapshot>> fetchUpdatedSince(int sinceMillis, String userId);
+  Future<List<RemoteSnapshot>> fetchUpdatedSince(
+    int sinceMillis,
+    String userId,
+  );
 }
 
 /// Last-write-wins: remote replaces local only when strictly newer.
@@ -56,7 +59,10 @@ class FakeSnapshotRemote implements SnapshotRemote {
   }
 
   @override
-  Future<List<RemoteSnapshot>> fetchUpdatedSince(int sinceMillis, String userId) async {
+  Future<List<RemoteSnapshot>> fetchUpdatedSince(
+    int sinceMillis,
+    String userId,
+  ) async {
     return store.values
         .where((s) => s.userId == userId && s.updatedAt > sinceMillis)
         .toList();

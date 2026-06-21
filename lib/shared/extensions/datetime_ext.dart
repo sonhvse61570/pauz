@@ -1,6 +1,10 @@
 import '../../l10n/app_localizations.dart';
 
-String relativeTime(AppLocalizations t, int createdAtMillis, {required int nowMillis}) {
+String relativeTime(
+  AppLocalizations t,
+  int createdAtMillis, {
+  required int nowMillis,
+}) {
   final diffMin = ((nowMillis - createdAtMillis) / 60000).floor();
   if (diffMin < 1) return t.timeJustNow;
   if (diffMin < 60) return t.timeMinutesAgo(diffMin);

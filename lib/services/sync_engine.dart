@@ -12,9 +12,9 @@ class SyncEngine {
     required AppDatabase db,
     required SnapshotRemote remote,
     required Box<String> settingsBox,
-  })  : _db = db,
-        _remote = remote,
-        _box = settingsBox;
+  }) : _db = db,
+       _remote = remote,
+       _box = settingsBox;
 
   final AppDatabase _db;
   final SnapshotRemote _remote;
@@ -28,19 +28,19 @@ class SyncEngine {
   // ── push ───────────────────────────────────────────────────────────────────
 
   RemoteSnapshot _toRemote(Snapshot s) => RemoteSnapshot(
-        id: s.id,
-        userId: s.userId,
-        task: s.task,
-        progress: s.progress,
-        nextStep: s.nextStep,
-        projectId: s.projectId,
-        tags: decodeTags(s.tags),
-        linksJson: s.links,
-        status: s.status,
-        createdAt: s.createdAt,
-        updatedAt: s.updatedAt,
-        resumedAt: s.resumedAt,
-      );
+    id: s.id,
+    userId: s.userId,
+    task: s.task,
+    progress: s.progress,
+    nextStep: s.nextStep,
+    projectId: s.projectId,
+    tags: decodeTags(s.tags),
+    linksJson: s.links,
+    status: s.status,
+    createdAt: s.createdAt,
+    updatedAt: s.updatedAt,
+    resumedAt: s.resumedAt,
+  );
 
   /// Drains the sync queue oldest-first. Stops on the first failure so order
   /// is preserved and the failed op is retried on the next trigger.
@@ -65,20 +65,20 @@ class SyncEngine {
   // ── pull ───────────────────────────────────────────────────────────────────
 
   SnapshotsCompanion _fromRemote(RemoteSnapshot r) => SnapshotsCompanion.insert(
-        id: r.id,
-        userId: r.userId,
-        task: r.task,
-        progress: Value(r.progress),
-        nextStep: Value(r.nextStep),
-        projectId: Value(r.projectId),
-        tags: Value(encodeTags(r.tags)),
-        links: Value(r.linksJson),
-        status: Value(r.status),
-        createdAt: r.createdAt,
-        updatedAt: r.updatedAt,
-        resumedAt: Value(r.resumedAt),
-        isSynced: const Value(true),
-      );
+    id: r.id,
+    userId: r.userId,
+    task: r.task,
+    progress: Value(r.progress),
+    nextStep: Value(r.nextStep),
+    projectId: Value(r.projectId),
+    tags: Value(encodeTags(r.tags)),
+    links: Value(r.linksJson),
+    status: Value(r.status),
+    createdAt: r.createdAt,
+    updatedAt: r.updatedAt,
+    resumedAt: Value(r.resumedAt),
+    isSynced: const Value(true),
+  );
 
   Future<void> syncNow(String userId) async {
     await pushPending();

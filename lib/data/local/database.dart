@@ -50,19 +50,19 @@ class AppDatabase extends _$AppDatabase {
   }
 
   Stream<List<Snapshot>> watchAllSnapshots() {
-    return (select(snapshots)
-          ..orderBy([(t) => OrderingTerm.desc(t.createdAt)]))
-        .watch();
+    return (select(
+      snapshots,
+    )..orderBy([(t) => OrderingTerm.desc(t.createdAt)])).watch();
   }
 
   Stream<Snapshot?> watchSnapshotById(String id) {
-    return (select(snapshots)..where((t) => t.id.equals(id)))
-        .watchSingleOrNull();
+    return (select(
+      snapshots,
+    )..where((t) => t.id.equals(id))).watchSingleOrNull();
   }
 
   Future<Snapshot?> getSnapshotById(String id) {
-    return (select(snapshots)..where((t) => t.id.equals(id)))
-        .getSingleOrNull();
+    return (select(snapshots)..where((t) => t.id.equals(id))).getSingleOrNull();
   }
 
   Future<void> insertSnapshot(SnapshotsCompanion c) =>
@@ -81,8 +81,9 @@ class AppDatabase extends _$AppDatabase {
       (delete(syncQueue)..where((t) => t.id.equals(id))).go();
 
   Future<void> markSnapshotSynced(String id) {
-    return (update(snapshots)..where((t) => t.id.equals(id)))
-        .write(const SnapshotsCompanion(isSynced: Value(true)));
+    return (update(snapshots)..where((t) => t.id.equals(id))).write(
+      const SnapshotsCompanion(isSynced: Value(true)),
+    );
   }
 
   Future<void> upsertSnapshotFromRemote(SnapshotsCompanion c) =>
@@ -99,7 +100,9 @@ class AppDatabase extends _$AppDatabase {
   }
 
   Future<List<String>> getPendingRestampRows(String oldUserId) async {
-    final rows = await (select(snapshots)..where((t) => t.userId.equals(oldUserId))).get();
+    final rows = await (select(
+      snapshots,
+    )..where((t) => t.userId.equals(oldUserId))).get();
     return rows.map((r) => r.id).toList();
   }
 }

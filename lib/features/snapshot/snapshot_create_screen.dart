@@ -38,8 +38,13 @@ class _State extends ConsumerState<SnapshotCreateScreen> {
     final router = GoRouter.of(context);
     final t = AppLocalizations.of(context);
     try {
-      final id = await ref.read(snapshotRepositoryProvider).create(
-            task: d.task, progress: d.progress, nextStep: d.nextStep, tags: d.tags,
+      final id = await ref
+          .read(snapshotRepositoryProvider)
+          .create(
+            task: d.task,
+            progress: d.progress,
+            nextStep: d.nextStep,
+            tags: d.tags,
           );
       router.go('/snapshot/confirm?id=$id');
     } catch (_) {
@@ -52,14 +57,21 @@ class _State extends ConsumerState<SnapshotCreateScreen> {
     final t = AppLocalizations.of(context);
     return Scaffold(
       appBar: AppBar(
-        leading: TextButton(onPressed: () => context.pop(), child: Text(t.createCancel)),
+        leading: TextButton(
+          onPressed: () => context.pop(),
+          child: Text(t.createCancel),
+        ),
         leadingWidth: 88,
         title: Text(t.createTitle),
         actions: [
           Padding(
             padding: const EdgeInsets.only(right: 16),
             child: Chip(
-              avatar: const Icon(Icons.timer_outlined, size: 16, color: AppColors.primary),
+              avatar: const Icon(
+                Icons.timer_outlined,
+                size: 16,
+                color: AppColors.primary,
+              ),
               label: Text('0:${_remaining.toString().padLeft(2, '0')}'),
             ),
           ),

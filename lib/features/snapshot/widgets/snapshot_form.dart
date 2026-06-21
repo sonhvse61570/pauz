@@ -3,7 +3,12 @@ import '../../../l10n/app_localizations.dart';
 import 'tag_picker.dart';
 
 class SnapshotDraft {
-  const SnapshotDraft({required this.task, this.progress, this.nextStep, this.tags = const []});
+  const SnapshotDraft({
+    required this.task,
+    this.progress,
+    this.nextStep,
+    this.tags = const [],
+  });
   final String task;
   final String? progress;
   final String? nextStep;
@@ -43,12 +48,14 @@ class _SnapshotFormState extends State<SnapshotForm> {
   bool get _canSave => _task.text.trim().isNotEmpty;
 
   void _save() {
-    widget.onSave(SnapshotDraft(
-      task: _task.text.trim(),
-      progress: _progress.text.trim().isEmpty ? null : _progress.text.trim(),
-      nextStep: _next.text.trim().isEmpty ? null : _next.text.trim(),
-      tags: _selected.toList(),
-    ));
+    widget.onSave(
+      SnapshotDraft(
+        task: _task.text.trim(),
+        progress: _progress.text.trim().isEmpty ? null : _progress.text.trim(),
+        nextStep: _next.text.trim().isEmpty ? null : _next.text.trim(),
+        tags: _selected.toList(),
+      ),
+    );
   }
 
   @override
@@ -58,17 +65,43 @@ class _SnapshotFormState extends State<SnapshotForm> {
       padding: const EdgeInsets.all(22),
       children: [
         _Label(t.createTask),
-        TextField(key: const Key('field_task'), controller: _task, decoration: const InputDecoration(border: OutlineInputBorder())),
+        TextField(
+          key: const Key('field_task'),
+          controller: _task,
+          decoration: const InputDecoration(border: OutlineInputBorder()),
+        ),
         const SizedBox(height: 16),
         _Label(t.createProgress),
-        TextField(key: const Key('field_progress'), controller: _progress, maxLines: 2, decoration: const InputDecoration(border: OutlineInputBorder())),
+        TextField(
+          key: const Key('field_progress'),
+          controller: _progress,
+          maxLines: 2,
+          decoration: const InputDecoration(border: OutlineInputBorder()),
+        ),
         const SizedBox(height: 16),
         _Label(t.createNextStep),
-        TextField(key: const Key('field_next'), controller: _next, maxLines: 2, decoration: const InputDecoration(border: OutlineInputBorder())),
+        TextField(
+          key: const Key('field_next'),
+          controller: _next,
+          maxLines: 2,
+          decoration: const InputDecoration(border: OutlineInputBorder()),
+        ),
         const SizedBox(height: 16),
-        TagPicker(options: _tagOptions, selected: _selected, onToggle: (tag) => setState(() => _selected.contains(tag) ? _selected.remove(tag) : _selected.add(tag))),
+        TagPicker(
+          options: _tagOptions,
+          selected: _selected,
+          onToggle: (tag) => setState(
+            () => _selected.contains(tag)
+                ? _selected.remove(tag)
+                : _selected.add(tag),
+          ),
+        ),
         const SizedBox(height: 24),
-        FilledButton(key: const Key('save_snapshot'), onPressed: _canSave ? _save : null, child: Text(t.createSave)),
+        FilledButton(
+          key: const Key('save_snapshot'),
+          onPressed: _canSave ? _save : null,
+          child: Text(t.createSave),
+        ),
       ],
     );
   }
@@ -79,7 +112,10 @@ class _Label extends StatelessWidget {
   final String text;
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.only(bottom: 8),
-        child: Text(text, style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w500)),
-      );
+    padding: const EdgeInsets.only(bottom: 8),
+    child: Text(
+      text,
+      style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w500),
+    ),
+  );
 }

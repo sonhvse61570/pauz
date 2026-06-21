@@ -15,23 +15,36 @@ GoRouter buildRouter() {
     initialLocation: '/',
     routes: [
       StatefulShellRoute.indexedStack(
-        builder: (context, state, navShell) => _ScaffoldWithNav(shell: navShell),
+        builder: (context, state, navShell) =>
+            _ScaffoldWithNav(shell: navShell),
         branches: [
-          StatefulShellBranch(routes: [
-            GoRoute(path: '/', builder: (c, s) => const HomeScreen()),
-          ]),
-          StatefulShellBranch(routes: [
-            GoRoute(path: '/timeline', builder: (c, s) => const TimelineScreen()),
-          ]),
-          StatefulShellBranch(routes: [
-            GoRoute(
-              path: '/stats',
-              builder: (c, s) => const _ComingSoonScreen(),
-            ),
-          ]),
-          StatefulShellBranch(routes: [
-            GoRoute(path: '/settings', builder: (c, s) => const SettingsScreen()),
-          ]),
+          StatefulShellBranch(
+            routes: [GoRoute(path: '/', builder: (c, s) => const HomeScreen())],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/timeline',
+                builder: (c, s) => const TimelineScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/stats',
+                builder: (c, s) => const _ComingSoonScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/settings',
+                builder: (c, s) => const SettingsScreen(),
+              ),
+            ],
+          ),
         ],
       ),
       GoRoute(path: '/auth', builder: (c, s) => const AuthScreen()),
@@ -41,7 +54,8 @@ GoRouter buildRouter() {
       ),
       GoRoute(
         path: '/snapshot/confirm',
-        builder: (c, s) => SnapshotConfirmScreen(id: s.uri.queryParameters['id'] ?? ''),
+        builder: (c, s) =>
+            SnapshotConfirmScreen(id: s.uri.queryParameters['id'] ?? ''),
       ),
       GoRoute(
         path: '/snapshot/:id',
@@ -65,10 +79,22 @@ class _ScaffoldWithNav extends StatelessWidget {
         onDestinationSelected: (i) =>
             shell.goBranch(i, initialLocation: i == shell.currentIndex),
         destinations: [
-          NavigationDestination(icon: const Icon(Icons.home_outlined), label: t.navHome),
-          NavigationDestination(icon: const Icon(Icons.view_agenda_outlined), label: t.navTimeline),
-          NavigationDestination(icon: const Icon(Icons.bar_chart_outlined), label: t.navStats),
-          NavigationDestination(icon: const Icon(Icons.tune_outlined), label: t.navSettings),
+          NavigationDestination(
+            icon: const Icon(Icons.home_outlined),
+            label: t.navHome,
+          ),
+          NavigationDestination(
+            icon: const Icon(Icons.view_agenda_outlined),
+            label: t.navTimeline,
+          ),
+          NavigationDestination(
+            icon: const Icon(Icons.bar_chart_outlined),
+            label: t.navStats,
+          ),
+          NavigationDestination(
+            icon: const Icon(Icons.tune_outlined),
+            label: t.navSettings,
+          ),
         ],
       ),
     );
@@ -79,6 +105,8 @@ class _ComingSoonScreen extends StatelessWidget {
   const _ComingSoonScreen();
   @override
   Widget build(BuildContext context) {
-    return Scaffold(body: Center(child: Text(AppLocalizations.of(context).comingSoon)));
+    return Scaffold(
+      body: Center(child: Text(AppLocalizations.of(context).comingSoon)),
+    );
   }
 }

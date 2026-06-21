@@ -10,7 +10,9 @@ void main() {
   test('returns auth id when logged in', () async {
     final box = await Hive.openBox<String>('settings_id');
     final id = await resolveCurrentUserId(
-      authUserId: 'auth-123', deviceUser: DeviceUser(box));
+      authUserId: 'auth-123',
+      deviceUser: DeviceUser(box),
+    );
     expect(id, 'auth-123');
   });
 

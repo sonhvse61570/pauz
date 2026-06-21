@@ -15,7 +15,9 @@ Future<void> bootstrap(Env env) async {
   await Supabase.initialize(
     url: env.supabaseUrl,
     publishableKey: env.supabaseAnonKey,
-    authOptions: const FlutterAuthClientOptions(authFlowType: AuthFlowType.pkce),
+    authOptions: const FlutterAuthClientOptions(
+      authFlowType: AuthFlowType.pkce,
+    ),
   );
   runApp(
     ProviderScope(

@@ -3,11 +3,17 @@ import 'package:pauz/data/local/database.dart';
 import 'package:pauz/features/stats/today_stats.dart';
 
 Snapshot snap(String id, int created, {int? resumed}) => Snapshot(
-      id: id, userId: 'u', task: 't', tags: '[]', links: '[]',
-      status: resumed == null ? 'active' : 'resumed',
-      createdAt: created, updatedAt: created, resumedAt: resumed,
-      isSynced: false,
-    );
+  id: id,
+  userId: 'u',
+  task: 't',
+  tags: '[]',
+  links: '[]',
+  status: resumed == null ? 'active' : 'resumed',
+  createdAt: created,
+  updatedAt: created,
+  resumedAt: resumed,
+  isSynced: false,
+);
 
 void main() {
   test('empty list yields zeroes', () {

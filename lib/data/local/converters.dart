@@ -25,8 +25,9 @@ List<String> decodeTags(String json) {
   }
 }
 
-String encodeLinks(List<SnapshotLink> links) =>
-    jsonEncode([for (final l in links) {'label': l.label, 'url': l.url}]);
+String encodeLinks(List<SnapshotLink> links) => jsonEncode([
+  for (final l in links) {'label': l.label, 'url': l.url},
+]);
 
 List<SnapshotLink> decodeLinks(String json) {
   try {
@@ -35,7 +36,10 @@ List<SnapshotLink> decodeLinks(String json) {
     return [
       for (final item in decoded)
         if (item is Map && item['label'] is String && item['url'] is String)
-          SnapshotLink(label: item['label'] as String, url: item['url'] as String),
+          SnapshotLink(
+            label: item['label'] as String,
+            url: item['url'] as String,
+          ),
     ];
   } catch (_) {
     return [];

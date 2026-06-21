@@ -14,7 +14,11 @@ void main() {
     final box = await Hive.openBox<String>('settings_repo');
     db = AppDatabase(NativeDatabase.memory());
     final device = DeviceUser(box);
-    repo = SnapshotRepository(db, resolveUserId: device.getOrCreateId, now: () => 5000);
+    repo = SnapshotRepository(
+      db,
+      resolveUserId: device.getOrCreateId,
+      now: () => 5000,
+    );
   });
   tearDown(() async {
     await db.close();
@@ -51,7 +55,11 @@ void main() {
   });
 
   test('create stamps the resolved (auth) user id', () async {
-    final r = SnapshotRepository(db, resolveUserId: () async => 'auth-x', now: () => 7000);
+    final r = SnapshotRepository(
+      db,
+      resolveUserId: () async => 'auth-x',
+      now: () => 7000,
+    );
     final id = await r.create(task: 'T');
     final row = await db.getSnapshotById(id);
     expect(row!.userId, 'auth-x');

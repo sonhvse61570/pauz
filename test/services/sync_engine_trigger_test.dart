@@ -30,15 +30,26 @@ void main() {
   });
 
   test('syncNow pushes local then pulls remote', () async {
-    await db.insertSnapshot(SnapshotsCompanion.insert(
-        id: 'local', userId: 'u', task: 'L', createdAt: 1, updatedAt: 1));
-    await db.enqueue(SyncQueueCompanion.insert(
+    await db.insertSnapshot(
+      SnapshotsCompanion.insert(
+        id: 'local',
+        userId: 'u',
+        task: 'L',
+        createdAt: 1,
+        updatedAt: 1,
+      ),
+    );
+    await db.enqueue(
+      SyncQueueCompanion.insert(
         operation: 'insert',
         syncTableName: 'snapshots',
         rowId: 'local',
         payload: '{}',
-        createdAt: 1));
-    await remote.upsert(const RemoteSnapshot(
+        createdAt: 1,
+      ),
+    );
+    await remote.upsert(
+      const RemoteSnapshot(
         id: 'remote',
         userId: 'u',
         task: 'R',
@@ -46,7 +57,9 @@ void main() {
         linksJson: '[]',
         status: 'active',
         createdAt: 1,
-        updatedAt: 5));
+        updatedAt: 5,
+      ),
+    );
 
     await engine.syncNow('u');
 

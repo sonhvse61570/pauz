@@ -18,7 +18,9 @@ import '../data/repositories/snapshot_repository.dart';
 import '../services/restamp_service.dart';
 import '../services/sync_engine.dart';
 
-final envProvider = Provider<Env>((ref) => throw UnimplementedError('override in bootstrap'));
+final envProvider = Provider<Env>(
+  (ref) => throw UnimplementedError('override in bootstrap'),
+);
 
 final supabaseClientProvider = Provider<SupabaseClient>(
   (ref) => throw UnimplementedError('override in bootstrap'),
@@ -45,7 +47,9 @@ final snapshotRepositoryProvider = Provider<SnapshotRepository>((ref) {
   );
 });
 
-final recentSnapshotsProvider = StreamProvider.autoDispose<List<Snapshot>>((ref) {
+final recentSnapshotsProvider = StreamProvider.autoDispose<List<Snapshot>>((
+  ref,
+) {
   return ref.watch(snapshotRepositoryProvider).watchRecent();
 });
 
@@ -53,10 +57,10 @@ final allSnapshotsProvider = StreamProvider.autoDispose<List<Snapshot>>((ref) {
   return ref.watch(snapshotRepositoryProvider).watchAll();
 });
 
-final snapshotByIdProvider =
-    StreamProvider.autoDispose.family<Snapshot?, String>((ref, id) {
-  return ref.watch(snapshotRepositoryProvider).watchById(id);
-});
+final snapshotByIdProvider = StreamProvider.autoDispose
+    .family<Snapshot?, String>((ref, id) {
+      return ref.watch(snapshotRepositoryProvider).watchById(id);
+    });
 
 class TagFilterNotifier extends Notifier<String?> {
   @override
@@ -64,7 +68,9 @@ class TagFilterNotifier extends Notifier<String?> {
   void setTag(String? tag) => state = tag;
 }
 
-final tagFilterProvider = NotifierProvider<TagFilterNotifier, String?>(TagFilterNotifier.new);
+final tagFilterProvider = NotifierProvider<TagFilterNotifier, String?>(
+  TagFilterNotifier.new,
+);
 
 class LocaleNotifier extends Notifier<Locale> {
   static const _key = 'locale';
@@ -80,7 +86,9 @@ class LocaleNotifier extends Notifier<Locale> {
   }
 }
 
-final localeProvider = NotifierProvider<LocaleNotifier, Locale>(LocaleNotifier.new);
+final localeProvider = NotifierProvider<LocaleNotifier, Locale>(
+  LocaleNotifier.new,
+);
 
 final routerProvider = Provider<GoRouter>((ref) => buildRouter());
 
@@ -94,13 +102,15 @@ final authStateProvider = StreamProvider<User?>((ref) {
 });
 
 /// Resolver used by the repository to stamp writes with the active identity.
-final currentUserIdResolverProvider = Provider<Future<String> Function()>((ref) {
+final currentUserIdResolverProvider = Provider<Future<String> Function()>((
+  ref,
+) {
   final auth = ref.watch(supabaseAuthProvider);
   final deviceUser = ref.watch(deviceUserProvider);
   return () => resolveCurrentUserId(
-        authUserId: auth.currentUserId,
-        deviceUser: deviceUser,
-      );
+    authUserId: auth.currentUserId,
+    deviceUser: deviceUser,
+  );
 });
 
 final snapshotRemoteProvider = Provider<SnapshotRemote>(
@@ -137,23 +147,25 @@ final syncControllerProvider = Provider<void>((ref) {
   }, fireImmediately: true);
 
   // Connectivity trigger: re-sync when network returns.
-  final connectivitySub = Connectivity().onConnectivityChanged.listen(
-    (results) async {
-      final hasConnection = results.any((r) => r != ConnectivityResult.none);
-      if (!hasConnection) return;
+  final connectivitySub = Connectivity().onConnectivityChanged.listen((
+    results,
+  ) async {
+    final hasConnection = results.any((r) => r != ConnectivityResult.none);
+    if (!hasConnection) return;
+    final userId = ref.read(supabaseAuthProvider).currentUserId;
+    if (userId == null) return;
+    await ref.read(syncEngineProvider).syncNow(userId);
+  });
+  ref.onDispose(connectivitySub.cancel);
+
+  // App-lifecycle trigger: re-sync on resume.
+  final observer = _SyncLifecycleObserver(
+    onResume: () async {
       final userId = ref.read(supabaseAuthProvider).currentUserId;
       if (userId == null) return;
       await ref.read(syncEngineProvider).syncNow(userId);
     },
   );
-  ref.onDispose(connectivitySub.cancel);
-
-  // App-lifecycle trigger: re-sync on resume.
-  final observer = _SyncLifecycleObserver(onResume: () async {
-    final userId = ref.read(supabaseAuthProvider).currentUserId;
-    if (userId == null) return;
-    await ref.read(syncEngineProvider).syncNow(userId);
-  });
   WidgetsBinding.instance.addObserver(observer);
   ref.onDispose(() => WidgetsBinding.instance.removeObserver(observer));
 });
