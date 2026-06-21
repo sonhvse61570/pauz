@@ -3,9 +3,16 @@ import 'package:pauz/data/local/database.dart';
 import 'package:pauz/features/timeline/date_grouping.dart';
 
 Snapshot at(int millis, {String tags = '[]'}) => Snapshot(
-      id: '$millis', userId: 'u', task: 't', tags: tags, links: '[]',
-      status: 'active', createdAt: millis, updatedAt: millis, isSynced: false,
-    );
+  id: '$millis',
+  userId: 'u',
+  task: 't',
+  tags: tags,
+  links: '[]',
+  status: 'active',
+  createdAt: millis,
+  updatedAt: millis,
+  isSynced: false,
+);
 
 void main() {
   final now = DateTime(2026, 6, 20, 10);

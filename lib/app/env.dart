@@ -14,25 +14,25 @@ class Env {
   });
 
   const Env.dev()
-      : flavor = Flavor.dev,
-        appName = 'Pauz Dev',
-        bannerColor = const Color(0xFFB7472A),
-        supabaseUrl = const String.fromEnvironment('SUPABASE_URL_SHARED'),
-        supabaseAnonKey = const String.fromEnvironment('SUPABASE_KEY_SHARED');
+    : flavor = Flavor.dev,
+      appName = 'Pauz Dev',
+      bannerColor = const Color(0xFFB7472A),
+      supabaseUrl = const String.fromEnvironment('SUPABASE_URL_SHARED'),
+      supabaseAnonKey = const String.fromEnvironment('SUPABASE_KEY_SHARED');
 
   const Env.qc()
-      : flavor = Flavor.qc,
-        appName = 'Pauz QC',
-        bannerColor = const Color(0xFF1D9E75),
-        supabaseUrl = const String.fromEnvironment('SUPABASE_URL_SHARED'),
-        supabaseAnonKey = const String.fromEnvironment('SUPABASE_KEY_SHARED');
+    : flavor = Flavor.qc,
+      appName = 'Pauz QC',
+      bannerColor = const Color(0xFF1D9E75),
+      supabaseUrl = const String.fromEnvironment('SUPABASE_URL_SHARED'),
+      supabaseAnonKey = const String.fromEnvironment('SUPABASE_KEY_SHARED');
 
   const Env.prod()
-      : flavor = Flavor.prod,
-        appName = 'Pauz',
-        bannerColor = const Color(0xFF534AB7),
-        supabaseUrl = const String.fromEnvironment('SUPABASE_URL_PROD'),
-        supabaseAnonKey = const String.fromEnvironment('SUPABASE_KEY_PROD');
+    : flavor = Flavor.prod,
+      appName = 'Pauz',
+      bannerColor = const Color(0xFF534AB7),
+      supabaseUrl = const String.fromEnvironment('SUPABASE_URL_PROD'),
+      supabaseAnonKey = const String.fromEnvironment('SUPABASE_KEY_PROD');
 
   final Flavor flavor;
   final String appName;

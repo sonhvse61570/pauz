@@ -28,24 +28,28 @@ class SnapshotRepository {
     // on first login before the initial sync push (see spec §4.2 / §10).
     final userId = await _resolveUserId();
     final ts = _now();
-    await _db.insertSnapshot(SnapshotsCompanion.insert(
-      id: id,
-      userId: userId,
-      task: task,
-      progress: Value(progress),
-      nextStep: Value(nextStep),
-      tags: Value(encodeTags(tags)),
-      links: Value(encodeLinks(links)),
-      createdAt: ts,
-      updatedAt: ts,
-    ));
-    await _db.enqueue(SyncQueueCompanion.insert(
-      operation: 'insert',
-      syncTableName: 'snapshots',
-      rowId: id,
-      payload: '{}',
-      createdAt: ts,
-    ));
+    await _db.insertSnapshot(
+      SnapshotsCompanion.insert(
+        id: id,
+        userId: userId,
+        task: task,
+        progress: Value(progress),
+        nextStep: Value(nextStep),
+        tags: Value(encodeTags(tags)),
+        links: Value(encodeLinks(links)),
+        createdAt: ts,
+        updatedAt: ts,
+      ),
+    );
+    await _db.enqueue(
+      SyncQueueCompanion.insert(
+        operation: 'insert',
+        syncTableName: 'snapshots',
+        rowId: id,
+        payload: '{}',
+        createdAt: ts,
+      ),
+    );
     return id;
   }
 
@@ -53,16 +57,20 @@ class SnapshotRepository {
     final existing = await _db.getSnapshotById(id);
     if (existing == null) return;
     final ts = _now();
-    await _db.updateSnapshotRow(existing
-        .copyWith(status: 'resumed', resumedAt: Value(ts), updatedAt: ts)
-        .toCompanion(true));
-    await _db.enqueue(SyncQueueCompanion.insert(
-      operation: 'update',
-      syncTableName: 'snapshots',
-      rowId: id,
-      payload: '{}',
-      createdAt: ts,
-    ));
+    await _db.updateSnapshotRow(
+      existing
+          .copyWith(status: 'resumed', resumedAt: Value(ts), updatedAt: ts)
+          .toCompanion(true),
+    );
+    await _db.enqueue(
+      SyncQueueCompanion.insert(
+        operation: 'update',
+        syncTableName: 'snapshots',
+        rowId: id,
+        payload: '{}',
+        createdAt: ts,
+      ),
+    );
   }
 
   Stream<List<Snapshot>> watchRecent() => _db.watchRecentSnapshots();

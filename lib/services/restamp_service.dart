@@ -22,13 +22,15 @@ class RestampService {
     final affected = await db.getPendingRestampRows(deviceId);
     final count = await db.restampUserId(deviceId, authUserId, ts);
     for (final id in affected) {
-      await db.enqueue(SyncQueueCompanion.insert(
-        operation: 'update',
-        syncTableName: 'snapshots',
-        rowId: id,
-        payload: '{}',
-        createdAt: ts,
-      ));
+      await db.enqueue(
+        SyncQueueCompanion.insert(
+          operation: 'update',
+          syncTableName: 'snapshots',
+          rowId: id,
+          payload: '{}',
+          createdAt: ts,
+        ),
+      );
     }
     return count;
   }

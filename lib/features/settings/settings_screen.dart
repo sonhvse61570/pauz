@@ -26,10 +26,13 @@ class SettingsScreen extends ConsumerWidget {
           else ...[
             ListTile(
               leading: const Icon(Icons.cloud_done_outlined),
-              title: Text(t.settingsSignedInAs(
+              title: Text(
+                t.settingsSignedInAs(
                   user.userMetadata?['full_name'] as String? ??
                       user.email ??
-                      user.id)),
+                      user.id,
+                ),
+              ),
               subtitle: Text(t.settingsSyncOn),
             ),
             ListTile(

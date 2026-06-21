@@ -17,14 +17,15 @@ abstract class AppColors {
 
 ThemeData _base(Brightness brightness) {
   final isDark = brightness == Brightness.dark;
-  final scheme = ColorScheme.fromSeed(
-    seedColor: AppColors.primary,
-    brightness: brightness,
-  ).copyWith(
-    primary: AppColors.primary,
-    secondary: AppColors.success,
-    surface: isDark ? AppColors.cardDark : AppColors.cardLight,
-  );
+  final scheme =
+      ColorScheme.fromSeed(
+        seedColor: AppColors.primary,
+        brightness: brightness,
+      ).copyWith(
+        primary: AppColors.primary,
+        secondary: AppColors.success,
+        surface: isDark ? AppColors.cardDark : AppColors.cardLight,
+      );
   return ThemeData(
     useMaterial3: true,
     brightness: brightness,

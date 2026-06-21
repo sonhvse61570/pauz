@@ -1,7 +1,12 @@
 import 'package:flutter/material.dart';
 
 class TagPicker extends StatelessWidget {
-  const TagPicker({super.key, required this.options, required this.selected, required this.onToggle});
+  const TagPicker({
+    super.key,
+    required this.options,
+    required this.selected,
+    required this.onToggle,
+  });
   final List<String> options;
   final Set<String> selected;
   final void Function(String) onToggle;

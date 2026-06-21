@@ -11,8 +11,10 @@ class SupabaseAuth {
   Stream<AuthState> authStateChanges() => _client.auth.onAuthStateChange;
   String? get currentUserId => _client.auth.currentUser?.id;
 
-  Future<void> signInWithGoogle() =>
-      _client.auth.signInWithOAuth(OAuthProvider.google, redirectTo: _kRedirect);
+  Future<void> signInWithGoogle() => _client.auth.signInWithOAuth(
+    OAuthProvider.google,
+    redirectTo: _kRedirect,
+  );
 
   Future<void> signInWithApple() =>
       _client.auth.signInWithOAuth(OAuthProvider.apple, redirectTo: _kRedirect);
