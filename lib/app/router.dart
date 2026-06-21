@@ -7,6 +7,7 @@ import '../features/settings/settings_screen.dart';
 import '../features/snapshot/snapshot_confirm_screen.dart';
 import '../features/snapshot/snapshot_create_screen.dart';
 import '../features/snapshot/snapshot_detail_screen.dart';
+import '../features/stats/stats_screen.dart';
 import '../features/timeline/timeline_screen.dart';
 import '../l10n/app_localizations.dart';
 
@@ -33,7 +34,7 @@ GoRouter buildRouter() {
             routes: [
               GoRoute(
                 path: '/stats',
-                builder: (c, s) => const _ComingSoonScreen(),
+                builder: (c, s) => const StatsScreen(),
               ),
             ],
           ),
@@ -97,16 +98,6 @@ class _ScaffoldWithNav extends StatelessWidget {
           ),
         ],
       ),
-    );
-  }
-}
-
-class _ComingSoonScreen extends StatelessWidget {
-  const _ComingSoonScreen();
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      body: Center(child: Text(AppLocalizations.of(context).comingSoon)),
     );
   }
 }
