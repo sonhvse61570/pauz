@@ -68,5 +68,11 @@
   "statsInterrupts": "Gián đoạn",
   "statsAvgInterrupt": "TB gián đoạn",
   "statsByTag": "Theo tag",
-  "statsEmpty": "Chưa có snapshot nào trong khoảng này."
+  "statsEmpty": "Chưa có snapshot nào trong khoảng này.",
+  "createLinks": "Liên kết",
+  "createAddLink": "Thêm liên kết",
+  "linkLabelHint": "Nhãn (tùy chọn)",
+  "linkUrlHint": "URL",
+  "detailLinks": "Liên kết",
+  "linkOpenError": "Không mở được liên kết này."
 }

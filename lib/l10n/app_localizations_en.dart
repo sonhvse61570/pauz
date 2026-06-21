@@ -215,4 +215,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get statsEmpty => 'No snapshots in this period yet.';
+
+  @override
+  String get createLinks => 'Links';
+
+  @override
+  String get createAddLink => 'Add link';
+
+  @override
+  String get linkLabelHint => 'Label (optional)';
+
+  @override
+  String get linkUrlHint => 'URL';
+
+  @override
+  String get detailLinks => 'Links';
+
+  @override
+  String get linkOpenError => 'Couldn\'t open this link.';
 }

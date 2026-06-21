@@ -215,4 +215,22 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get statsEmpty => 'Chưa có snapshot nào trong khoảng này.';
+
+  @override
+  String get createLinks => 'Liên kết';
+
+  @override
+  String get createAddLink => 'Thêm liên kết';
+
+  @override
+  String get linkLabelHint => 'Nhãn (tùy chọn)';
+
+  @override
+  String get linkUrlHint => 'URL';
+
+  @override
+  String get detailLinks => 'Liên kết';
+
+  @override
+  String get linkOpenError => 'Không mở được liên kết này.';
 }
