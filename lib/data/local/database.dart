@@ -126,6 +126,46 @@ class AppDatabase extends _$AppDatabase {
     )..where((t) => t.userId.equals(oldUserId))).get();
     return rows.map((r) => r.id).toList();
   }
+
+  Stream<List<Project>> watchProjects() =>
+      (select(projects)..orderBy([(t) => OrderingTerm.asc(t.name)])).watch();
+
+  Future<Project?> getProjectById(String id) =>
+      (select(projects)..where((t) => t.id.equals(id))).getSingleOrNull();
+
+  Future<void> insertProject(ProjectsCompanion c) => into(projects).insert(c);
+
+  Future<void> updateProjectRow(ProjectsCompanion c) =>
+      update(projects).replace(c);
+
+  Future<void> deleteProjectRow(String id) =>
+      (delete(projects)..where((t) => t.id.equals(id))).go();
+
+  Future<void> upsertProjectFromRemote(ProjectsCompanion c) =>
+      into(projects).insertOnConflictUpdate(c);
+
+  Future<void> markProjectSynced(String id) =>
+      (update(projects)..where((t) => t.id.equals(id))).write(
+        const ProjectsCompanion(isSynced: Value(true)),
+      );
+
+  /// Nulls [projectId] on its snapshots (bump updatedAt, mark unsynced) and
+  /// returns the affected snapshot ids so the caller can enqueue their sync.
+  Future<List<String>> clearSnapshotsProject(String projectId, int now) async {
+    final rows = await (select(
+      snapshots,
+    )..where((t) => t.projectId.equals(projectId))).get();
+    await (update(
+      snapshots,
+    )..where((t) => t.projectId.equals(projectId))).write(
+      SnapshotsCompanion(
+        projectId: const Value(null),
+        updatedAt: Value(now),
+        isSynced: const Value(false),
+      ),
+    );
+    return rows.map((r) => r.id).toList();
+  }
 }
 
 LazyDatabase openConnection() {
