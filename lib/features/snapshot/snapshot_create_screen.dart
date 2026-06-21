@@ -45,7 +45,9 @@ class _State extends ConsumerState<SnapshotCreateScreen> {
             progress: d.progress,
             nextStep: d.nextStep,
             tags: d.tags,
+            links: d.links,
           );
+      await ref.read(reminderServiceProvider).onSnapshotCreated();
       router.go('/snapshot/confirm?id=$id');
     } catch (_) {
       messenger.showSnackBar(SnackBar(content: Text(t.createSaveError)));

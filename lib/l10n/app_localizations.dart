@@ -409,6 +409,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sign out'**
   String get settingsSignOut;
+
+  /// No description provided for @reminderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Just got interrupted?'**
+  String get reminderTitle;
+
+  /// No description provided for @reminderBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Snapshot your context before you lose your flow.'**
+  String get reminderBody;
+
+  /// No description provided for @settingsReminders.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders'**
+  String get settingsReminders;
+
+  /// No description provided for @settingsRemindersSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nudge me to snapshot after an interruption.'**
+  String get settingsRemindersSubtitle;
+
+  /// No description provided for @settingsRemindersBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are blocked in system settings.'**
+  String get settingsRemindersBlocked;
+
+  /// No description provided for @statsPeriodToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get statsPeriodToday;
+
+  /// No description provided for @statsPeriodWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Week'**
+  String get statsPeriodWeek;
+
+  /// No description provided for @statsPeriodAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get statsPeriodAll;
+
+  /// No description provided for @statsFocusTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus time'**
+  String get statsFocusTime;
+
+  /// No description provided for @statsInterrupts.
+  ///
+  /// In en, this message translates to:
+  /// **'Interrupts'**
+  String get statsInterrupts;
+
+  /// No description provided for @statsAvgInterrupt.
+  ///
+  /// In en, this message translates to:
+  /// **'Avg interrupt'**
+  String get statsAvgInterrupt;
+
+  /// No description provided for @statsByTag.
+  ///
+  /// In en, this message translates to:
+  /// **'By tag'**
+  String get statsByTag;
+
+  /// No description provided for @statsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No snapshots in this period yet.'**
+  String get statsEmpty;
+
+  /// No description provided for @createLinks.
+  ///
+  /// In en, this message translates to:
+  /// **'Links'**
+  String get createLinks;
+
+  /// No description provided for @createAddLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Add link'**
+  String get createAddLink;
+
+  /// No description provided for @linkLabelHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Label (optional)'**
+  String get linkLabelHint;
+
+  /// No description provided for @linkUrlHint.
+  ///
+  /// In en, this message translates to:
+  /// **'URL'**
+  String get linkUrlHint;
+
+  /// No description provided for @detailLinks.
+  ///
+  /// In en, this message translates to:
+  /// **'Links'**
+  String get detailLinks;
+
+  /// No description provided for @linkOpenError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open this link.'**
+  String get linkOpenError;
 }
 
 class _AppLocalizationsDelegate

@@ -1,5 +1,8 @@
 # Pauz — Focus & Resume
 
+[![CI](https://github.com/sonhvse61570/pauz/actions/workflows/ci.yml/badge.svg)](https://github.com/sonhvse61570/pauz/actions/workflows/ci.yml)
+[![Release](https://github.com/sonhvse61570/pauz/actions/workflows/release.yml/badge.svg)](https://github.com/sonhvse61570/pauz/actions/workflows/release.yml)
+
 > Pause the chaos. Resume with clarity.
 > An app that helps you "package" your work context in 30 seconds when interrupted, and resume in under 5 seconds.
 
@@ -11,38 +14,61 @@
 
 ## Tech Stack
 - **Framework**: Flutter
-- **Backend & Auth**: Supabase (Postgres + RLS + Auth + Edge Functions) + Google/Apple OAuth
+- **Backend & Auth**: Supabase (Postgres + RLS + Auth) + Google OAuth (Apple Sign In deferred)
 - **State Management**: Riverpod
 - **Local Database**: Drift (SQLite) + Hive (for settings/cache)
-- **Networking**: `supabase_flutter` + `dio`
 - **Routing**: `go_router`
-- **Native Integration**: `home_widget`
-- **Notifications**: `flutter_local_notifications`
-- **Architecture**: Local-first, background sync
-- **Multilingual**: `intl` (6 languages)
+- **Sync**: local-first with watermark-based background sync (last-write-wins)
+- **Multilingual**: `intl` (en, vi)
 - **Environments**: 3 flavors (dev, qc, prod)
 
 ## Current Status
-**Phase 1 (Core Loop - Offline MVP)** has been completed:
-- Core user flows (Create, View, Confirm Snapshots)
-- Timeline and Stats dashboard
-- Local-first architecture (Drift SQLite)
-- Environment flavors (dev, qc, prod)
-- Internationalization (en, vi)
-- Complete unit and widget tests for Phase 1 components
+- **Phase 1 — Offline Core Loop** ✅ Create / View / Confirm snapshots, timeline, stats, local-first Drift storage, flavors, i18n, tests.
+- **Phase 2 — Cloud, Auth & Sync** ✅ Supabase backend (profiles/projects/snapshots + RLS), anonymous-first identity, Google sign-in, device→account re-stamp, push/pull sync. See [docs/superpowers/specs](docs/superpowers/specs).
+- **Phase 3 — Lock-screen widget + reminders** ⏳ Not started.
 
 ## Getting Started
 
-1. Set up your Flutter environment (using FVM is recommended).
-2. Run `flutter pub get` to install dependencies.
-3. Run code generation for Drift and other packages:
+1. Set up Flutter (FVM recommended — the version is pinned in `.fvmrc`).
+2. Install dependencies:
    ```bash
-   flutter pub run build_runner build --delete-conflicting-outputs
+   flutter pub get
    ```
-4. Run the app using the development flavor:
+3. Create your local env files from the template (these are git-ignored):
    ```bash
-   flutter run -t lib/main_dev.dart --flavor dev
+   cp env/example.json env/dev.json   # then fill in the Supabase values
+   ```
+   `env/dev.json` / `env/qc.json` use the `*_SHARED` keys; `env/prod.json` uses the `*_PROD` keys.
+4. Generated sources (Drift) are committed, so codegen is optional. Regenerate only after schema changes:
+   ```bash
+   dart run build_runner build --delete-conflicting-outputs
+   ```
+5. Run the app (the env file is required — it supplies the Supabase URL/key):
+   ```bash
+   flutter run -t lib/main_dev.dart --flavor dev --dart-define-from-file=env/dev.json
    ```
 
+### Flavors
+
+| Flavor | Entrypoint | Env file |
+|--------|------------|----------|
+| dev | `lib/main_dev.dart` | `env/dev.json` |
+| qc | `lib/main_qc.dart` | `env/qc.json` |
+| prod | `lib/main_prod.dart` | `env/prod.json` |
+
+## Quality & Releases
+
+- **CI** (`.github/workflows/ci.yml`) runs `dart format`, `flutter analyze`, and `flutter test` on every PR and push to `main`/`develop`.
+- **Releases** (`.github/workflows/release.yml`) are tag-driven: pushing a `vX.Y.Z` tag builds the production Android APK + AAB and publishes a GitHub Release with an auto-generated changelog.
+
+```bash
+# cut a release from main
+git tag v1.1.0 && git push origin v1.1.0
+```
+
+## Contributing
+
+This repo follows the **Gitflow** model (`develop` is the default branch; releases flow `develop → release/* → main`). `main` and `develop` are protected — work happens on `feature/*` branches via pull requests. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Documentation
-For more detailed information about the product decisions, user flow, data model, and development roadmap, please check the [docs/core](docs/core) directory.
+Product decisions, user flow, data model, and roadmap live in [docs/core](docs/core); design specs in [docs/superpowers/specs](docs/superpowers/specs).

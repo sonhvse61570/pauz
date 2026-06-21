@@ -37,6 +37,8 @@ class PauzApp extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     ref.watch(syncControllerProvider); // eagerly start auth listener + triggers
+    ref.watch(reminderControllerProvider); // eagerly start reminder scheduler
+    ref.watch(widgetSyncControllerProvider); // eagerly start widget bridge
     final env = ref.watch(envProvider);
     final locale = ref.watch(localeProvider);
     final router = ref.watch(routerProvider);

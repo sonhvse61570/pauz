@@ -2,7 +2,7 @@ name: pauz
 description: "Pauz - Focus & Resume"
 publish_to: 'none'
 
-version: 1.0.0+1
+version: 1.1.0+2
 
 environment:
   sdk: ^3.12.2
@@ -35,6 +35,11 @@ dependencies:
   # Remote + sync
   supabase_flutter: ^2.8.0
   connectivity_plus: ^7.1.1
+  url_launcher: ^6.3.0
+  home_widget: ^0.9.3
+  fl_chart: ^0.69.0
+  flutter_local_notifications: ^17.2.4
+  timezone: ^0.9.4
 
 dev_dependencies:
   flutter_test:

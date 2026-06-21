@@ -1,7 +1,10 @@
+import 'dart:async';
 import 'dart:developer';
 
 import 'package:connectivity_plus/connectivity_plus.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hive_flutter/hive_flutter.dart';
@@ -15,8 +18,17 @@ import '../data/remote/snapshot_remote.dart';
 import '../data/remote/supabase_auth.dart';
 import '../data/remote/supabase_snapshot_remote.dart';
 import '../data/repositories/snapshot_repository.dart';
+import '../features/stats/period_stats.dart';
+import '../l10n/app_localizations.dart';
+import '../features/widget/current_context.dart';
+import '../services/fln_reminder_notifier.dart';
+import '../services/home_widget_gateway.dart';
+import '../services/reminder_notifier.dart';
+import '../services/reminder_service.dart';
 import '../services/restamp_service.dart';
 import '../services/sync_engine.dart';
+import '../services/widget_gateway.dart';
+import '../services/widget_sync_service.dart';
 
 final envProvider = Provider<Env>(
   (ref) => throw UnimplementedError('override in bootstrap'),
@@ -181,3 +193,137 @@ class _SyncLifecycleObserver extends WidgetsBindingObserver {
     }
   }
 }
+
+final reminderNotifierProvider = Provider<ReminderNotifier>(
+  (ref) => FlnReminderNotifier(FlutterLocalNotificationsPlugin()),
+);
+
+final reminderServiceProvider = Provider<ReminderService>((ref) {
+  return ReminderService(
+    notifier: ref.watch(reminderNotifierProvider),
+    box: ref.watch(settingsBoxProvider),
+  );
+});
+
+/// Reactive view of the reminders-enabled flag for the Settings switch.
+class ReminderEnabledNotifier extends Notifier<bool> {
+  @override
+  bool build() => ref.watch(reminderServiceProvider).isEnabled;
+
+  Future<void> set(bool value) async {
+    await ref.read(reminderServiceProvider).setEnabled(value);
+    state = value;
+  }
+}
+
+final reminderEnabledProvider = NotifierProvider<ReminderEnabledNotifier, bool>(
+  ReminderEnabledNotifier.new,
+);
+
+/// Whether the OS currently permits notifications. Drives the Settings
+/// "blocked" hint. autoDispose so it re-checks whenever Settings is reopened.
+final reminderPermissionProvider = FutureProvider.autoDispose<bool>(
+  (ref) => ref.watch(reminderNotifierProvider).hasPermission(),
+);
+
+/// Eager — initializes notifications, routes taps, requests permission on first
+/// launch when enabled, and schedules interrupt reminders on app pause.
+/// Activate via [ref.watch] in bootstrap (like [syncControllerProvider]).
+final reminderControllerProvider = Provider<void>((ref) {
+  final notifier = ref.watch(reminderNotifierProvider);
+  final service = ref.watch(reminderServiceProvider);
+
+  if (notifier is FlnReminderNotifier) {
+    notifier.onTap = (payload) {
+      WidgetsBinding.instance.addPostFrameCallback(
+        (_) => ref.read(routerProvider).go(payload),
+      );
+    };
+    unawaited(notifier.init());
+  }
+  if (service.isEnabled) {
+    Future.microtask(notifier.requestPermission);
+  }
+
+  final observer = _ReminderLifecycleObserver(
+    onPaused: (activeForeground) async {
+      final l = await AppLocalizations.delegate.load(ref.read(localeProvider));
+      await service.onAppPaused(
+        activeForeground: activeForeground,
+        title: l.reminderTitle,
+        body: l.reminderBody,
+      );
+    },
+  );
+  WidgetsBinding.instance.addObserver(observer);
+  ref.onDispose(() => WidgetsBinding.instance.removeObserver(observer));
+});
+
+class _ReminderLifecycleObserver extends WidgetsBindingObserver {
+  _ReminderLifecycleObserver({required this.onPaused});
+  final Future<void> Function(Duration activeForeground) onPaused;
+  DateTime _resumedAt = DateTime.now();
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      _resumedAt = DateTime.now();
+    } else if (state == AppLifecycleState.paused) {
+      onPaused(DateTime.now().difference(_resumedAt));
+    }
+  }
+}
+
+final widgetGatewayProvider = Provider<WidgetGateway>(
+  (ref) => HomeWidgetGateway(ref.watch(envProvider).appGroupId),
+);
+
+/// Eager — initializes the widget bridge, routes widget taps, and pushes the
+/// current active snapshot to the widget whenever the snapshot stream changes.
+/// Activate via [ref.watch] in bootstrap (like [reminderControllerProvider]).
+final widgetSyncControllerProvider = Provider<void>((ref) {
+  final gateway = ref.watch(widgetGatewayProvider);
+  final service = WidgetSyncService(gateway);
+
+  if (gateway is HomeWidgetGateway) {
+    gateway.onClick = (uri) {
+      final route = widgetRouteForUri(uri);
+      if (route == null) return;
+      WidgetsBinding.instance.addPostFrameCallback(
+        (_) => ref.read(routerProvider).go(route),
+      );
+    };
+  }
+  unawaited(gateway.init());
+
+  ref.listen<AsyncValue<List<Snapshot>>>(allSnapshotsProvider, (prev, next) {
+    final list = next.value;
+    if (list == null) return;
+    unawaited(service.sync(list));
+  }, fireImmediately: true);
+});
+
+class StatsPeriodNotifier extends Notifier<StatsPeriod> {
+  @override
+  StatsPeriod build() => StatsPeriod.today;
+  void set(StatsPeriod period) => state = period;
+}
+
+final statsPeriodProvider = NotifierProvider<StatsPeriodNotifier, StatsPeriod>(
+  StatsPeriodNotifier.new,
+);
+
+/// Recomputes whenever the snapshot stream or the selected period changes.
+/// While the stream is loading it computes over an empty list (-> empty stats).
+final statsProvider = Provider.autoDispose<PeriodStats>((ref) {
+  final all = ref.watch(allSnapshotsProvider).value ?? const <Snapshot>[];
+  final period = ref.watch(statsPeriodProvider);
+  return PeriodStats.compute(filterByPeriod(all, period, DateTime.now()));
+});
+
+/// Injectable URL launcher so detail-screen taps are testable without the
+/// platform channel. Returns whether the launch succeeded.
+final launchUrlProvider = Provider<Future<bool> Function(Uri)>(
+  (ref) =>
+      (uri) => launchUrl(uri, mode: LaunchMode.externalApplication),
+);

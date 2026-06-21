@@ -174,4 +174,63 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsSignOut => 'Sign out';
+
+  @override
+  String get reminderTitle => 'Just got interrupted?';
+
+  @override
+  String get reminderBody => 'Snapshot your context before you lose your flow.';
+
+  @override
+  String get settingsReminders => 'Reminders';
+
+  @override
+  String get settingsRemindersSubtitle =>
+      'Nudge me to snapshot after an interruption.';
+
+  @override
+  String get settingsRemindersBlocked =>
+      'Notifications are blocked in system settings.';
+
+  @override
+  String get statsPeriodToday => 'Today';
+
+  @override
+  String get statsPeriodWeek => 'Week';
+
+  @override
+  String get statsPeriodAll => 'All';
+
+  @override
+  String get statsFocusTime => 'Focus time';
+
+  @override
+  String get statsInterrupts => 'Interrupts';
+
+  @override
+  String get statsAvgInterrupt => 'Avg interrupt';
+
+  @override
+  String get statsByTag => 'By tag';
+
+  @override
+  String get statsEmpty => 'No snapshots in this period yet.';
+
+  @override
+  String get createLinks => 'Links';
+
+  @override
+  String get createAddLink => 'Add link';
+
+  @override
+  String get linkLabelHint => 'Label (optional)';
+
+  @override
+  String get linkUrlHint => 'URL';
+
+  @override
+  String get detailLinks => 'Links';
+
+  @override
+  String get linkOpenError => 'Couldn\'t open this link.';
 }

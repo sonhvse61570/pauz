@@ -173,4 +173,64 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get settingsSignOut => 'Đăng xuất';
+
+  @override
+  String get reminderTitle => 'Vừa bị ngắt?';
+
+  @override
+  String get reminderBody =>
+      'Snapshot lại context trước khi quên mạch làm việc.';
+
+  @override
+  String get settingsReminders => 'Nhắc nhở';
+
+  @override
+  String get settingsRemindersSubtitle =>
+      'Nhắc tôi snapshot sau khi bị gián đoạn.';
+
+  @override
+  String get settingsRemindersBlocked =>
+      'Thông báo đang bị tắt trong cài đặt hệ thống.';
+
+  @override
+  String get statsPeriodToday => 'Hôm nay';
+
+  @override
+  String get statsPeriodWeek => 'Tuần';
+
+  @override
+  String get statsPeriodAll => 'Tất cả';
+
+  @override
+  String get statsFocusTime => 'Thời gian tập trung';
+
+  @override
+  String get statsInterrupts => 'Gián đoạn';
+
+  @override
+  String get statsAvgInterrupt => 'TB gián đoạn';
+
+  @override
+  String get statsByTag => 'Theo tag';
+
+  @override
+  String get statsEmpty => 'Chưa có snapshot nào trong khoảng này.';
+
+  @override
+  String get createLinks => 'Liên kết';
+
+  @override
+  String get createAddLink => 'Thêm liên kết';
+
+  @override
+  String get linkLabelHint => 'Nhãn (tùy chọn)';
+
+  @override
+  String get linkUrlHint => 'URL';
+
+  @override
+  String get detailLinks => 'Liên kết';
+
+  @override
+  String get linkOpenError => 'Không mở được liên kết này.';
 }
