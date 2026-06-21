@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive_flutter/hive_flutter.dart';
+import 'package:posthog_flutter/posthog_flutter.dart';
+import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'app/env.dart';
@@ -19,15 +21,35 @@ Future<void> bootstrap(Env env) async {
       authFlowType: AuthFlowType.pkce,
     ),
   );
-  runApp(
-    ProviderScope(
-      overrides: [
-        envProvider.overrideWithValue(env),
-        settingsBoxProvider.overrideWithValue(settingsBox),
-        supabaseClientProvider.overrideWithValue(Supabase.instance.client),
-      ],
-      child: const PauzApp(),
-    ),
+
+  if (env.posthogApiKey.isNotEmpty) {
+    final config = PostHogConfig(env.posthogApiKey)
+      ..host = env.posthogHost
+      ..captureApplicationLifecycleEvents = false; // we emit app_opened ourselves
+    await Posthog().setup(config);
+  }
+
+  Widget app() => ProviderScope(
+        overrides: [
+          envProvider.overrideWithValue(env),
+          settingsBoxProvider.overrideWithValue(settingsBox),
+          supabaseClientProvider.overrideWithValue(Supabase.instance.client),
+        ],
+        child: const PauzApp(),
+      );
+
+  if (env.sentryDsn.isEmpty) {
+    runApp(app());
+    return;
+  }
+
+  await SentryFlutter.init(
+    (options) {
+      options.dsn = env.sentryDsn;
+      options.environment = env.flavor.name;
+      options.tracesSampleRate = env.isProd ? 0.2 : 1.0;
+    },
+    appRunner: () => runApp(app()),
   );
 }
 
