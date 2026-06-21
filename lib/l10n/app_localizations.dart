@@ -675,6 +675,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Language'**
   String get languageTitle;
+
+  /// No description provided for @statsAiSummaryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Today’s summary'**
+  String get statsAiSummaryTitle;
 }
 
 class _AppLocalizationsDelegate

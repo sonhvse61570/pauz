@@ -94,5 +94,6 @@
   "onbGetStarted": "始める",
   "onbSkip": "スキップ",
   "settingsLanguage": "言語",
-  "languageTitle": "言語"
+  "languageTitle": "言語",
+  "statsAiSummaryTitle": "今日のまとめ"
 }

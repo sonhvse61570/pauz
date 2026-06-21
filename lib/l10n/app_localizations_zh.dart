@@ -300,4 +300,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get languageTitle => '语言';
+
+  @override
+  String get statsAiSummaryTitle => '今日总结';
 }

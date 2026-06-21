@@ -310,4 +310,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get languageTitle => 'Ngôn ngữ';
+
+  @override
+  String get statsAiSummaryTitle => 'Tóm tắt hôm nay';
 }

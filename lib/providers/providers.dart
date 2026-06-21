@@ -24,6 +24,7 @@ import '../data/repositories/snapshot_repository.dart';
 import '../features/stats/period_stats.dart';
 import '../l10n/app_localizations.dart';
 import '../features/widget/current_context.dart';
+import '../services/ai_summary_service.dart';
 import '../services/analytics.dart';
 import '../services/fln_reminder_notifier.dart';
 import '../services/onboarding_service.dart';
@@ -366,6 +367,31 @@ class StatsPeriodNotifier extends Notifier<StatsPeriod> {
 final statsPeriodProvider = NotifierProvider<StatsPeriodNotifier, StatsPeriod>(
   StatsPeriodNotifier.new,
 );
+
+/// Calls the `ai-summary` edge function, caching one result per (day, locale).
+final aiSummaryServiceProvider = Provider<AiSummaryService>((ref) {
+  final client = ref.watch(supabaseClientProvider);
+  return AiSummaryService(
+    cache: ref.watch(settingsBoxProvider),
+    invoke: (date, locale) async {
+      final res = await client.functions.invoke(
+        'ai-summary',
+        body: {'date': date, 'locale': locale},
+      );
+      final data = res.data;
+      return data is Map
+          ? data.cast<String, dynamic>()
+          : <String, dynamic>{};
+    },
+  );
+});
+
+/// Today's AI summary for the active locale. autoDispose so it re-fetches when
+/// the Stats tab is reopened (and respects the per-day client cache).
+final todaySummaryProvider = FutureProvider.autoDispose<AiSummary>((ref) {
+  final locale = ref.watch(localeProvider).languageCode;
+  return ref.watch(aiSummaryServiceProvider).forDay(DateTime.now(), locale);
+});
 
 /// Recomputes whenever the snapshot stream or the selected period changes.
 /// While the stream is loading it computes over an empty list (-> empty stats).

@@ -94,5 +94,6 @@
   "onbGetStarted": "开始使用",
   "onbSkip": "跳过",
   "settingsLanguage": "语言",
-  "languageTitle": "语言"
+  "languageTitle": "语言",
+  "statsAiSummaryTitle": "今日总结"
 }

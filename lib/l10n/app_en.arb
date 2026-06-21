@@ -98,5 +98,6 @@
   "onbGetStarted": "Get started",
   "onbSkip": "Skip",
   "settingsLanguage": "Language",
-  "languageTitle": "Language"
+  "languageTitle": "Language",
+  "statsAiSummaryTitle": "Today’s summary"
 }

@@ -306,4 +306,7 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get languageTitle => 'שפה';
+
+  @override
+  String get statsAiSummaryTitle => 'סיכום היום';
 }

@@ -94,5 +94,6 @@
   "onbGetStarted": "בוא נתחיל",
   "onbSkip": "דלג",
   "settingsLanguage": "שפה",
-  "languageTitle": "שפה"
+  "languageTitle": "שפה",
+  "statsAiSummaryTitle": "סיכום היום"
 }

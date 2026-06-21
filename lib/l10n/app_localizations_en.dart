@@ -310,4 +310,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get languageTitle => 'Language';
+
+  @override
+  String get statsAiSummaryTitle => 'Today’s summary';
 }

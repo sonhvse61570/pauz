@@ -94,5 +94,6 @@
   "onbGetStarted": "Empezar",
   "onbSkip": "Omitir",
   "settingsLanguage": "Idioma",
-  "languageTitle": "Idioma"
+  "languageTitle": "Idioma",
+  "statsAiSummaryTitle": "Resumen de hoy"
 }

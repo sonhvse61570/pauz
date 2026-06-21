@@ -302,4 +302,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get languageTitle => '言語';
+
+  @override
+  String get statsAiSummaryTitle => '今日のまとめ';
 }
