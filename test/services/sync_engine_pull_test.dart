@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hive/hive.dart';
 import 'package:pauz/data/local/database.dart';
 import 'package:pauz/data/remote/snapshot_remote.dart';
+import 'package:pauz/data/remote/project_remote.dart';
 import 'package:pauz/services/sync_engine.dart';
 
 void main() {
@@ -21,7 +22,12 @@ void main() {
     }
     db = AppDatabase(NativeDatabase.memory());
     remote = FakeSnapshotRemote();
-    engine = SyncEngine(db: db, remote: remote, settingsBox: box);
+    engine = SyncEngine(
+      db: db,
+      remote: remote,
+      projectRemote: FakeProjectRemote(),
+      settingsBox: box,
+    );
   });
   tearDown(() async {
     await db.close();

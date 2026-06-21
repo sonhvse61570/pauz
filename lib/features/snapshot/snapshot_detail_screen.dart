@@ -54,6 +54,33 @@ class SnapshotDetailScreen extends ConsumerWidget {
                     ),
                   ],
                 ),
+                if (s.projectId != null)
+                  ref
+                      .watch(projectsProvider)
+                      .maybeWhen(
+                        data: (projects) {
+                          final p = projects
+                              .where((p) => p.id == s.projectId)
+                              .firstOrNull;
+                          if (p == null) return const SizedBox.shrink();
+                          return Padding(
+                            padding: const EdgeInsets.only(top: 12),
+                            child: Chip(
+                              avatar: CircleAvatar(
+                                backgroundColor: Color(
+                                  int.parse(
+                                    'FF${p.color.replaceFirst('#', '')}',
+                                    radix: 16,
+                                  ),
+                                ),
+                                radius: 7,
+                              ),
+                              label: Text(p.name),
+                            ),
+                          );
+                        },
+                        orElse: () => const SizedBox.shrink(),
+                      ),
                 if ((s.progress ?? '').isNotEmpty) ...[
                   const SizedBox(height: 30),
                   Text(

@@ -233,4 +233,32 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get linkOpenError => 'Couldn\'t open this link.';
+
+  @override
+  String get projectsTitle => 'Projects';
+
+  @override
+  String get projectsManage => 'Manage projects';
+
+  @override
+  String get projectsNew => 'New project';
+
+  @override
+  String get projectName => 'Project name';
+
+  @override
+  String get projectDelete => 'Delete';
+
+  @override
+  String get projectDeleteConfirm =>
+      'Delete this project? Its snapshots will keep, with no project.';
+
+  @override
+  String get projectNone => 'No project';
+
+  @override
+  String get snapshotProject => 'Project';
+
+  @override
+  String get filterByProject => 'Filter by project';
 }

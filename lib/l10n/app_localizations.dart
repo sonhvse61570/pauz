@@ -523,6 +523,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn\'t open this link.'**
   String get linkOpenError;
+
+  /// No description provided for @projectsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Projects'**
+  String get projectsTitle;
+
+  /// No description provided for @projectsManage.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage projects'**
+  String get projectsManage;
+
+  /// No description provided for @projectsNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New project'**
+  String get projectsNew;
+
+  /// No description provided for @projectName.
+  ///
+  /// In en, this message translates to:
+  /// **'Project name'**
+  String get projectName;
+
+  /// No description provided for @projectDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get projectDelete;
+
+  /// No description provided for @projectDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this project? Its snapshots will keep, with no project.'**
+  String get projectDeleteConfirm;
+
+  /// No description provided for @projectNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No project'**
+  String get projectNone;
+
+  /// No description provided for @snapshotProject.
+  ///
+  /// In en, this message translates to:
+  /// **'Project'**
+  String get snapshotProject;
+
+  /// No description provided for @filterByProject.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter by project'**
+  String get filterByProject;
 }
 
 class _AppLocalizationsDelegate

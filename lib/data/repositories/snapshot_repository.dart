@@ -22,6 +22,7 @@ class SnapshotRepository {
     String? nextStep,
     List<String> tags = const [],
     List<SnapshotLink> links = const [],
+    String? projectId,
   }) async {
     final id = _uuid.v4();
     // Phase 2: re-stamp this userId from the device UUID to the real auth.uid()
@@ -37,6 +38,7 @@ class SnapshotRepository {
         nextStep: Value(nextStep),
         tags: Value(encodeTags(tags)),
         links: Value(encodeLinks(links)),
+        projectId: Value(projectId),
         createdAt: ts,
         updatedAt: ts,
       ),

@@ -74,5 +74,14 @@
   "linkLabelHint": "Label (optional)",
   "linkUrlHint": "URL",
   "detailLinks": "Links",
-  "linkOpenError": "Couldn't open this link."
+  "linkOpenError": "Couldn't open this link.",
+  "projectsTitle": "Projects",
+  "projectsManage": "Manage projects",
+  "projectsNew": "New project",
+  "projectName": "Project name",
+  "projectDelete": "Delete",
+  "projectDeleteConfirm": "Delete this project? Its snapshots will keep, with no project.",
+  "projectNone": "No project",
+  "snapshotProject": "Project",
+  "filterByProject": "Filter by project"
 }
