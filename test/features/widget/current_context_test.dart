@@ -59,8 +59,10 @@ void main() {
     });
 
     test('returns null for an unrelated scheme', () {
-      expect(widgetRouteForUri(Uri.parse('https://example.com/snapshot/x')),
-          isNull);
+      expect(
+        widgetRouteForUri(Uri.parse('https://example.com/snapshot/x')),
+        isNull,
+      );
     });
 
     test('returns null for a pauz uri that is not a snapshot link', () {

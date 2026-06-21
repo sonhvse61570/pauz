@@ -59,11 +59,13 @@ void main() {
     expect(gateway.dataCalls.map((s) => s?.id).toList(), ['a', 'b']);
   });
 
-  test('pushes null once when active becomes empty, then stays quiet',
-      () async {
-    await service.sync([_snap(id: 'a', status: 'active', createdAt: 100)]);
-    await service.sync([_snap(id: 'a', status: 'resumed', createdAt: 100)]);
-    await service.sync(const []);
-    expect(gateway.dataCalls.map((s) => s?.id).toList(), ['a', null]);
-  });
+  test(
+    'pushes null once when active becomes empty, then stays quiet',
+    () async {
+      await service.sync([_snap(id: 'a', status: 'active', createdAt: 100)]);
+      await service.sync([_snap(id: 'a', status: 'resumed', createdAt: 100)]);
+      await service.sync(const []);
+      expect(gateway.dataCalls.map((s) => s?.id).toList(), ['a', null]);
+    },
+  );
 }
