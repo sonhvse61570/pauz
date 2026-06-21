@@ -49,7 +49,29 @@ dev_dependencies:
   flutter_lints: ^6.0.0
   drift_dev: ^2.34.0
   build_runner: ^2.15.0
+  flutter_launcher_icons: ^0.14.4
+  flutter_native_splash: ^2.4.8
 
 flutter:
   uses-material-design: true
   generate: true
+
+# App launcher icons (run: dart run flutter_launcher_icons)
+# Single default icon from the brand master art, applied to all flavors
+# (iOS flavor wiring is pending — see docs).
+flutter_launcher_icons:
+  image_path: "design/icons/master/pauz-master-square-1024.png"
+  android: true
+  ios: true
+  remove_alpha_ios: true
+  background_color_ios: "#534AB7"
+  adaptive_icon_background: "#534AB7"
+  adaptive_icon_foreground: "design/icons/master/pauz-master-square-1024.png"
+
+# Splash screen (run: dart run flutter_native_splash:create)
+flutter_native_splash:
+  color: "#534AB7"
+  image: "design/icons/master/pauz-master-square-1024.png"
+  android_12:
+    color: "#534AB7"
+    image: "design/icons/master/pauz-master-square-1024.png"
