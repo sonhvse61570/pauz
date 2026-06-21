@@ -24,6 +24,7 @@ import '../data/repositories/snapshot_repository.dart';
 import '../features/stats/period_stats.dart';
 import '../l10n/app_localizations.dart';
 import '../features/widget/current_context.dart';
+import '../services/analytics.dart';
 import '../services/fln_reminder_notifier.dart';
 import '../services/home_widget_gateway.dart';
 import '../services/reminder_notifier.dart';
@@ -40,6 +41,13 @@ final envProvider = Provider<Env>(
 final supabaseClientProvider = Provider<SupabaseClient>(
   (ref) => throw UnimplementedError('override in bootstrap'),
 );
+
+/// PostHog when a key is configured for this flavor, otherwise a silent no-op.
+/// Selection happens once at first read.
+final analyticsProvider = Provider<Analytics>((ref) {
+  final env = ref.watch(envProvider);
+  return env.posthogApiKey.isEmpty ? NoopAnalytics() : PostHogAnalytics();
+});
 
 final databaseProvider = Provider<AppDatabase>((ref) {
   final db = AppDatabase(openConnection());
