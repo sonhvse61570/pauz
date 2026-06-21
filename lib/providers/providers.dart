@@ -17,6 +17,7 @@ import '../data/remote/snapshot_remote.dart';
 import '../data/remote/supabase_auth.dart';
 import '../data/remote/supabase_snapshot_remote.dart';
 import '../data/repositories/snapshot_repository.dart';
+import '../features/stats/period_stats.dart';
 import '../l10n/app_localizations.dart';
 import '../services/fln_reminder_notifier.dart';
 import '../services/reminder_notifier.dart';
@@ -267,3 +268,21 @@ class _ReminderLifecycleObserver extends WidgetsBindingObserver {
     }
   }
 }
+
+class StatsPeriodNotifier extends Notifier<StatsPeriod> {
+  @override
+  StatsPeriod build() => StatsPeriod.today;
+  void set(StatsPeriod period) => state = period;
+}
+
+final statsPeriodProvider = NotifierProvider<StatsPeriodNotifier, StatsPeriod>(
+  StatsPeriodNotifier.new,
+);
+
+/// Recomputes whenever the snapshot stream or the selected period changes.
+/// While the stream is loading it computes over an empty list (-> empty stats).
+final statsProvider = Provider.autoDispose<PeriodStats>((ref) {
+  final all = ref.watch(allSnapshotsProvider).value ?? const <Snapshot>[];
+  final period = ref.watch(statsPeriodProvider);
+  return PeriodStats.compute(filterByPeriod(all, period, DateTime.now()));
+});

@@ -60,5 +60,13 @@
   "reminderBody": "Snapshot lại context trước khi quên mạch làm việc.",
   "settingsReminders": "Nhắc nhở",
   "settingsRemindersSubtitle": "Nhắc tôi snapshot sau khi bị gián đoạn.",
-  "settingsRemindersBlocked": "Thông báo đang bị tắt trong cài đặt hệ thống."
+  "settingsRemindersBlocked": "Thông báo đang bị tắt trong cài đặt hệ thống.",
+  "statsPeriodToday": "Hôm nay",
+  "statsPeriodWeek": "Tuần",
+  "statsPeriodAll": "Tất cả",
+  "statsFocusTime": "Thời gian tập trung",
+  "statsInterrupts": "Gián đoạn",
+  "statsAvgInterrupt": "TB gián đoạn",
+  "statsByTag": "Theo tag",
+  "statsEmpty": "Chưa có snapshot nào trong khoảng này."
 }

@@ -191,4 +191,28 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get settingsRemindersBlocked =>
       'Thông báo đang bị tắt trong cài đặt hệ thống.';
+
+  @override
+  String get statsPeriodToday => 'Hôm nay';
+
+  @override
+  String get statsPeriodWeek => 'Tuần';
+
+  @override
+  String get statsPeriodAll => 'Tất cả';
+
+  @override
+  String get statsFocusTime => 'Thời gian tập trung';
+
+  @override
+  String get statsInterrupts => 'Gián đoạn';
+
+  @override
+  String get statsAvgInterrupt => 'TB gián đoạn';
+
+  @override
+  String get statsByTag => 'Theo tag';
+
+  @override
+  String get statsEmpty => 'Chưa có snapshot nào trong khoảng này.';
 }

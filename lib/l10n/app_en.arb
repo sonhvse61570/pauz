@@ -60,5 +60,13 @@
   "reminderBody": "Snapshot your context before you lose your flow.",
   "settingsReminders": "Reminders",
   "settingsRemindersSubtitle": "Nudge me to snapshot after an interruption.",
-  "settingsRemindersBlocked": "Notifications are blocked in system settings."
+  "settingsRemindersBlocked": "Notifications are blocked in system settings.",
+  "statsPeriodToday": "Today",
+  "statsPeriodWeek": "Week",
+  "statsPeriodAll": "All",
+  "statsFocusTime": "Focus time",
+  "statsInterrupts": "Interrupts",
+  "statsAvgInterrupt": "Avg interrupt",
+  "statsByTag": "By tag",
+  "statsEmpty": "No snapshots in this period yet."
 }
