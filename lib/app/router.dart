@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../features/auth/auth_screen.dart';
+import '../features/projects/projects_screen.dart';
 import '../features/home/home_screen.dart';
 import '../features/settings/settings_screen.dart';
 import '../features/snapshot/snapshot_confirm_screen.dart';
@@ -46,6 +47,7 @@ GoRouter buildRouter() {
         ],
       ),
       GoRoute(path: '/auth', builder: (c, s) => const AuthScreen()),
+      GoRoute(path: '/projects', builder: (c, s) => const ProjectsScreen()),
       GoRoute(
         path: '/snapshot/create',
         builder: (c, s) => const SnapshotCreateScreen(),

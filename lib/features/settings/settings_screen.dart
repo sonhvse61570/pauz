@@ -38,6 +38,13 @@ class SettingsScreen extends ConsumerWidget {
             },
           ),
           const Divider(height: 0),
+          ListTile(
+            key: const Key('settings_projects'),
+            leading: const Icon(Icons.folder_outlined),
+            title: Text(t.projectsManage),
+            onTap: () => context.go('/projects'),
+          ),
+          const Divider(height: 0),
           if (user == null)
             ListTile(
               leading: const Icon(Icons.cloud_off_outlined),
