@@ -261,4 +261,47 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get filterByProject => 'Lọc theo dự án';
+
+  @override
+  String get onbSlide1Title => 'Tạm dừng sự hỗn loạn.';
+
+  @override
+  String get onbSlide1Body =>
+      'Mỗi lần bị ngắt quãng tốn khoảng 23 phút để lấy lại tập trung. Pauz giữ lại mạch làm việc cho bạn.';
+
+  @override
+  String get onbSlide2Title => 'Lưu lại trong 30 giây.';
+
+  @override
+  String get onbSlide2Body =>
+      'Ba trường nhanh gọn — đang làm gì, đến đâu, bước tiếp theo. Đó là snapshot của bạn.';
+
+  @override
+  String get onbSlide3Title => 'Quay lại rõ ràng.';
+
+  @override
+  String get onbSlide3Body =>
+      'Chạm widget trên màn hình khoá và trở lại mạch làm việc trong chưa đầy năm giây.';
+
+  @override
+  String get onbPermTitle => 'Giữ đúng nhịp';
+
+  @override
+  String get onbPermBody =>
+      'Một lời nhắc nhẹ nhàng sau khi bị gián đoạn giúp bạn quay lại. Tối đa hai lần mỗi ngày — không làm phiền.';
+
+  @override
+  String get onbEnableReminders => 'Bật nhắc nhở';
+
+  @override
+  String get onbMaybeLater => 'Để sau';
+
+  @override
+  String get onbNext => 'Tiếp tục';
+
+  @override
+  String get onbGetStarted => 'Bắt đầu';
+
+  @override
+  String get onbSkip => 'Bỏ qua';
 }

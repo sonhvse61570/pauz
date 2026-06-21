@@ -261,4 +261,47 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get filterByProject => 'Filter by project';
+
+  @override
+  String get onbSlide1Title => 'Pause the chaos.';
+
+  @override
+  String get onbSlide1Body =>
+      'Getting interrupted costs you ~23 minutes to refocus. Pauz saves your place so you don\'t lose it.';
+
+  @override
+  String get onbSlide2Title => 'Capture in 30 seconds.';
+
+  @override
+  String get onbSlide2Body =>
+      'Three quick fields — what you\'re doing, where you got to, the next step. That\'s your snapshot.';
+
+  @override
+  String get onbSlide3Title => 'Resume with clarity.';
+
+  @override
+  String get onbSlide3Body =>
+      'Tap the Lock Screen widget and you\'re back in flow in under five seconds.';
+
+  @override
+  String get onbPermTitle => 'Stay on track';
+
+  @override
+  String get onbPermBody =>
+      'A gentle nudge after an interruption helps you come back. We send at most two a day — never spammy.';
+
+  @override
+  String get onbEnableReminders => 'Enable reminders';
+
+  @override
+  String get onbMaybeLater => 'Maybe later';
+
+  @override
+  String get onbNext => 'Next';
+
+  @override
+  String get onbGetStarted => 'Get started';
+
+  @override
+  String get onbSkip => 'Skip';
 }

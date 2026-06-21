@@ -83,5 +83,18 @@
   "projectDeleteConfirm": "Delete this project? Its snapshots will keep, with no project.",
   "projectNone": "No project",
   "snapshotProject": "Project",
-  "filterByProject": "Filter by project"
+  "filterByProject": "Filter by project",
+  "onbSlide1Title": "Pause the chaos.",
+  "onbSlide1Body": "Getting interrupted costs you ~23 minutes to refocus. Pauz saves your place so you don't lose it.",
+  "onbSlide2Title": "Capture in 30 seconds.",
+  "onbSlide2Body": "Three quick fields — what you're doing, where you got to, the next step. That's your snapshot.",
+  "onbSlide3Title": "Resume with clarity.",
+  "onbSlide3Body": "Tap the Lock Screen widget and you're back in flow in under five seconds.",
+  "onbPermTitle": "Stay on track",
+  "onbPermBody": "A gentle nudge after an interruption helps you come back. We send at most two a day — never spammy.",
+  "onbEnableReminders": "Enable reminders",
+  "onbMaybeLater": "Maybe later",
+  "onbNext": "Next",
+  "onbGetStarted": "Get started",
+  "onbSkip": "Skip"
 }
