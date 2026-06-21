@@ -233,4 +233,32 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get linkOpenError => 'Không mở được liên kết này.';
+
+  @override
+  String get projectsTitle => 'Dự án';
+
+  @override
+  String get projectsManage => 'Quản lý dự án';
+
+  @override
+  String get projectsNew => 'Dự án mới';
+
+  @override
+  String get projectName => 'Tên dự án';
+
+  @override
+  String get projectDelete => 'Xoá';
+
+  @override
+  String get projectDeleteConfirm =>
+      'Xoá dự án này? Các snapshot vẫn giữ lại, không thuộc dự án nào.';
+
+  @override
+  String get projectNone => 'Không có dự án';
+
+  @override
+  String get snapshotProject => 'Dự án';
+
+  @override
+  String get filterByProject => 'Lọc theo dự án';
 }

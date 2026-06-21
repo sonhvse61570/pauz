@@ -74,5 +74,14 @@
   "linkLabelHint": "Nhãn (tùy chọn)",
   "linkUrlHint": "URL",
   "detailLinks": "Liên kết",
-  "linkOpenError": "Không mở được liên kết này."
+  "linkOpenError": "Không mở được liên kết này.",
+  "projectsTitle": "Dự án",
+  "projectsManage": "Quản lý dự án",
+  "projectsNew": "Dự án mới",
+  "projectName": "Tên dự án",
+  "projectDelete": "Xoá",
+  "projectDeleteConfirm": "Xoá dự án này? Các snapshot vẫn giữ lại, không thuộc dự án nào.",
+  "projectNone": "Không có dự án",
+  "snapshotProject": "Dự án",
+  "filterByProject": "Lọc theo dự án"
 }
