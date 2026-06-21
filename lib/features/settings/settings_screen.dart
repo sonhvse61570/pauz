@@ -39,10 +39,10 @@ class SettingsScreen extends ConsumerWidget {
           ),
           const Divider(height: 0),
           ListTile(
-            key: const Key('settings_projects'),
-            leading: const Icon(Icons.folder_outlined),
-            title: Text(t.projectsManage),
-            onTap: () => context.go('/projects'),
+            key: const Key('settings_language'),
+            leading: const Icon(Icons.language_outlined),
+            title: Text(t.settingsLanguage),
+            onTap: () => context.push('/language'),
           ),
           const Divider(height: 0),
           if (user == null)
@@ -50,7 +50,7 @@ class SettingsScreen extends ConsumerWidget {
               leading: const Icon(Icons.cloud_off_outlined),
               title: Text(t.settingsSignInToSync),
               subtitle: Text(t.settingsSyncOff),
-              onTap: () => context.go('/auth'),
+              onTap: () => context.push('/auth'),
             )
           else ...[
             ListTile(

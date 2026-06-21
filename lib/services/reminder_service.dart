@@ -48,7 +48,9 @@ class ReminderService {
     await _box.put(_countKey, next.toString());
   }
 
-  Future<void> onAppPaused({
+  /// Returns whether a reminder was actually scheduled (used to emit the
+  /// `reminder_received` analytics event).
+  Future<bool> onAppPaused({
     required Duration activeForeground,
     required String title,
     required String body,
@@ -59,7 +61,7 @@ class ReminderService {
       permissionGranted: await _notifier.hasPermission(),
       todayCount: _todayCount(),
     );
-    if (!allowed) return;
+    if (!allowed) return false;
     await _notifier.schedule(
       id: _reminderId,
       title: title,
@@ -68,6 +70,7 @@ class ReminderService {
       payload: '/snapshot/create',
     );
     await _bumpCount();
+    return true;
   }
 
   Future<void> onSnapshotCreated() => _notifier.cancel(_reminderId);

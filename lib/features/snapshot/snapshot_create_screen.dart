@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import '../../app/theme.dart';
 import '../../l10n/app_localizations.dart';
 import '../../providers/providers.dart';
+import '../../services/analytics.dart';
 import 'widgets/snapshot_form.dart';
 
 class SnapshotCreateScreen extends ConsumerStatefulWidget {
@@ -48,6 +49,11 @@ class _State extends ConsumerState<SnapshotCreateScreen> {
             links: d.links,
             projectId: d.projectId,
           );
+      ref.read(analyticsProvider).track(AnalyticsEvent.snapshotCreated, {
+        'has_tag': d.tags.isNotEmpty,
+        'has_project': d.projectId != null,
+        'link_count': d.links.length,
+      });
       await ref.read(reminderServiceProvider).onSnapshotCreated();
       router.go('/snapshot/confirm?id=$id');
     } catch (_) {
@@ -68,7 +74,7 @@ class _State extends ConsumerState<SnapshotCreateScreen> {
         title: Text(t.createTitle),
         actions: [
           Padding(
-            padding: const EdgeInsets.only(right: 16),
+            padding: const EdgeInsetsDirectional.only(end: 16),
             child: Chip(
               avatar: const Icon(
                 Icons.timer_outlined,

@@ -24,7 +24,10 @@ import '../data/repositories/snapshot_repository.dart';
 import '../features/stats/period_stats.dart';
 import '../l10n/app_localizations.dart';
 import '../features/widget/current_context.dart';
+import '../services/ai_summary_service.dart';
+import '../services/analytics.dart';
 import '../services/fln_reminder_notifier.dart';
+import '../services/onboarding_service.dart';
 import '../services/home_widget_gateway.dart';
 import '../services/reminder_notifier.dart';
 import '../services/reminder_service.dart';
@@ -41,6 +44,13 @@ final supabaseClientProvider = Provider<SupabaseClient>(
   (ref) => throw UnimplementedError('override in bootstrap'),
 );
 
+/// PostHog when a key is configured for this flavor, otherwise a silent no-op.
+/// Selection happens once at first read.
+final analyticsProvider = Provider<Analytics>((ref) {
+  final env = ref.watch(envProvider);
+  return env.posthogApiKey.isEmpty ? NoopAnalytics() : PostHogAnalytics();
+});
+
 final databaseProvider = Provider<AppDatabase>((ref) {
   final db = AppDatabase(openConnection());
   ref.onDispose(db.close);
@@ -54,6 +64,10 @@ final settingsBoxProvider = Provider<Box<String>>((ref) {
 final deviceUserProvider = Provider<DeviceUser>((ref) {
   return DeviceUser(ref.watch(settingsBoxProvider));
 });
+
+final onboardingServiceProvider = Provider<OnboardingService>(
+  (ref) => OnboardingService(ref.watch(settingsBoxProvider)),
+);
 
 final snapshotRepositoryProvider = Provider<SnapshotRepository>((ref) {
   return SnapshotRepository(
@@ -98,6 +112,9 @@ class LocaleNotifier extends Notifier<Locale> {
   void setLocale(String code) {
     ref.read(settingsBoxProvider).put(_key, code);
     state = Locale(code);
+    ref.read(analyticsProvider).track(AnalyticsEvent.languageChanged, {
+      'locale': code,
+    });
   }
 }
 
@@ -105,7 +122,10 @@ final localeProvider = NotifierProvider<LocaleNotifier, Locale>(
   LocaleNotifier.new,
 );
 
-final routerProvider = Provider<GoRouter>((ref) => buildRouter());
+final routerProvider = Provider<GoRouter>((ref) {
+  final onboarding = ref.watch(onboardingServiceProvider);
+  return buildRouter(isOnboardingDone: onboarding.isDone);
+});
 
 final supabaseAuthProvider = Provider<SupabaseAuth>(
   (ref) => SupabaseAuth(ref.watch(supabaseClientProvider)),
@@ -202,6 +222,7 @@ final syncControllerProvider = Provider<void>((ref) {
   // App-lifecycle trigger: re-sync on resume.
   final observer = _SyncLifecycleObserver(
     onResume: () async {
+      ref.read(analyticsProvider).track(AnalyticsEvent.appOpened);
       final userId = ref.read(supabaseAuthProvider).currentUserId;
       if (userId == null) return;
       await ref.read(syncEngineProvider).syncNow(userId);
@@ -264,6 +285,7 @@ final reminderControllerProvider = Provider<void>((ref) {
 
   if (notifier is FlnReminderNotifier) {
     notifier.onTap = (payload) {
+      ref.read(analyticsProvider).track(AnalyticsEvent.reminderTapped);
       WidgetsBinding.instance.addPostFrameCallback(
         (_) => ref.read(routerProvider).go(payload),
       );
@@ -277,11 +299,14 @@ final reminderControllerProvider = Provider<void>((ref) {
   final observer = _ReminderLifecycleObserver(
     onPaused: (activeForeground) async {
       final l = await AppLocalizations.delegate.load(ref.read(localeProvider));
-      await service.onAppPaused(
+      final scheduled = await service.onAppPaused(
         activeForeground: activeForeground,
         title: l.reminderTitle,
         body: l.reminderBody,
       );
+      if (scheduled) {
+        ref.read(analyticsProvider).track(AnalyticsEvent.reminderReceived);
+      }
     },
   );
   WidgetsBinding.instance.addObserver(observer);
@@ -318,6 +343,7 @@ final widgetSyncControllerProvider = Provider<void>((ref) {
     gateway.onClick = (uri) {
       final route = widgetRouteForUri(uri);
       if (route == null) return;
+      ref.read(analyticsProvider).track(AnalyticsEvent.widgetTapped);
       WidgetsBinding.instance.addPostFrameCallback(
         (_) => ref.read(routerProvider).go(route),
       );
@@ -341,6 +367,29 @@ class StatsPeriodNotifier extends Notifier<StatsPeriod> {
 final statsPeriodProvider = NotifierProvider<StatsPeriodNotifier, StatsPeriod>(
   StatsPeriodNotifier.new,
 );
+
+/// Calls the `ai-summary` edge function, caching one result per (day, locale).
+final aiSummaryServiceProvider = Provider<AiSummaryService>((ref) {
+  final client = ref.watch(supabaseClientProvider);
+  return AiSummaryService(
+    cache: ref.watch(settingsBoxProvider),
+    invoke: (date, locale) async {
+      final res = await client.functions.invoke(
+        'ai-summary',
+        body: {'date': date, 'locale': locale},
+      );
+      final data = res.data;
+      return data is Map ? data.cast<String, dynamic>() : <String, dynamic>{};
+    },
+  );
+});
+
+/// Today's AI summary for the active locale. autoDispose so it re-fetches when
+/// the Stats tab is reopened (and respects the per-day client cache).
+final todaySummaryProvider = FutureProvider.autoDispose<AiSummary>((ref) {
+  final locale = ref.watch(localeProvider).languageCode;
+  return ref.watch(aiSummaryServiceProvider).forDay(DateTime.now(), locale);
+});
 
 /// Recomputes whenever the snapshot stream or the selected period changes.
 /// While the stream is loading it computes over an empty list (-> empty stats).

@@ -41,6 +41,10 @@ class StatsScreen extends ConsumerWidget {
             onSelectionChanged: (s) =>
                 ref.read(statsPeriodProvider.notifier).set(s.first),
           ),
+          if (period == StatsPeriod.today) ...[
+            const SizedBox(height: 16),
+            _AiSummaryCard(),
+          ],
           const SizedBox(height: 16),
           if (stats.interruptCount == 0)
             Padding(
@@ -86,6 +90,55 @@ class StatsScreen extends ConsumerWidget {
           ],
         ],
       ),
+    );
+  }
+}
+
+/// Today's AI-written day summary. Renders nothing when there's no summary
+/// (empty day, or the edge function isn't deployed yet) and a quiet spinner
+/// while it loads — never blocks the rest of the Stats screen.
+class _AiSummaryCard extends ConsumerWidget {
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final t = AppLocalizations.of(context);
+    final async = ref.watch(todaySummaryProvider);
+    return async.when(
+      loading: () => const Padding(
+        padding: EdgeInsets.symmetric(vertical: 8),
+        child: Center(
+          child: SizedBox(
+            width: 18,
+            height: 18,
+            child: CircularProgressIndicator(strokeWidth: 2),
+          ),
+        ),
+      ),
+      error: (_, _) => const SizedBox.shrink(),
+      data: (summary) {
+        if (summary.isEmpty) return const SizedBox.shrink();
+        return Card(
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    const Icon(Icons.auto_awesome_outlined, size: 18),
+                    const SizedBox(width: 8),
+                    Text(
+                      t.statsAiSummaryTitle,
+                      style: Theme.of(context).textTheme.titleSmall,
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 8),
+                Text(summary.summary),
+              ],
+            ),
+          ),
+        );
+      },
     );
   }
 }

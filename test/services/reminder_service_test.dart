@@ -76,4 +76,25 @@ void main() {
   test('isEnabled defaults to true', () {
     expect(service().isEnabled, isTrue);
   });
+
+  test(
+    'onAppPaused returns true when it schedules, false when blocked',
+    () async {
+      final s = service();
+      final scheduled = await s.onAppPaused(
+        activeForeground: longFg,
+        title: copy.title,
+        body: copy.body,
+      );
+      expect(scheduled, isTrue);
+
+      await s.setEnabled(false);
+      final blocked = await s.onAppPaused(
+        activeForeground: longFg,
+        title: copy.title,
+        body: copy.body,
+      );
+      expect(blocked, isFalse);
+    },
+  );
 }
