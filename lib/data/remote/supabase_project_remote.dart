@@ -9,8 +9,10 @@ class SupabaseProjectRemote implements ProjectRemote {
 
   static const _table = 'projects';
 
-  String _iso(int millis) =>
-      DateTime.fromMillisecondsSinceEpoch(millis, isUtc: true).toIso8601String();
+  String _iso(int millis) => DateTime.fromMillisecondsSinceEpoch(
+    millis,
+    isUtc: true,
+  ).toIso8601String();
   int _millis(String iso) => DateTime.parse(iso).millisecondsSinceEpoch;
 
   Map<String, dynamic> _toRow(RemoteProject p) => {
