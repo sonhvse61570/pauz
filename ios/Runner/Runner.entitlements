@@ -4,7 +4,9 @@
 <dict>
 	<key>com.apple.security.application-groups</key>
 	<array>
-		<string>$(APP_GROUP_ID)</string>
+		<string>group.app.pauz.dev</string>
+		<string>group.app.pauz.qc</string>
+		<string>group.app.pauz</string>
 	</array>
 </dict>
 </plist>
