@@ -32,10 +32,7 @@ GoRouter buildRouter() {
           ),
           StatefulShellBranch(
             routes: [
-              GoRoute(
-                path: '/stats',
-                builder: (c, s) => const StatsScreen(),
-              ),
+              GoRoute(path: '/stats', builder: (c, s) => const StatsScreen()),
             ],
           ),
           StatefulShellBranch(

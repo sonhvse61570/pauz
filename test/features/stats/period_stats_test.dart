@@ -3,23 +3,19 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:pauz/data/local/database.dart';
 import 'package:pauz/features/stats/period_stats.dart';
 
-Snapshot snap(
-  String id,
-  int created, {
-  int? resumed,
-  String tags = '[]',
-}) => Snapshot(
-  id: id,
-  userId: 'u',
-  task: 't',
-  tags: tags,
-  links: '[]',
-  status: resumed == null ? 'active' : 'resumed',
-  createdAt: created,
-  updatedAt: created,
-  resumedAt: resumed,
-  isSynced: false,
-);
+Snapshot snap(String id, int created, {int? resumed, String tags = '[]'}) =>
+    Snapshot(
+      id: id,
+      userId: 'u',
+      task: 't',
+      tags: tags,
+      links: '[]',
+      status: resumed == null ? 'active' : 'resumed',
+      createdAt: created,
+      updatedAt: created,
+      resumedAt: resumed,
+      isSynced: false,
+    );
 
 int ms(int y, int m, int d, [int h = 9]) =>
     DateTime(y, m, d, h).millisecondsSinceEpoch;

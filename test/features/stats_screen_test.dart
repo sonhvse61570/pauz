@@ -23,9 +23,7 @@ Snapshot snap(String id, int created, {String tags = '[]'}) => Snapshot(
 );
 
 Widget harness(List<Snapshot> snaps) => ProviderScope(
-  overrides: [
-    allSnapshotsProvider.overrideWith((ref) => Stream.value(snaps)),
-  ],
+  overrides: [allSnapshotsProvider.overrideWith((ref) => Stream.value(snaps))],
   child: const MaterialApp(
     localizationsDelegates: AppLocalizations.localizationsDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
@@ -67,9 +65,7 @@ void main() {
   ) async {
     final today = DateTime.now().millisecondsSinceEpoch;
     final old = DateTime(2020, 1, 1).millisecondsSinceEpoch;
-    await tester.pumpWidget(
-      harness([snap('today', today), snap('old', old)]),
-    );
+    await tester.pumpWidget(harness([snap('today', today), snap('old', old)]));
     await tester.pumpAndSettle();
 
     // Default period = today -> only 1 snapshot.

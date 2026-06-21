@@ -275,8 +275,9 @@ class StatsPeriodNotifier extends Notifier<StatsPeriod> {
   void set(StatsPeriod period) => state = period;
 }
 
-final statsPeriodProvider =
-    NotifierProvider<StatsPeriodNotifier, StatsPeriod>(StatsPeriodNotifier.new);
+final statsPeriodProvider = NotifierProvider<StatsPeriodNotifier, StatsPeriod>(
+  StatsPeriodNotifier.new,
+);
 
 /// Recomputes whenever the snapshot stream or the selected period changes.
 /// While the stream is loading it computes over an empty list (-> empty stats).

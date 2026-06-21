@@ -12,9 +12,7 @@ class TagBarChart extends StatelessWidget {
   Widget build(BuildContext context) {
     final entries = counts.entries.toList()
       ..sort((a, b) => b.value.compareTo(a.value));
-    final maxY = entries.isEmpty
-        ? 1.0
-        : entries.first.value.toDouble();
+    final maxY = entries.isEmpty ? 1.0 : entries.first.value.toDouble();
 
     return SizedBox(
       height: 200,
