@@ -1,9 +1,12 @@
 // test/features/snapshot_links_form_test.dart
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pauz/data/local/converters.dart';
+import 'package:pauz/data/local/database.dart';
 import 'package:pauz/features/snapshot/widgets/snapshot_form.dart';
 import 'package:pauz/l10n/app_localizations.dart';
+import 'package:pauz/providers/providers.dart';
 
 Future<SnapshotDraft> _fillAndSave(
   WidgetTester tester, {
@@ -12,12 +15,18 @@ Future<SnapshotDraft> _fillAndSave(
 }) async {
   late SnapshotDraft captured;
   await tester.pumpWidget(
-    MaterialApp(
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
-      supportedLocales: AppLocalizations.supportedLocales,
-      home: Scaffold(body: SnapshotForm(onSave: (d) => captured = d)),
+    ProviderScope(
+      overrides: [
+        projectsProvider.overrideWith((ref) => Stream.value(<Project>[])),
+      ],
+      child: MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Scaffold(body: SnapshotForm(onSave: (d) => captured = d)),
+      ),
     ),
   );
+  await tester.pumpAndSettle();
   await tester.enterText(find.byKey(const Key('field_task')), task);
   for (var i = 0; i < links.length; i++) {
     await tester.tap(find.byKey(const Key('add_link')));
@@ -25,7 +34,8 @@ Future<SnapshotDraft> _fillAndSave(
     await tester.enterText(find.byKey(Key('link_label_$i')), links[i].label);
     await tester.enterText(find.byKey(Key('link_url_$i')), links[i].url);
   }
-  await tester.ensureVisible(find.byKey(const Key('save_snapshot')));
+  // save_snapshot is at the bottom of the ListView — scroll it into view
+  await tester.drag(find.byType(ListView).first, const Offset(0, -500));
   await tester.pump();
   await tester.tap(find.byKey(const Key('save_snapshot')));
   await tester.pump();
