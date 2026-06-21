@@ -13,6 +13,10 @@ class SettingsScreen extends ConsumerWidget {
     final t = AppLocalizations.of(context);
     final user = ref.watch(authStateProvider).value;
     final remindersOn = ref.watch(reminderEnabledProvider);
+    // Show the OS-blocked hint only when reminders are on but permission was
+    // denied (value resolved to false; null while loading is treated as ok).
+    final remindersBlocked =
+        remindersOn && ref.watch(reminderPermissionProvider).value == false;
     return Scaffold(
       appBar: AppBar(title: Text(t.navSettings)),
       body: ListView(
@@ -21,9 +25,17 @@ class SettingsScreen extends ConsumerWidget {
             key: const Key('settings_reminders'),
             secondary: const Icon(Icons.notifications_active_outlined),
             title: Text(t.settingsReminders),
-            subtitle: Text(t.settingsRemindersSubtitle),
+            subtitle: Text(
+              remindersBlocked
+                  ? t.settingsRemindersBlocked
+                  : t.settingsRemindersSubtitle,
+            ),
             value: remindersOn,
-            onChanged: (v) => ref.read(reminderEnabledProvider.notifier).set(v),
+            onChanged: (v) async {
+              await ref.read(reminderEnabledProvider.notifier).set(v);
+              // Re-check OS permission after enabling triggers the prompt.
+              ref.invalidate(reminderPermissionProvider);
+            },
           ),
           const Divider(height: 0),
           if (user == null)

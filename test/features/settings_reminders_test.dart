@@ -125,27 +125,35 @@ class _FakeBox implements Box<String> {
 }
 
 void main() {
+  Widget harness({
+    required ReminderService service,
+    required ReminderNotifier notifier,
+  }) {
+    return ProviderScope(
+      overrides: [
+        // Override the notifier so the permission FutureProvider never reaches
+        // a real platform channel in tests.
+        reminderNotifierProvider.overrideWithValue(notifier),
+        reminderServiceProvider.overrideWithValue(service),
+        // authStateProvider is a StreamProvider backed by Supabase; override
+        // it with a settled value so pumpAndSettle can finish.
+        authStateProvider.overrideWithValue(const AsyncData(null)),
+      ],
+      child: const MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: SettingsScreen(),
+      ),
+    );
+  }
+
   testWidgets('reminders switch reflects and toggles the service', (
     tester,
   ) async {
-    final box = _FakeBox();
-    final service = ReminderService(notifier: FakeReminderNotifier(), box: box);
+    final notifier = FakeReminderNotifier();
+    final service = ReminderService(notifier: notifier, box: _FakeBox());
 
-    await tester.pumpWidget(
-      ProviderScope(
-        overrides: [
-          reminderServiceProvider.overrideWithValue(service),
-          // authStateProvider is a StreamProvider backed by Supabase; override
-          // it with a settled value so pumpAndSettle can finish.
-          authStateProvider.overrideWithValue(const AsyncData(null)),
-        ],
-        child: const MaterialApp(
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
-          supportedLocales: AppLocalizations.supportedLocales,
-          home: SettingsScreen(),
-        ),
-      ),
-    );
+    await tester.pumpWidget(harness(service: service, notifier: notifier));
     await tester.pumpAndSettle();
 
     final sw = find.byKey(const Key('settings_reminders'));
@@ -155,5 +163,26 @@ void main() {
     await tester.tap(sw);
     await tester.pumpAndSettle();
     expect(service.isEnabled, isFalse);
+  });
+
+  testWidgets('shows the blocked hint when enabled but permission denied', (
+    tester,
+  ) async {
+    final notifier = FakeReminderNotifier(permission: false);
+    final service = ReminderService(notifier: notifier, box: _FakeBox());
+
+    await tester.pumpWidget(harness(service: service, notifier: notifier));
+    await tester.pumpAndSettle();
+
+    // Enabled by default + permission denied -> blocked subtitle, not the
+    // normal nudge subtitle.
+    expect(
+      find.text('Notifications are blocked in system settings.'),
+      findsOneWidget,
+    );
+    expect(
+      find.text('Nudge me to snapshot after an interruption.'),
+      findsNothing,
+    );
   });
 }
