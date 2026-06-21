@@ -209,8 +209,9 @@ class ReminderEnabledNotifier extends Notifier<bool> {
   }
 }
 
-final reminderEnabledProvider =
-    NotifierProvider<ReminderEnabledNotifier, bool>(ReminderEnabledNotifier.new);
+final reminderEnabledProvider = NotifierProvider<ReminderEnabledNotifier, bool>(
+  ReminderEnabledNotifier.new,
+);
 
 /// Eager — initializes notifications, routes taps, requests permission on first
 /// launch when enabled, and schedules interrupt reminders on app pause.
