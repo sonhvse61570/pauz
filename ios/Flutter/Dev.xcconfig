@@ -1,0 +1,3 @@
+#include "Generated.xcconfig"
+PRODUCT_BUNDLE_IDENTIFIER = app.pauz.dev
+DISPLAY_NAME = Pauz Dev

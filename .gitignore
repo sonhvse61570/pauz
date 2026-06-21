@@ -137,3 +137,7 @@ app.*.symbols
 *.g.dart
 # macOS
 .DS_Store
+
+# Env secrets — never commit (example.json is the committed template)
+/env/*.json
+!/env/example.json

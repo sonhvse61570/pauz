@@ -72,6 +72,36 @@ class AppDatabase extends _$AppDatabase {
       update(snapshots).replace(c);
 
   Future<int> enqueue(SyncQueueCompanion c) => into(syncQueue).insert(c);
+
+  Future<List<SyncQueueData>> getPendingSyncOps() {
+    return (select(syncQueue)..orderBy([(t) => OrderingTerm.asc(t.id)])).get();
+  }
+
+  Future<void> deleteSyncOp(int id) =>
+      (delete(syncQueue)..where((t) => t.id.equals(id))).go();
+
+  Future<void> markSnapshotSynced(String id) {
+    return (update(snapshots)..where((t) => t.id.equals(id)))
+        .write(const SnapshotsCompanion(isSynced: Value(true)));
+  }
+
+  Future<void> upsertSnapshotFromRemote(SnapshotsCompanion c) =>
+      into(snapshots).insertOnConflictUpdate(c);
+
+  Future<int> restampUserId(String oldId, String newId, int now) {
+    return (update(snapshots)..where((t) => t.userId.equals(oldId))).write(
+      SnapshotsCompanion(
+        userId: Value(newId),
+        updatedAt: Value(now),
+        isSynced: const Value(false),
+      ),
+    );
+  }
+
+  Future<List<String>> getPendingRestampRows(String oldUserId) async {
+    final rows = await (select(snapshots)..where((t) => t.userId.equals(oldUserId))).get();
+    return rows.map((r) => r.id).toList();
+  }
 }
 
 LazyDatabase openConnection() {

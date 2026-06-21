@@ -144,4 +144,33 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get cardNextPrefix => 'Tiếp · ';
+
+  @override
+  String get authContinueGoogle => 'Tiếp tục với Google';
+
+  @override
+  String get authContinueApple => 'Tiếp tục với Apple';
+
+  @override
+  String get authTagline => 'Tạm dừng hỗn loạn.\nTiếp tục với sự rõ ràng.';
+
+  @override
+  String get authError => 'Đăng nhập thất bại. Vui lòng thử lại.';
+
+  @override
+  String get settingsSignInToSync => 'Đăng nhập để đồng bộ';
+
+  @override
+  String settingsSignedInAs(Object name) {
+    return 'Đã đăng nhập: $name';
+  }
+
+  @override
+  String get settingsSyncOn => 'Đồng bộ đang bật';
+
+  @override
+  String get settingsSyncOff => 'Đồng bộ đang tắt';
+
+  @override
+  String get settingsSignOut => 'Đăng xuất';
 }

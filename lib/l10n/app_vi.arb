@@ -45,5 +45,15 @@
   "@timeMinutesAgo": { "placeholders": { "count": { "type": "int" } } },
   "timeHoursAgo": "{count} giờ trước",
   "@timeHoursAgo": { "placeholders": { "count": { "type": "int" } } },
-  "cardNextPrefix": "Tiếp · "
+  "cardNextPrefix": "Tiếp · ",
+  "authContinueGoogle": "Tiếp tục với Google",
+  "authContinueApple": "Tiếp tục với Apple",
+  "authTagline": "Tạm dừng hỗn loạn.\nTiếp tục với sự rõ ràng.",
+  "authError": "Đăng nhập thất bại. Vui lòng thử lại.",
+  "settingsSignInToSync": "Đăng nhập để đồng bộ",
+  "settingsSignedInAs": "Đã đăng nhập: {name}",
+  "@settingsSignedInAs": { "placeholders": { "name": {} } },
+  "settingsSyncOn": "Đồng bộ đang bật",
+  "settingsSyncOff": "Đồng bộ đang tắt",
+  "settingsSignOut": "Đăng xuất"
 }

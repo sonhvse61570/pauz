@@ -3,14 +3,16 @@ import 'package:uuid/uuid.dart';
 
 import '../local/converters.dart';
 import '../local/database.dart';
-import '../local/device_user.dart';
 
 class SnapshotRepository {
-  SnapshotRepository(this._db, this._deviceUser, {int Function()? now})
-      : _now = now ?? (() => DateTime.now().millisecondsSinceEpoch);
+  SnapshotRepository(
+    this._db, {
+    required this._resolveUserId,
+    int Function()? now,
+  }) : _now = now ?? (() => DateTime.now().millisecondsSinceEpoch);
 
   final AppDatabase _db;
-  final DeviceUser _deviceUser;
+  final Future<String> Function() _resolveUserId;
   final int Function() _now;
   static const _uuid = Uuid();
 
@@ -24,7 +26,7 @@ class SnapshotRepository {
     final id = _uuid.v4();
     // Phase 2: re-stamp this userId from the device UUID to the real auth.uid()
     // on first login before the initial sync push (see spec §4.2 / §10).
-    final userId = await _deviceUser.getOrCreateId();
+    final userId = await _resolveUserId();
     final ts = _now();
     await _db.insertSnapshot(SnapshotsCompanion.insert(
       id: id,

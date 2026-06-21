@@ -13,7 +13,8 @@ void main() {
     Hive.init('./.dart_tool/hive_repo_test');
     final box = await Hive.openBox<String>('settings_repo');
     db = AppDatabase(NativeDatabase.memory());
-    repo = SnapshotRepository(db, DeviceUser(box), now: () => 5000);
+    final device = DeviceUser(box);
+    repo = SnapshotRepository(db, resolveUserId: device.getOrCreateId, now: () => 5000);
   });
   tearDown(() async {
     await db.close();
@@ -47,5 +48,12 @@ void main() {
     await repo.create(task: 'A');
     final rows = await repo.watchRecent().first;
     expect(rows.single.task, 'A');
+  });
+
+  test('create stamps the resolved (auth) user id', () async {
+    final r = SnapshotRepository(db, resolveUserId: () async => 'auth-x', now: () => 7000);
+    final id = await r.create(task: 'T');
+    final row = await db.getSnapshotById(id);
+    expect(row!.userId, 'auth-x');
   });
 }

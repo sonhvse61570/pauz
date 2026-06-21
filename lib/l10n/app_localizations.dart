@@ -355,6 +355,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Next · '**
   String get cardNextPrefix;
+
+  /// No description provided for @authContinueGoogle.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with Google'**
+  String get authContinueGoogle;
+
+  /// No description provided for @authContinueApple.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with Apple'**
+  String get authContinueApple;
+
+  /// No description provided for @authTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause the chaos.\nResume with clarity.'**
+  String get authTagline;
+
+  /// No description provided for @authError.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign-in failed. Please try again.'**
+  String get authError;
+
+  /// No description provided for @settingsSignInToSync.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to sync'**
+  String get settingsSignInToSync;
+
+  /// No description provided for @settingsSignedInAs.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed in as {name}'**
+  String settingsSignedInAs(Object name);
+
+  /// No description provided for @settingsSyncOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync is on'**
+  String get settingsSyncOn;
+
+  /// No description provided for @settingsSyncOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync is off'**
+  String get settingsSyncOff;
+
+  /// No description provided for @settingsSignOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get settingsSignOut;
 }
 
 class _AppLocalizationsDelegate

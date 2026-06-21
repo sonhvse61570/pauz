@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../features/auth/auth_screen.dart';
 import '../features/home/home_screen.dart';
+import '../features/settings/settings_screen.dart';
 import '../features/snapshot/snapshot_confirm_screen.dart';
 import '../features/snapshot/snapshot_create_screen.dart';
 import '../features/snapshot/snapshot_detail_screen.dart';
@@ -28,13 +30,11 @@ GoRouter buildRouter() {
             ),
           ]),
           StatefulShellBranch(routes: [
-            GoRoute(
-              path: '/settings',
-              builder: (c, s) => const _ComingSoonScreen(),
-            ),
+            GoRoute(path: '/settings', builder: (c, s) => const SettingsScreen()),
           ]),
         ],
       ),
+      GoRoute(path: '/auth', builder: (c, s) => const AuthScreen()),
       GoRoute(
         path: '/snapshot/create',
         builder: (c, s) => const SnapshotCreateScreen(),
