@@ -23,9 +23,15 @@
 - **Environments**: 3 flavors (dev, qc, prod)
 
 ## Current Status
+
+Latest release: **[v1.1.0](https://github.com/sonhvse61570/pauz/releases/tag/v1.1.0)**.
+
 - **Phase 1 — Offline Core Loop** ✅ Create / View / Confirm snapshots, timeline, stats, local-first Drift storage, flavors, i18n, tests.
-- **Phase 2 — Cloud, Auth & Sync** ✅ Supabase backend (profiles/projects/snapshots + RLS), anonymous-first identity, Google sign-in, device→account re-stamp, push/pull sync. See [docs/superpowers/specs](docs/superpowers/specs).
-- **Phase 3 — Lock-screen widget + reminders** ⏳ Not started.
+- **Phase 2 — Cloud, Auth & Sync** ✅ Supabase backend (profiles/projects/snapshots + RLS), anonymous-first identity, Google sign-in, device→account re-stamp, push/pull sync.
+- **Phase 3 — Reminders, Stats, Links & Widget** ✅ Interrupt reminders (Settings toggle, daily cap), Stats v2 (Today/Week/All + tag chart), snapshot links (capture + open), iOS lock-screen/home widget.
+  - **Projects** (local table + CRUD + cross-device sync) is deferred to a later release.
+
+See design specs + plans in [docs/superpowers](docs/superpowers).
 
 ## Getting Started
 
@@ -58,12 +64,12 @@
 
 ## Quality & Releases
 
-- **CI** (`.github/workflows/ci.yml`) runs `dart format`, `flutter analyze`, and `flutter test` on every PR and push to `main`/`develop`.
+- **CI** (`.github/workflows/ci.yml`) runs `dart format`, `flutter analyze`, `flutter test`, and a debug **Android build** on every PR and push to `main`/`develop` — the Android build catches gradle/AGP/desugaring breaks before release.
 - **Releases** (`.github/workflows/release.yml`) are tag-driven: pushing a `vX.Y.Z` tag builds the production Android APK + AAB and publishes a GitHub Release with an auto-generated changelog.
 
 ```bash
-# cut a release from main
-git tag v1.1.0 && git push origin v1.1.0
+# cut a release from main (after the release PR is merged)
+git tag vX.Y.Z && git push origin vX.Y.Z
 ```
 
 ## Contributing
