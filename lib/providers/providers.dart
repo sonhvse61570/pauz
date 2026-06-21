@@ -14,8 +14,10 @@ import '../app/env.dart';
 import '../app/router.dart';
 import '../data/local/database.dart';
 import '../data/local/device_user.dart';
+import '../data/remote/project_remote.dart';
 import '../data/remote/snapshot_remote.dart';
 import '../data/remote/supabase_auth.dart';
+import '../data/remote/supabase_project_remote.dart';
 import '../data/remote/supabase_snapshot_remote.dart';
 import '../data/repositories/snapshot_repository.dart';
 import '../features/stats/period_stats.dart';
@@ -129,10 +131,15 @@ final snapshotRemoteProvider = Provider<SnapshotRemote>(
   (ref) => SupabaseSnapshotRemote(ref.watch(supabaseClientProvider)),
 );
 
+final projectRemoteProvider = Provider<ProjectRemote>(
+  (ref) => SupabaseProjectRemote(ref.watch(supabaseClientProvider)),
+);
+
 final syncEngineProvider = Provider<SyncEngine>((ref) {
   return SyncEngine(
     db: ref.watch(databaseProvider),
     remote: ref.watch(snapshotRemoteProvider),
+    projectRemote: ref.watch(projectRemoteProvider),
     settingsBox: ref.watch(settingsBoxProvider),
   );
 });
