@@ -19,11 +19,15 @@ import '../data/remote/supabase_snapshot_remote.dart';
 import '../data/repositories/snapshot_repository.dart';
 import '../features/stats/period_stats.dart';
 import '../l10n/app_localizations.dart';
+import '../features/widget/current_context.dart';
 import '../services/fln_reminder_notifier.dart';
+import '../services/home_widget_gateway.dart';
 import '../services/reminder_notifier.dart';
 import '../services/reminder_service.dart';
 import '../services/restamp_service.dart';
 import '../services/sync_engine.dart';
+import '../services/widget_gateway.dart';
+import '../services/widget_sync_service.dart';
 
 final envProvider = Provider<Env>(
   (ref) => throw UnimplementedError('override in bootstrap'),
@@ -268,6 +272,35 @@ class _ReminderLifecycleObserver extends WidgetsBindingObserver {
     }
   }
 }
+
+final widgetGatewayProvider = Provider<WidgetGateway>(
+  (ref) => HomeWidgetGateway(ref.watch(envProvider).appGroupId),
+);
+
+/// Eager — initializes the widget bridge, routes widget taps, and pushes the
+/// current active snapshot to the widget whenever the snapshot stream changes.
+/// Activate via [ref.watch] in bootstrap (like [reminderControllerProvider]).
+final widgetSyncControllerProvider = Provider<void>((ref) {
+  final gateway = ref.watch(widgetGatewayProvider);
+  final service = WidgetSyncService(gateway);
+
+  if (gateway is HomeWidgetGateway) {
+    gateway.onClick = (uri) {
+      final route = widgetRouteForUri(uri);
+      if (route == null) return;
+      WidgetsBinding.instance.addPostFrameCallback(
+        (_) => ref.read(routerProvider).go(route),
+      );
+    };
+  }
+  unawaited(gateway.init());
+
+  ref.listen<AsyncValue<List<Snapshot>>>(allSnapshotsProvider, (prev, next) {
+    final list = next.value;
+    if (list == null) return;
+    unawaited(service.sync(list));
+  }, fireImmediately: true);
+});
 
 class StatsPeriodNotifier extends Notifier<StatsPeriod> {
   @override
