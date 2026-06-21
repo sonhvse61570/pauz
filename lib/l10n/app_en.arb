@@ -55,5 +55,10 @@
   "@settingsSignedInAs": { "placeholders": { "name": {} } },
   "settingsSyncOn": "Sync is on",
   "settingsSyncOff": "Sync is off",
-  "settingsSignOut": "Sign out"
+  "settingsSignOut": "Sign out",
+  "reminderTitle": "Just got interrupted?",
+  "reminderBody": "Snapshot your context before you lose your flow.",
+  "settingsReminders": "Reminders",
+  "settingsRemindersSubtitle": "Nudge me to snapshot after an interruption.",
+  "settingsRemindersBlocked": "Notifications are blocked in system settings."
 }

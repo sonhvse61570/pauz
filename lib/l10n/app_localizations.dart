@@ -409,6 +409,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sign out'**
   String get settingsSignOut;
+
+  /// No description provided for @reminderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Just got interrupted?'**
+  String get reminderTitle;
+
+  /// No description provided for @reminderBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Snapshot your context before you lose your flow.'**
+  String get reminderBody;
+
+  /// No description provided for @settingsReminders.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders'**
+  String get settingsReminders;
+
+  /// No description provided for @settingsRemindersSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nudge me to snapshot after an interruption.'**
+  String get settingsRemindersSubtitle;
+
+  /// No description provided for @settingsRemindersBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are blocked in system settings.'**
+  String get settingsRemindersBlocked;
 }
 
 class _AppLocalizationsDelegate

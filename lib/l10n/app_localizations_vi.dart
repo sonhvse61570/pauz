@@ -173,4 +173,22 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get settingsSignOut => 'Đăng xuất';
+
+  @override
+  String get reminderTitle => 'Vừa bị ngắt?';
+
+  @override
+  String get reminderBody =>
+      'Snapshot lại context trước khi quên mạch làm việc.';
+
+  @override
+  String get settingsReminders => 'Nhắc nhở';
+
+  @override
+  String get settingsRemindersSubtitle =>
+      'Nhắc tôi snapshot sau khi bị gián đoạn.';
+
+  @override
+  String get settingsRemindersBlocked =>
+      'Thông báo đang bị tắt trong cài đặt hệ thống.';
 }
