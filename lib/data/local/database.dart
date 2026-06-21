@@ -35,12 +35,33 @@ class SyncQueue extends Table {
   IntColumn get createdAt => integer()();
 }
 
-@DriftDatabase(tables: [Snapshots, SyncQueue])
+class Projects extends Table {
+  TextColumn get id => text()();
+  TextColumn get userId => text()();
+  TextColumn get name => text()();
+  TextColumn get color => text().withDefault(const Constant('#534AB7'))();
+  IntColumn get createdAt => integer()();
+  IntColumn get updatedAt => integer()();
+  BoolColumn get isSynced => boolean().withDefault(const Constant(false))();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+@DriftDatabase(tables: [Snapshots, SyncQueue, Projects])
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
+
+  @override
+  MigrationStrategy get migration => MigrationStrategy(
+    onCreate: (m) => m.createAll(),
+    onUpgrade: (m, from, to) async {
+      if (from < 2) await m.createTable(projects);
+    },
+  );
 
   Stream<List<Snapshot>> watchRecentSnapshots({int limit = 20}) {
     return (select(snapshots)
