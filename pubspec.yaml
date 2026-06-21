@@ -35,6 +35,8 @@ dependencies:
   # Remote + sync
   supabase_flutter: ^2.8.0
   connectivity_plus: ^7.1.1
+  flutter_local_notifications: ^17.2.4
+  timezone: ^0.9.4
 
 dev_dependencies:
   flutter_test:

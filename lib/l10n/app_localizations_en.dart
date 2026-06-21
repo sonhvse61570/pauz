@@ -174,4 +174,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsSignOut => 'Sign out';
+
+  @override
+  String get reminderTitle => 'Just got interrupted?';
+
+  @override
+  String get reminderBody => 'Snapshot your context before you lose your flow.';
+
+  @override
+  String get settingsReminders => 'Reminders';
+
+  @override
+  String get settingsRemindersSubtitle =>
+      'Nudge me to snapshot after an interruption.';
+
+  @override
+  String get settingsRemindersBlocked =>
+      'Notifications are blocked in system settings.';
 }
