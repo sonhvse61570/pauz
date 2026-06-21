@@ -118,7 +118,10 @@ final localeProvider = NotifierProvider<LocaleNotifier, Locale>(
   LocaleNotifier.new,
 );
 
-final routerProvider = Provider<GoRouter>((ref) => buildRouter());
+final routerProvider = Provider<GoRouter>((ref) {
+  final onboarding = ref.watch(onboardingServiceProvider);
+  return buildRouter(isOnboardingDone: onboarding.isDone);
+});
 
 final supabaseAuthProvider = Provider<SupabaseAuth>(
   (ref) => SupabaseAuth(ref.watch(supabaseClientProvider)),
