@@ -214,6 +214,12 @@ final reminderEnabledProvider = NotifierProvider<ReminderEnabledNotifier, bool>(
   ReminderEnabledNotifier.new,
 );
 
+/// Whether the OS currently permits notifications. Drives the Settings
+/// "blocked" hint. autoDispose so it re-checks whenever Settings is reopened.
+final reminderPermissionProvider = FutureProvider.autoDispose<bool>(
+  (ref) => ref.watch(reminderNotifierProvider).hasPermission(),
+);
+
 /// Eager — initializes notifications, routes taps, requests permission on first
 /// launch when enabled, and schedules interrupt reminders on app pause.
 /// Activate via [ref.watch] in bootstrap (like [syncControllerProvider]).
