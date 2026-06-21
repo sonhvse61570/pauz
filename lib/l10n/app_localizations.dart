@@ -487,6 +487,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No snapshots in this period yet.'**
   String get statsEmpty;
+
+  /// No description provided for @createLinks.
+  ///
+  /// In en, this message translates to:
+  /// **'Links'**
+  String get createLinks;
+
+  /// No description provided for @createAddLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Add link'**
+  String get createAddLink;
+
+  /// No description provided for @linkLabelHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Label (optional)'**
+  String get linkLabelHint;
+
+  /// No description provided for @linkUrlHint.
+  ///
+  /// In en, this message translates to:
+  /// **'URL'**
+  String get linkUrlHint;
+
+  /// No description provided for @detailLinks.
+  ///
+  /// In en, this message translates to:
+  /// **'Links'**
+  String get detailLinks;
+
+  /// No description provided for @linkOpenError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open this link.'**
+  String get linkOpenError;
 }
 
 class _AppLocalizationsDelegate

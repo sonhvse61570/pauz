@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:developer';
 
 import 'package:connectivity_plus/connectivity_plus.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -319,3 +320,10 @@ final statsProvider = Provider.autoDispose<PeriodStats>((ref) {
   final period = ref.watch(statsPeriodProvider);
   return PeriodStats.compute(filterByPeriod(all, period, DateTime.now()));
 });
+
+/// Injectable URL launcher so detail-screen taps are testable without the
+/// platform channel. Returns whether the launch succeeded.
+final launchUrlProvider = Provider<Future<bool> Function(Uri)>(
+  (ref) =>
+      (uri) => launchUrl(uri, mode: LaunchMode.externalApplication),
+);

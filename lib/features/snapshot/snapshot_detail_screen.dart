@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../app/theme.dart';
+import '../../data/local/converters.dart';
 import '../../l10n/app_localizations.dart';
 import '../../providers/providers.dart';
 import '../../shared/extensions/datetime_ext.dart';
@@ -108,6 +109,44 @@ class SnapshotDetailScreen extends ConsumerWidget {
                     ),
                   ),
                 ],
+                ...() {
+                  final links = decodeLinks(s.links);
+                  if (links.isEmpty) return const <Widget>[];
+                  return [
+                    const SizedBox(height: 24),
+                    Text(
+                      t.detailLinks.toUpperCase(),
+                      style: const TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.textSecondary,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    for (final link in links)
+                      ListTile(
+                        key: Key('link_${link.url}'),
+                        contentPadding: EdgeInsets.zero,
+                        leading: const Icon(Icons.link, size: 20),
+                        title: Text(link.label),
+                        onTap: () async {
+                          final launch = ref.read(launchUrlProvider);
+                          final messenger = ScaffoldMessenger.of(context);
+                          var ok = false;
+                          try {
+                            ok = await launch(Uri.parse(link.url));
+                          } catch (_) {
+                            ok = false;
+                          }
+                          if (!ok) {
+                            messenger.showSnackBar(
+                              SnackBar(content: Text(t.linkOpenError)),
+                            );
+                          }
+                        },
+                      ),
+                  ];
+                }(),
                 const Spacer(),
                 FilledButton(
                   style: FilledButton.styleFrom(

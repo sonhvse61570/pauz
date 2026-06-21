@@ -68,5 +68,11 @@
   "statsInterrupts": "Interrupts",
   "statsAvgInterrupt": "Avg interrupt",
   "statsByTag": "By tag",
-  "statsEmpty": "No snapshots in this period yet."
+  "statsEmpty": "No snapshots in this period yet.",
+  "createLinks": "Links",
+  "createAddLink": "Add link",
+  "linkLabelHint": "Label (optional)",
+  "linkUrlHint": "URL",
+  "detailLinks": "Links",
+  "linkOpenError": "Couldn't open this link."
 }
