@@ -64,6 +64,10 @@ class PauzApp extends ConsumerWidget {
     final env = ref.watch(envProvider);
     final locale = ref.watch(localeProvider);
     final router = ref.watch(routerProvider);
+    if (env.sentryDsn.isNotEmpty) {
+      // Keep crash reports tagged with the active language (updates on change).
+      Sentry.configureScope((s) => s.setTag('locale', locale.languageCode));
+    }
     return MaterialApp.router(
       title: env.appName,
       debugShowCheckedModeBanner: env.showBanner,

@@ -5,6 +5,7 @@ import '../features/auth/auth_screen.dart';
 import '../features/projects/projects_screen.dart';
 import '../features/home/home_screen.dart';
 import '../features/onboarding/onboarding_screen.dart';
+import '../features/settings/language_screen.dart';
 import '../features/settings/settings_screen.dart';
 import '../features/snapshot/snapshot_confirm_screen.dart';
 import '../features/snapshot/snapshot_create_screen.dart';
@@ -61,6 +62,7 @@ GoRouter buildRouter({bool Function()? isOnboardingDone}) {
       ),
       GoRoute(path: '/auth', builder: (c, s) => const AuthScreen()),
       GoRoute(path: '/projects', builder: (c, s) => const ProjectsScreen()),
+      GoRoute(path: '/language', builder: (c, s) => const LanguageScreen()),
       GoRoute(
         path: '/snapshot/create',
         builder: (c, s) => const SnapshotCreateScreen(),

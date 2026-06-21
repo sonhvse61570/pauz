@@ -45,6 +45,13 @@ class SettingsScreen extends ConsumerWidget {
             onTap: () => context.go('/projects'),
           ),
           const Divider(height: 0),
+          ListTile(
+            key: const Key('settings_language'),
+            leading: const Icon(Icons.language_outlined),
+            title: Text(t.settingsLanguage),
+            onTap: () => context.go('/language'),
+          ),
+          const Divider(height: 0),
           if (user == null)
             ListTile(
               leading: const Icon(Icons.cloud_off_outlined),

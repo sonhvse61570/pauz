@@ -111,6 +111,9 @@ class LocaleNotifier extends Notifier<Locale> {
   void setLocale(String code) {
     ref.read(settingsBoxProvider).put(_key, code);
     state = Locale(code);
+    ref.read(analyticsProvider).track(AnalyticsEvent.languageChanged, {
+      'locale': code,
+    });
   }
 }
 

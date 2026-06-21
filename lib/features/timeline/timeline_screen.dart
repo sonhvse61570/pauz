@@ -60,7 +60,7 @@ class TimelineScreen extends ConsumerWidget {
                     padding: const EdgeInsets.symmetric(horizontal: 16),
                     children: [
                       Padding(
-                        padding: const EdgeInsets.only(right: 8),
+                        padding: const EdgeInsetsDirectional.only(end: 8),
                         child: FilterChip(
                           label: Text(t.timelineAllTags),
                           selected: projectId == null,
@@ -71,7 +71,7 @@ class TimelineScreen extends ConsumerWidget {
                       ),
                       for (final p in projects)
                         Padding(
-                          padding: const EdgeInsets.only(right: 8),
+                          padding: const EdgeInsetsDirectional.only(end: 8),
                           child: FilterChip(
                             avatar: CircleAvatar(
                               backgroundColor: Color(
@@ -100,7 +100,7 @@ class TimelineScreen extends ConsumerWidget {
                     padding: const EdgeInsets.symmetric(horizontal: 16),
                     children: [
                       Padding(
-                        padding: const EdgeInsets.only(right: 8),
+                        padding: const EdgeInsetsDirectional.only(end: 8),
                         child: FilterChip(
                           label: Text(t.timelineAllTags),
                           selected: tag == null,
@@ -110,7 +110,7 @@ class TimelineScreen extends ConsumerWidget {
                       ),
                       for (final tg in tags)
                         Padding(
-                          padding: const EdgeInsets.only(right: 8),
+                          padding: const EdgeInsetsDirectional.only(end: 8),
                           child: FilterChip(
                             label: Text(tg),
                             selected: tag == tg,
