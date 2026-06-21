@@ -210,6 +210,7 @@ final syncControllerProvider = Provider<void>((ref) {
   // App-lifecycle trigger: re-sync on resume.
   final observer = _SyncLifecycleObserver(
     onResume: () async {
+      ref.read(analyticsProvider).track(AnalyticsEvent.appOpened);
       final userId = ref.read(supabaseAuthProvider).currentUserId;
       if (userId == null) return;
       await ref.read(syncEngineProvider).syncNow(userId);
@@ -272,6 +273,7 @@ final reminderControllerProvider = Provider<void>((ref) {
 
   if (notifier is FlnReminderNotifier) {
     notifier.onTap = (payload) {
+      ref.read(analyticsProvider).track(AnalyticsEvent.reminderTapped);
       WidgetsBinding.instance.addPostFrameCallback(
         (_) => ref.read(routerProvider).go(payload),
       );
@@ -285,11 +287,14 @@ final reminderControllerProvider = Provider<void>((ref) {
   final observer = _ReminderLifecycleObserver(
     onPaused: (activeForeground) async {
       final l = await AppLocalizations.delegate.load(ref.read(localeProvider));
-      await service.onAppPaused(
+      final scheduled = await service.onAppPaused(
         activeForeground: activeForeground,
         title: l.reminderTitle,
         body: l.reminderBody,
       );
+      if (scheduled) {
+        ref.read(analyticsProvider).track(AnalyticsEvent.reminderReceived);
+      }
     },
   );
   WidgetsBinding.instance.addObserver(observer);
@@ -326,6 +331,7 @@ final widgetSyncControllerProvider = Provider<void>((ref) {
     gateway.onClick = (uri) {
       final route = widgetRouteForUri(uri);
       if (route == null) return;
+      ref.read(analyticsProvider).track(AnalyticsEvent.widgetTapped);
       WidgetsBinding.instance.addPostFrameCallback(
         (_) => ref.read(routerProvider).go(route),
       );
