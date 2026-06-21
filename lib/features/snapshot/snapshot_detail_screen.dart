@@ -6,6 +6,7 @@ import '../../app/theme.dart';
 import '../../data/local/converters.dart';
 import '../../l10n/app_localizations.dart';
 import '../../providers/providers.dart';
+import '../../services/analytics.dart';
 import '../../shared/extensions/datetime_ext.dart';
 
 class SnapshotDetailScreen extends ConsumerWidget {
@@ -181,6 +182,9 @@ class SnapshotDetailScreen extends ConsumerWidget {
                   ),
                   onPressed: () async {
                     await ref.read(snapshotRepositoryProvider).markResumed(id);
+                    ref
+                        .read(analyticsProvider)
+                        .track(AnalyticsEvent.snapshotResumed);
                     if (context.mounted) context.go('/');
                   },
                   child: Text(t.resumeStart),
