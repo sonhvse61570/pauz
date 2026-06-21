@@ -439,6 +439,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Notifications are blocked in system settings.'**
   String get settingsRemindersBlocked;
+
+  /// No description provided for @statsPeriodToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get statsPeriodToday;
+
+  /// No description provided for @statsPeriodWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Week'**
+  String get statsPeriodWeek;
+
+  /// No description provided for @statsPeriodAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get statsPeriodAll;
+
+  /// No description provided for @statsFocusTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus time'**
+  String get statsFocusTime;
+
+  /// No description provided for @statsInterrupts.
+  ///
+  /// In en, this message translates to:
+  /// **'Interrupts'**
+  String get statsInterrupts;
+
+  /// No description provided for @statsAvgInterrupt.
+  ///
+  /// In en, this message translates to:
+  /// **'Avg interrupt'**
+  String get statsAvgInterrupt;
+
+  /// No description provided for @statsByTag.
+  ///
+  /// In en, this message translates to:
+  /// **'By tag'**
+  String get statsByTag;
+
+  /// No description provided for @statsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No snapshots in this period yet.'**
+  String get statsEmpty;
 }
 
 class _AppLocalizationsDelegate

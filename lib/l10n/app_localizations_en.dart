@@ -191,4 +191,28 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingsRemindersBlocked =>
       'Notifications are blocked in system settings.';
+
+  @override
+  String get statsPeriodToday => 'Today';
+
+  @override
+  String get statsPeriodWeek => 'Week';
+
+  @override
+  String get statsPeriodAll => 'All';
+
+  @override
+  String get statsFocusTime => 'Focus time';
+
+  @override
+  String get statsInterrupts => 'Interrupts';
+
+  @override
+  String get statsAvgInterrupt => 'Avg interrupt';
+
+  @override
+  String get statsByTag => 'By tag';
+
+  @override
+  String get statsEmpty => 'No snapshots in this period yet.';
 }
