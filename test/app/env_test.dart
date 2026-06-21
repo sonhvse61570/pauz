@@ -25,4 +25,10 @@ void main() {
     expect(env.supabaseUrl, isA<String>());
     expect(env.supabaseAnonKey, isA<String>());
   });
+
+  test('appGroupId is the per-flavor App Group derived from the bundle id', () {
+    expect(const Env.dev().appGroupId, 'group.app.pauz.dev');
+    expect(const Env.qc().appGroupId, 'group.app.pauz.qc');
+    expect(const Env.prod().appGroupId, 'group.app.pauz');
+  });
 }
