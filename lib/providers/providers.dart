@@ -425,6 +425,16 @@ final widgetSyncControllerProvider = Provider<void>((ref) {
   }, fireImmediately: true);
 });
 
+class SearchQueryNotifier extends Notifier<String> {
+  @override
+  String build() => '';
+  void set(String value) => state = value;
+}
+
+final searchQueryProvider = NotifierProvider<SearchQueryNotifier, String>(
+  SearchQueryNotifier.new,
+);
+
 class StatsPeriodNotifier extends Notifier<StatsPeriod> {
   @override
   StatsPeriod build() => StatsPeriod.today;

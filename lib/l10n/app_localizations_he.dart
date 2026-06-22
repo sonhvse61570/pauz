@@ -378,4 +378,22 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get deleteError => 'לא ניתן למחוק את חשבונך. אנא נסה שוב.';
+
+  @override
+  String get searchHint => 'חיפוש צילומים';
+
+  @override
+  String get createSaveEdit => 'שמור שינויים';
+
+  @override
+  String get editTitle => 'ערוך צילום';
+
+  @override
+  String get detailEdit => 'ערוך';
+
+  @override
+  String get reminderResume => 'המשך';
+
+  @override
+  String get reminderCapture => 'לכוד';
 }

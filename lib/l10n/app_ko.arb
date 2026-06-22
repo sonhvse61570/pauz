@@ -29,7 +29,11 @@
   "resumeNextStep": "다음 단계",
   "resumeStart": "작업 시작",
   "resumePausedAgo": "{time} 일시정지됨",
-  "@resumePausedAgo": { "placeholders": { "time": {} } },
+  "@resumePausedAgo": {
+    "placeholders": {
+      "time": {}
+    }
+  },
   "resumeNotFound": "스냅샷을 찾을 수 없어요",
   "resumeBackHome": "홈으로 돌아가기",
   "timelineTitle": "타임라인",
@@ -44,9 +48,21 @@
   "comingSoon": "곧 제공돼요",
   "timeJustNow": "방금 전",
   "timeMinutesAgo": "{count}분 전",
-  "@timeMinutesAgo": { "placeholders": { "count": { "type": "int" } } },
+  "@timeMinutesAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "timeHoursAgo": "{count}시간 전",
-  "@timeHoursAgo": { "placeholders": { "count": { "type": "int" } } },
+  "@timeHoursAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "cardNextPrefix": "다음 · ",
   "authContinueGoogle": "Google로 계속하기",
   "authContinueApple": "Apple로 계속하기",
@@ -54,7 +70,11 @@
   "authError": "로그인에 실패했어요. 다시 시도해 주세요.",
   "settingsSignInToSync": "동기화하려면 로그인",
   "settingsSignedInAs": "{name}(으)로 로그인됨",
-  "@settingsSignedInAs": { "placeholders": { "name": {} } },
+  "@settingsSignedInAs": {
+    "placeholders": {
+      "name": {}
+    }
+  },
   "settingsSyncOn": "동기화 켜짐",
   "settingsSyncOff": "동기화 꺼짐",
   "settingsSignOut": "로그아웃",
@@ -121,5 +141,11 @@
   "deleteConfirmWord": "DELETE",
   "deleteConfirmHint": "확인하려면 DELETE를 입력하세요",
   "deleteButton": "내 계정 삭제",
-  "deleteError": "계정을 삭제하지 못했어요. 다시 시도해 주세요."
+  "deleteError": "계정을 삭제하지 못했어요. 다시 시도해 주세요.",
+  "searchHint": "스냅샷 검색",
+  "createSaveEdit": "변경 사항 저장",
+  "editTitle": "스냅샷 편집",
+  "detailEdit": "편집",
+  "reminderResume": "다시 시작",
+  "reminderCapture": "기록"
 }

@@ -9,6 +9,7 @@ import '../../l10n/app_localizations.dart';
 import '../../providers/providers.dart';
 import '../../shared/widgets/snapshot_card.dart';
 import 'date_grouping.dart';
+import 'snapshot_search.dart';
 
 class TimelineScreen extends ConsumerWidget {
   const TimelineScreen({super.key});
@@ -29,6 +30,7 @@ class TimelineScreen extends ConsumerWidget {
     final t = AppLocalizations.of(context);
     final all = ref.watch(allSnapshotsProvider);
     final tag = ref.watch(tagFilterProvider);
+    final query = ref.watch(searchQueryProvider);
     final now = DateTime.now();
 
     return Scaffold(
@@ -39,10 +41,25 @@ class TimelineScreen extends ConsumerWidget {
         data: (list) {
           final tags = {for (final s in list) ...decodeTags(s.tags)}.toList()
             ..sort();
-          final filtered = filterByTag(list, tag);
+          final searched = searchSnapshots(list, query);
+          final filtered = filterByTag(searched, tag);
           final groups = groupByDay(filtered, now: now);
           return Column(
             children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+                child: TextField(
+                  key: const Key('timeline_search'),
+                  onChanged: (v) =>
+                      ref.read(searchQueryProvider.notifier).set(v),
+                  decoration: InputDecoration(
+                    isDense: true,
+                    prefixIcon: const Icon(Icons.search, size: 20),
+                    hintText: t.searchHint,
+                    border: const OutlineInputBorder(),
+                  ),
+                ),
+              ),
               if (tags.isNotEmpty)
                 SizedBox(
                   height: 52,

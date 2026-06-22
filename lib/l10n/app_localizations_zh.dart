@@ -370,4 +370,22 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get deleteError => '无法删除您的账户，请重试。';
+
+  @override
+  String get searchHint => '搜索快照';
+
+  @override
+  String get createSaveEdit => '保存更改';
+
+  @override
+  String get editTitle => '编辑快照';
+
+  @override
+  String get detailEdit => '编辑';
+
+  @override
+  String get reminderResume => '继续';
+
+  @override
+  String get reminderCapture => '记录';
 }

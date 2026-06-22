@@ -29,7 +29,11 @@
   "resumeNextStep": "Next step",
   "resumeStart": "Start working",
   "resumePausedAgo": "Paused {time}",
-  "@resumePausedAgo": { "placeholders": { "time": {} } },
+  "@resumePausedAgo": {
+    "placeholders": {
+      "time": {}
+    }
+  },
   "resumeNotFound": "Snapshot not found",
   "resumeBackHome": "Back to home",
   "timelineTitle": "Timeline",
@@ -44,9 +48,21 @@
   "comingSoon": "Coming soon",
   "timeJustNow": "just now",
   "timeMinutesAgo": "{count} min ago",
-  "@timeMinutesAgo": { "placeholders": { "count": { "type": "int" } } },
+  "@timeMinutesAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "timeHoursAgo": "{count}h ago",
-  "@timeHoursAgo": { "placeholders": { "count": { "type": "int" } } },
+  "@timeHoursAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "cardNextPrefix": "Next · ",
   "authContinueGoogle": "Continue with Google",
   "authContinueApple": "Continue with Apple",
@@ -54,7 +70,11 @@
   "authError": "Sign-in failed. Please try again.",
   "settingsSignInToSync": "Sign in to sync",
   "settingsSignedInAs": "Signed in as {name}",
-  "@settingsSignedInAs": { "placeholders": { "name": {} } },
+  "@settingsSignedInAs": {
+    "placeholders": {
+      "name": {}
+    }
+  },
   "settingsSyncOn": "Sync is on",
   "settingsSyncOff": "Sync is off",
   "settingsSignOut": "Sign out",
@@ -121,5 +141,11 @@
   "deleteConfirmWord": "DELETE",
   "deleteConfirmHint": "Type DELETE to confirm",
   "deleteButton": "Delete my account",
-  "deleteError": "Could not delete your account. Please try again."
+  "deleteError": "Could not delete your account. Please try again.",
+  "searchHint": "Search snapshots",
+  "createSaveEdit": "Save changes",
+  "editTitle": "Edit snapshot",
+  "detailEdit": "Edit",
+  "reminderResume": "Resume",
+  "reminderCapture": "Capture"
 }

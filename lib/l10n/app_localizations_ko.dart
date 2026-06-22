@@ -373,4 +373,22 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get deleteError => '계정을 삭제하지 못했어요. 다시 시도해 주세요.';
+
+  @override
+  String get searchHint => '스냅샷 검색';
+
+  @override
+  String get createSaveEdit => '변경 사항 저장';
+
+  @override
+  String get editTitle => '스냅샷 편집';
+
+  @override
+  String get detailEdit => '편집';
+
+  @override
+  String get reminderResume => '다시 시작';
+
+  @override
+  String get reminderCapture => '기록';
 }

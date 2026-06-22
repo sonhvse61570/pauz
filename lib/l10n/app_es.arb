@@ -117,5 +117,11 @@
   "deleteConfirmWord": "DELETE",
   "deleteConfirmHint": "Escribe DELETE para confirmar",
   "deleteButton": "Eliminar mi cuenta",
-  "deleteError": "No se pudo eliminar tu cuenta. Inténtalo de nuevo."
+  "deleteError": "No se pudo eliminar tu cuenta. Inténtalo de nuevo.",
+  "searchHint": "Buscar snapshots",
+  "createSaveEdit": "Guardar cambios",
+  "editTitle": "Editar snapshot",
+  "detailEdit": "Editar",
+  "reminderResume": "Reanudar",
+  "reminderCapture": "Capturar"
 }
