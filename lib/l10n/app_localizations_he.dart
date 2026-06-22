@@ -352,6 +352,15 @@ class AppLocalizationsHe extends AppLocalizations {
       'אירועים אנונימיים בלבד — לעולם לא תוכן תמונות המצב שלך.';
 
   @override
+  String get settingsSectionPreferences => 'העדפות';
+
+  @override
+  String get settingsSectionData => 'נתונים';
+
+  @override
+  String get settingsSectionAccount => 'חשבון';
+
+  @override
   String get settingsExportData => 'ייצא את הנתונים שלי';
 
   @override

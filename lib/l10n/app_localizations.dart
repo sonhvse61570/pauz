@@ -762,6 +762,24 @@ abstract class AppLocalizations {
   /// **'Anonymous events only — never your snapshot content.'**
   String get settingsAnalyticsSubtitle;
 
+  /// No description provided for @settingsSectionPreferences.
+  ///
+  /// In en, this message translates to:
+  /// **'Preferences'**
+  String get settingsSectionPreferences;
+
+  /// No description provided for @settingsSectionData.
+  ///
+  /// In en, this message translates to:
+  /// **'Data'**
+  String get settingsSectionData;
+
+  /// No description provided for @settingsSectionAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get settingsSectionAccount;
+
   /// No description provided for @settingsExportData.
   ///
   /// In en, this message translates to:

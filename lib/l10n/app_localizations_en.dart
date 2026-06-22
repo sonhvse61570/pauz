@@ -356,6 +356,15 @@ class AppLocalizationsEn extends AppLocalizations {
       'Anonymous events only — never your snapshot content.';
 
   @override
+  String get settingsSectionPreferences => 'Preferences';
+
+  @override
+  String get settingsSectionData => 'Data';
+
+  @override
+  String get settingsSectionAccount => 'Account';
+
+  @override
   String get settingsExportData => 'Export my data';
 
   @override

@@ -347,6 +347,15 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settingsAnalyticsSubtitle => '匿名のイベントのみ — スナップショットの内容は含まれません。';
 
   @override
+  String get settingsSectionPreferences => '設定';
+
+  @override
+  String get settingsSectionData => 'データ';
+
+  @override
+  String get settingsSectionAccount => 'アカウント';
+
+  @override
   String get settingsExportData => 'データをエクスポート';
 
   @override
