@@ -12,6 +12,12 @@ class AppLocalizationsVi extends AppLocalizations {
   String get appTitle => 'Pauz';
 
   @override
+  String get homeGreetingMorning => 'Chào buổi sáng';
+
+  @override
+  String get homeGreetingAfternoon => 'Chào buổi chiều';
+
+  @override
   String get homeGreetingEvening => 'Chào buổi tối';
 
   @override

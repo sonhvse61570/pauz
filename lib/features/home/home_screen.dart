@@ -10,6 +10,7 @@ import '../../shared/extensions/datetime_ext.dart';
 import '../../shared/widgets/snapshot_card.dart';
 import '../../shared/widgets/stat_card.dart';
 import '../stats/today_stats.dart';
+import 'greeting.dart';
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
@@ -19,13 +20,23 @@ class HomeScreen extends ConsumerWidget {
     final t = AppLocalizations.of(context);
     final recent = ref.watch(recentSnapshotsProvider);
     final now = DateTime.now();
+    final name =
+        ref.watch(authStateProvider).value?.userMetadata?['full_name']
+            as String?;
+    final greeting = greetingText(
+      hour: now.hour,
+      morning: t.homeGreetingMorning,
+      afternoon: t.homeGreetingAfternoon,
+      evening: t.homeGreetingEvening,
+      name: name,
+    );
     return Scaffold(
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 8),
           children: [
             Text(
-              t.homeGreetingEvening,
+              greeting,
               style: const TextStyle(fontSize: 23, fontWeight: FontWeight.w700),
             ),
             Text(
