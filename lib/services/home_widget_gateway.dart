@@ -11,6 +11,7 @@ class HomeWidgetGateway implements WidgetGateway {
 
   final String _appGroupId;
   static const _iOSWidgetName = 'PauzWidget';
+  static const _androidWidgetName = 'PauzWidgetReceiver';
 
   /// Called with the tap URI (e.g. `pauz://snapshot/{id}`) when the user taps
   /// the widget — both warm taps and cold-start launch.
@@ -34,6 +35,9 @@ class HomeWidgetGateway implements WidgetGateway {
       snapshot?.nextStep ?? '',
     );
     await HomeWidget.saveWidgetData<String>('snapshotId', snapshot?.id ?? '');
-    await HomeWidget.updateWidget(iOSName: _iOSWidgetName);
+    await HomeWidget.updateWidget(
+      iOSName: _iOSWidgetName,
+      androidName: _androidWidgetName,
+    );
   }
 }
