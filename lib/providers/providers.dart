@@ -25,6 +25,7 @@ import '../data/repositories/snapshot_repository.dart';
 import '../features/stats/period_stats.dart';
 import '../l10n/app_localizations.dart';
 import '../features/widget/current_context.dart';
+import '../services/account_service.dart';
 import '../services/ai_summary_service.dart';
 import '../services/analytics.dart';
 import '../services/consent_service.dart';
@@ -440,3 +441,19 @@ final launchUrlProvider = Provider<Future<bool> Function(Uri)>(
   (ref) =>
       (uri) => launchUrl(uri, mode: LaunchMode.externalApplication),
 );
+
+final accountServiceProvider = Provider<AccountService>((ref) {
+  final client = ref.watch(supabaseClientProvider);
+  return AccountService(
+    deleteRemote: () async {
+      final res = await client.functions.invoke('delete-account');
+      if (res.status != 200) {
+        throw Exception('delete-account failed (${res.status})');
+      }
+    },
+    db: ref.watch(databaseProvider),
+    settingsBox: ref.watch(settingsBoxProvider),
+    analytics: ref.watch(analyticsProvider),
+    signOut: () => ref.read(supabaseAuthProvider).signOut(),
+  );
+});
