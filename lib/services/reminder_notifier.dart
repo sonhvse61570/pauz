@@ -1,3 +1,10 @@
+/// A tappable action button on a reminder notification.
+class NotificationAction {
+  const NotificationAction({required this.id, required this.title});
+  final String id;
+  final String title;
+}
+
 /// Abstraction over the local-notification plugin so [ReminderService] stays
 /// unit-testable. Real impl: FlnReminderNotifier. Test impl: FakeReminderNotifier.
 abstract class ReminderNotifier {
@@ -7,6 +14,7 @@ abstract class ReminderNotifier {
     required String body,
     required Duration delay,
     required String payload,
+    List<NotificationAction> actions = const [],
   });
   Future<void> cancel(int id);
 
@@ -23,6 +31,8 @@ class FakeReminderNotifier implements ReminderNotifier {
 
   final List<int> scheduled = [];
   final List<int> cancelled = [];
+  List<NotificationAction> lastActions = const [];
+  String? lastPayload;
   bool permission;
 
   @override
@@ -32,8 +42,11 @@ class FakeReminderNotifier implements ReminderNotifier {
     required String body,
     required Duration delay,
     required String payload,
+    List<NotificationAction> actions = const [],
   }) async {
     scheduled.add(id);
+    lastActions = actions;
+    lastPayload = payload;
   }
 
   @override

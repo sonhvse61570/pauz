@@ -345,10 +345,11 @@ final reminderControllerProvider = Provider<void>((ref) {
   final service = ref.watch(reminderServiceProvider);
 
   if (notifier is FlnReminderNotifier) {
-    notifier.onTap = (payload) {
+    notifier.onTap = (actionId, payload) {
       ref.read(analyticsProvider).track(AnalyticsEvent.reminderTapped);
+      final target = actionId == 'capture' ? '/snapshot/create' : payload;
       WidgetsBinding.instance.addPostFrameCallback(
-        (_) => ref.read(routerProvider).go(payload),
+        (_) => ref.read(routerProvider).go(target),
       );
     };
     unawaited(notifier.init());
@@ -360,10 +361,15 @@ final reminderControllerProvider = Provider<void>((ref) {
   final observer = _ReminderLifecycleObserver(
     onPaused: (activeForeground) async {
       final l = await AppLocalizations.delegate.load(ref.read(localeProvider));
+      final list = ref.read(allSnapshotsProvider).value ?? const <Snapshot>[];
+      final active = currentActiveSnapshot(list);
       final scheduled = await service.onAppPaused(
         activeForeground: activeForeground,
         title: l.reminderTitle,
         body: l.reminderBody,
+        activeSnapshotId: active?.id,
+        resumeActionTitle: l.reminderResume,
+        captureActionTitle: l.reminderCapture,
       );
       if (scheduled) {
         ref.read(analyticsProvider).track(AnalyticsEvent.reminderReceived);

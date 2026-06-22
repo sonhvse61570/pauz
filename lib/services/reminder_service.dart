@@ -54,6 +54,9 @@ class ReminderService {
     required Duration activeForeground,
     required String title,
     required String body,
+    String? activeSnapshotId,
+    String resumeActionTitle = 'Resume',
+    String captureActionTitle = 'Capture',
   }) async {
     final allowed = _policy.shouldSchedule(
       activeForeground: activeForeground,
@@ -62,12 +65,18 @@ class ReminderService {
       todayCount: _todayCount(),
     );
     if (!allowed) return false;
+    final hasActive = activeSnapshotId != null && activeSnapshotId.isNotEmpty;
     await _notifier.schedule(
       id: _reminderId,
       title: title,
       body: body,
       delay: _delay,
-      payload: '/snapshot/create',
+      payload: hasActive ? '/snapshot/$activeSnapshotId' : '/snapshot/create',
+      actions: [
+        if (hasActive)
+          NotificationAction(id: 'resume', title: resumeActionTitle),
+        NotificationAction(id: 'capture', title: captureActionTitle),
+      ],
     );
     await _bumpCount();
     return true;
