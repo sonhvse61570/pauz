@@ -144,4 +144,4 @@ app.*.symbols
 
 # Fastlane / Ruby
 !Gemfile.lock
-**/play-service-account.json
+**/*-service-account.json
