@@ -10,7 +10,7 @@
 - **One-liner**: Pause & resume deep work — save your context when interrupted and instantly regain your workflow.
 - **Target user**: Deep knowledge workers (developers, designers, writers, researchers).
 - **Core value**: Reduce cognitive load when resuming work, and make true deep work time visible.
-- **Platform**: iOS first, Android to follow.
+- **Platform**: iOS and Android (home-screen widget on both).
 
 ## Tech Stack
 - **Framework**: Flutter
@@ -26,13 +26,14 @@
 
 ## Current Status
 
-Latest release: **[v1.4.0](https://github.com/sonhvse61570/pauz/releases/tag/v1.4.0)**.
+Latest release: **[v1.5.0](https://github.com/sonhvse61570/pauz/releases/tag/v1.5.0)**.
 
 - **Phase 1 — Offline Core Loop** ✅ Create / View / Confirm snapshots, timeline, stats, local-first Drift storage, flavors, i18n, tests.
 - **Phase 2 — Cloud, Auth & Sync** ✅ Supabase backend (profiles/projects/snapshots + RLS), anonymous-first identity, Google sign-in, device→account re-stamp, push/pull sync.
 - **Phase 3 — Reminders, Stats, Links, Projects & Widget** ✅ Interrupt reminders (Settings toggle, daily cap), Stats v2 (Today/Week/All + tag chart), snapshot links (capture + open), Projects (local table + CRUD + cross-device sync), iOS lock-screen/home widget.
 - **Phase 4 — AI, Analytics, Onboarding & i18n** ✅ Claude AI daily summary (Edge Function), PostHog + Sentry wiring, 3-slide onboarding, all 6 languages incl. RTL, icons/splash, polish.
 - **Phase 5 — Compliance & Launch** ✅ In-app account deletion (Apple-required; `delete-account` Edge Function + type-to-confirm), GDPR data export (JSON via share sheet), opt-in analytics consent gate, privacy policy.
+- **Phase 6 — Android Widget** ✅ Jetpack Glance home-screen widget showing the latest active snapshot (task + next step), tap-to-resume deep link, reusing the cross-platform widget layer — Android reaches iOS widget parity.
 
 See design specs + plans in [docs/superpowers](docs/superpowers). Full feature & setup docs live in the [project Wiki](https://github.com/sonhvse61570/pauz/wiki).
 
