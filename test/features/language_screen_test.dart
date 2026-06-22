@@ -28,7 +28,7 @@ void main() {
   tearDown(() async => box.clear());
 
   // Pure widget render (no Hive writes): the picker lists every language.
-  testWidgets('lists all 6 languages, current one checked', (tester) async {
+  testWidgets('lists all 7 languages, current one checked', (tester) async {
     // No box write here — the default locale is 'en', and real Hive IO stalls
     // inside the testWidgets fake-async zone.
     await tester.pumpWidget(
@@ -52,6 +52,7 @@ void main() {
       'ja',
       'es',
       'he',
+      'ko',
     ]);
   });
 

@@ -314,6 +314,21 @@ class AppLocalizationsHe extends AppLocalizations {
   String get languageTitle => 'שפה';
 
   @override
+  String get settingsTheme => 'ערכת נושא';
+
+  @override
+  String get themeTitle => 'ערכת נושא';
+
+  @override
+  String get themeSystem => 'מערכת';
+
+  @override
+  String get themeLight => 'בהיר';
+
+  @override
+  String get themeDark => 'כהה';
+
+  @override
   String get statsAiSummaryTitle => 'סיכום היום';
 
   @override
