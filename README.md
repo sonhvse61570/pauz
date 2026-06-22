@@ -21,7 +21,7 @@
 - **Sync**: local-first with watermark-based background sync (last-write-wins)
 - **AI**: Claude (Anthropic) daily summary via a Supabase Edge Function (key server-side only)
 - **Analytics & Monitoring**: PostHog (opt-in consent) + Sentry, both no-op until keys configured
-- **Multilingual**: `intl` (en, vi, zh, ja, es, he — incl. RTL)
+- **Multilingual**: `intl` (en, vi, zh, ja, es, he, ko — incl. RTL)
 - **Environments**: 3 flavors (dev, qc, prod)
 
 ## Current Status
