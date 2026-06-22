@@ -307,50 +307,49 @@ class AppLocalizationsJa extends AppLocalizations {
   String get statsAiSummaryTitle => '今日のまとめ';
 
   @override
-  String get onbConsentTitle => 'Help improve Pauz';
+  String get onbConsentTitle => 'Pauzの改善にご協力ください';
 
   @override
   String get onbConsentBody =>
-      'Share anonymous usage stats so we can make Pauz better. We never collect the contents of your snapshots. You can change this anytime in Settings.';
+      '匿名の利用状況データを共有することで、Pauzをより良くできます。スナップショットの内容を収集することはありません。設定からいつでも変更できます。';
 
   @override
-  String get onbConsentAllow => 'Allow analytics';
+  String get onbConsentAllow => '分析を許可する';
 
   @override
-  String get onbConsentDecline => 'No thanks';
+  String get onbConsentDecline => '結構です';
 
   @override
-  String get settingsAnalytics => 'Share usage analytics';
+  String get settingsAnalytics => '利用状況の共有';
 
   @override
-  String get settingsAnalyticsSubtitle =>
-      'Anonymous events only — never your snapshot content.';
+  String get settingsAnalyticsSubtitle => '匿名のイベントのみ — スナップショットの内容は含まれません。';
 
   @override
-  String get settingsExportData => 'Export my data';
+  String get settingsExportData => 'データをエクスポート';
 
   @override
-  String get exportError => 'Could not export your data. Please try again.';
+  String get exportError => 'データをエクスポートできませんでした。もう一度お試しください。';
 
   @override
-  String get settingsDeleteAccount => 'Delete account';
+  String get settingsDeleteAccount => 'アカウントを削除';
 
   @override
-  String get deleteTitle => 'Delete account';
+  String get deleteTitle => 'アカウントを削除';
 
   @override
   String get deleteWarning =>
-      'This permanently deletes your account and all your snapshots and projects. This cannot be undone.';
+      'アカウントとすべてのスナップショット・プロジェクトが完全に削除されます。この操作は元に戻せません。';
 
   @override
   String get deleteConfirmWord => 'DELETE';
 
   @override
-  String get deleteConfirmHint => 'Type DELETE to confirm';
+  String get deleteConfirmHint => '確認するには DELETE と入力してください';
 
   @override
-  String get deleteButton => 'Delete my account';
+  String get deleteButton => 'アカウントを削除する';
 
   @override
-  String get deleteError => 'Could not delete your account. Please try again.';
+  String get deleteError => 'アカウントを削除できませんでした。もう一度お試しください。';
 }

@@ -311,50 +311,50 @@ class AppLocalizationsHe extends AppLocalizations {
   String get statsAiSummaryTitle => 'סיכום היום';
 
   @override
-  String get onbConsentTitle => 'Help improve Pauz';
+  String get onbConsentTitle => 'עזור לשפר את Pauz';
 
   @override
   String get onbConsentBody =>
-      'Share anonymous usage stats so we can make Pauz better. We never collect the contents of your snapshots. You can change this anytime in Settings.';
+      'שתף נתוני שימוש אנונימיים כדי שנוכל לשפר את Pauz. אנחנו אף פעם לא אוספים את תוכן תמונות המצב שלך. תוכל לשנות זאת בכל עת בהגדרות.';
 
   @override
-  String get onbConsentAllow => 'Allow analytics';
+  String get onbConsentAllow => 'אפשר ניתוח';
 
   @override
-  String get onbConsentDecline => 'No thanks';
+  String get onbConsentDecline => 'לא תודה';
 
   @override
-  String get settingsAnalytics => 'Share usage analytics';
+  String get settingsAnalytics => 'שתף נתוני שימוש';
 
   @override
   String get settingsAnalyticsSubtitle =>
-      'Anonymous events only — never your snapshot content.';
+      'אירועים אנונימיים בלבד — לעולם לא תוכן תמונות המצב שלך.';
 
   @override
-  String get settingsExportData => 'Export my data';
+  String get settingsExportData => 'ייצא את הנתונים שלי';
 
   @override
-  String get exportError => 'Could not export your data. Please try again.';
+  String get exportError => 'לא ניתן לייצא את הנתונים שלך. אנא נסה שוב.';
 
   @override
-  String get settingsDeleteAccount => 'Delete account';
+  String get settingsDeleteAccount => 'מחק חשבון';
 
   @override
-  String get deleteTitle => 'Delete account';
+  String get deleteTitle => 'מחק חשבון';
 
   @override
   String get deleteWarning =>
-      'This permanently deletes your account and all your snapshots and projects. This cannot be undone.';
+      'פעולה זו מוחקת לצמיתות את חשבונך ואת כל תמונות המצב והפרויקטים שלך. לא ניתן לבטל פעולה זו.';
 
   @override
   String get deleteConfirmWord => 'DELETE';
 
   @override
-  String get deleteConfirmHint => 'Type DELETE to confirm';
+  String get deleteConfirmHint => 'הקלד DELETE לאישור';
 
   @override
-  String get deleteButton => 'Delete my account';
+  String get deleteButton => 'מחק את החשבון שלי';
 
   @override
-  String get deleteError => 'Could not delete your account. Please try again.';
+  String get deleteError => 'לא ניתן למחוק את חשבונך. אנא נסה שוב.';
 }

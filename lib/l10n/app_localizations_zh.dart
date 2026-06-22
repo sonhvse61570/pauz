@@ -305,50 +305,48 @@ class AppLocalizationsZh extends AppLocalizations {
   String get statsAiSummaryTitle => '今日总结';
 
   @override
-  String get onbConsentTitle => 'Help improve Pauz';
+  String get onbConsentTitle => '帮助改进 Pauz';
 
   @override
   String get onbConsentBody =>
-      'Share anonymous usage stats so we can make Pauz better. We never collect the contents of your snapshots. You can change this anytime in Settings.';
+      '分享匿名使用统计数据，帮助我们改进 Pauz。我们绝不收集您快照的内容。您可以随时在设置中更改此选项。';
 
   @override
-  String get onbConsentAllow => 'Allow analytics';
+  String get onbConsentAllow => '允许分析';
 
   @override
-  String get onbConsentDecline => 'No thanks';
+  String get onbConsentDecline => '不，谢谢';
 
   @override
-  String get settingsAnalytics => 'Share usage analytics';
+  String get settingsAnalytics => '共享使用分析';
 
   @override
-  String get settingsAnalyticsSubtitle =>
-      'Anonymous events only — never your snapshot content.';
+  String get settingsAnalyticsSubtitle => '仅限匿名事件——绝不包含您的快照内容。';
 
   @override
-  String get settingsExportData => 'Export my data';
+  String get settingsExportData => '导出我的数据';
 
   @override
-  String get exportError => 'Could not export your data. Please try again.';
+  String get exportError => '无法导出您的数据，请重试。';
 
   @override
-  String get settingsDeleteAccount => 'Delete account';
+  String get settingsDeleteAccount => '删除账户';
 
   @override
-  String get deleteTitle => 'Delete account';
+  String get deleteTitle => '删除账户';
 
   @override
-  String get deleteWarning =>
-      'This permanently deletes your account and all your snapshots and projects. This cannot be undone.';
+  String get deleteWarning => '此操作将永久删除您的账户及所有快照和项目，且无法撤销。';
 
   @override
   String get deleteConfirmWord => 'DELETE';
 
   @override
-  String get deleteConfirmHint => 'Type DELETE to confirm';
+  String get deleteConfirmHint => '输入 DELETE 以确认';
 
   @override
-  String get deleteButton => 'Delete my account';
+  String get deleteButton => '删除我的账户';
 
   @override
-  String get deleteError => 'Could not delete your account. Please try again.';
+  String get deleteError => '无法删除您的账户，请重试。';
 }
