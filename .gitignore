@@ -145,3 +145,8 @@ app.*.symbols
 # Fastlane / Ruby
 !Gemfile.lock
 **/*-service-account.json
+
+# Fastlane run artifacts
+**/fastlane/report.xml
+**/fastlane/Preview.html
+**/fastlane/test_output/
