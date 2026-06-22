@@ -9,6 +9,7 @@ import 'app_localizations_en.dart';
 import 'app_localizations_es.dart';
 import 'app_localizations_he.dart';
 import 'app_localizations_ja.dart';
+import 'app_localizations_ko.dart';
 import 'app_localizations_vi.dart';
 import 'app_localizations_zh.dart';
 
@@ -102,6 +103,7 @@ abstract class AppLocalizations {
     Locale('es'),
     Locale('he'),
     Locale('ja'),
+    Locale('ko'),
     Locale('vi'),
     Locale('zh'),
   ];
@@ -830,6 +832,7 @@ class _AppLocalizationsDelegate
     'es',
     'he',
     'ja',
+    'ko',
     'vi',
     'zh',
   ].contains(locale.languageCode);
@@ -849,6 +852,8 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
       return AppLocalizationsHe();
     case 'ja':
       return AppLocalizationsJa();
+    case 'ko':
+      return AppLocalizationsKo();
     case 'vi':
       return AppLocalizationsVi();
     case 'zh':

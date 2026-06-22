@@ -19,6 +19,7 @@ const appLanguages = <AppLanguage>[
   AppLanguage('ja', '日本語'),
   AppLanguage('es', 'Español'),
   AppLanguage('he', 'עברית'),
+  AppLanguage('ko', '한국어'),
 ];
 
 class LanguageScreen extends ConsumerWidget {
