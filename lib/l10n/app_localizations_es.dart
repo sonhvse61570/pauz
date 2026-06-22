@@ -384,4 +384,22 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get deleteError =>
       'No se pudo eliminar tu cuenta. Inténtalo de nuevo.';
+
+  @override
+  String get searchHint => 'Buscar snapshots';
+
+  @override
+  String get createSaveEdit => 'Guardar cambios';
+
+  @override
+  String get editTitle => 'Editar snapshot';
+
+  @override
+  String get detailEdit => 'Editar';
+
+  @override
+  String get reminderResume => 'Reanudar';
+
+  @override
+  String get reminderCapture => 'Capturar';
 }

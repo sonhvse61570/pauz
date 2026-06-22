@@ -7,6 +7,7 @@ class AnalyticsEvent {
 
   static const String appOpened = 'app_opened';
   static const String snapshotCreated = 'snapshot_created';
+  static const String snapshotEdited = 'snapshot_edited';
   static const String snapshotResumed = 'snapshot_resumed';
   static const String reminderReceived = 'reminder_received';
   static const String reminderTapped = 'reminder_tapped';

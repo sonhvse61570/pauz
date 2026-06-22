@@ -382,4 +382,22 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get deleteError => 'Không thể xoá tài khoản. Vui lòng thử lại.';
+
+  @override
+  String get searchHint => 'Tìm snapshot';
+
+  @override
+  String get createSaveEdit => 'Lưu thay đổi';
+
+  @override
+  String get editTitle => 'Sửa snapshot';
+
+  @override
+  String get detailEdit => 'Sửa';
+
+  @override
+  String get reminderResume => 'Tiếp tục';
+
+  @override
+  String get reminderCapture => 'Ghi lại';
 }

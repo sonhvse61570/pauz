@@ -12,6 +12,7 @@ import '../features/settings/theme_screen.dart';
 import '../features/snapshot/snapshot_confirm_screen.dart';
 import '../features/snapshot/snapshot_create_screen.dart';
 import '../features/snapshot/snapshot_detail_screen.dart';
+import '../features/snapshot/snapshot_edit_screen.dart';
 import '../features/stats/stats_screen.dart';
 import '../features/timeline/timeline_screen.dart';
 import '../l10n/app_localizations.dart';
@@ -75,6 +76,10 @@ GoRouter buildRouter({bool Function()? isOnboardingDone}) {
         path: '/snapshot/confirm',
         builder: (c, s) =>
             SnapshotConfirmScreen(id: s.uri.queryParameters['id'] ?? ''),
+      ),
+      GoRoute(
+        path: '/snapshot/:id/edit',
+        builder: (c, s) => SnapshotEditScreen(id: s.pathParameters['id']!),
       ),
       GoRoute(
         path: '/snapshot/:id',

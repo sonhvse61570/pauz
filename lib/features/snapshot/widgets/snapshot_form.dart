@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../data/local/converters.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../../providers/providers.dart';
 
 class SnapshotDraft {
   const SnapshotDraft({
@@ -21,21 +22,49 @@ class SnapshotDraft {
 }
 
 class SnapshotForm extends ConsumerStatefulWidget {
-  const SnapshotForm({super.key, required this.onSave});
+  const SnapshotForm({
+    super.key,
+    required this.onSave,
+    this.initial,
+    this.saveLabel,
+  });
   final void Function(SnapshotDraft) onSave;
+  final SnapshotDraft? initial;
+  final String? saveLabel;
 
   @override
   ConsumerState<SnapshotForm> createState() => _SnapshotFormState();
 }
 
+class _LinkRow {
+  _LinkRow({String label = '', String url = ''})
+    : label = TextEditingController(text: label),
+      url = TextEditingController(text: url);
+  final TextEditingController label;
+  final TextEditingController url;
+  void dispose() {
+    label.dispose();
+    url.dispose();
+  }
+}
+
 class _SnapshotFormState extends ConsumerState<SnapshotForm> {
-  final _task = TextEditingController();
-  final _progress = TextEditingController();
-  final _next = TextEditingController();
+  late final TextEditingController _task;
+  late final TextEditingController _progress;
+  late final TextEditingController _next;
+  late final List<_LinkRow> _links;
 
   @override
   void initState() {
     super.initState();
+    final i = widget.initial;
+    _task = TextEditingController(text: i?.task ?? '');
+    _progress = TextEditingController(text: i?.progress ?? '');
+    _next = TextEditingController(text: i?.nextStep ?? '');
+    _links = [
+      for (final l in i?.links ?? const <SnapshotLink>[])
+        _LinkRow(label: l.label, url: l.url),
+    ];
     _task.addListener(() => setState(() {}));
   }
 
@@ -44,10 +73,34 @@ class _SnapshotFormState extends ConsumerState<SnapshotForm> {
     _task.dispose();
     _progress.dispose();
     _next.dispose();
+    for (final r in _links) {
+      r.dispose();
+    }
     super.dispose();
   }
 
   bool get _canSave => _task.text.trim().isNotEmpty;
+
+  List<SnapshotLink> _cleanLinks() {
+    final out = <SnapshotLink>[];
+    for (final r in _links) {
+      final url = r.url.text.trim();
+      if (url.isEmpty) continue;
+      final label = r.label.text.trim();
+      out.add(SnapshotLink(label: label.isEmpty ? url : label, url: url));
+    }
+    return out;
+  }
+
+  Future<void> _maybeFetchTitle(_LinkRow row) async {
+    final url = row.url.text.trim();
+    if (url.isEmpty || row.label.text.trim().isNotEmpty) return;
+    final uri = Uri.tryParse(url);
+    if (uri == null) return;
+    final title = await ref.read(linkPreviewServiceProvider).fetchTitle(uri);
+    if (!mounted || title == null) return;
+    if (row.label.text.trim().isEmpty) row.label.text = title;
+  }
 
   void _save() {
     widget.onSave(
@@ -55,6 +108,9 @@ class _SnapshotFormState extends ConsumerState<SnapshotForm> {
         task: _task.text.trim(),
         progress: _progress.text.trim().isEmpty ? null : _progress.text.trim(),
         nextStep: _next.text.trim().isEmpty ? null : _next.text.trim(),
+        tags: widget.initial?.tags ?? const [],
+        projectId: widget.initial?.projectId,
+        links: _cleanLinks(),
       ),
     );
   }
@@ -87,11 +143,64 @@ class _SnapshotFormState extends ConsumerState<SnapshotForm> {
           maxLines: 2,
           decoration: const InputDecoration(border: OutlineInputBorder()),
         ),
-        const SizedBox(height: 24),
+        const SizedBox(height: 16),
+        _Label(t.createLinks),
+        for (var idx = 0; idx < _links.length; idx++)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Column(
+                    children: [
+                      TextField(
+                        key: Key('link_url_$idx'),
+                        controller: _links[idx].url,
+                        keyboardType: TextInputType.url,
+                        decoration: InputDecoration(
+                          hintText: t.linkUrlHint,
+                          isDense: true,
+                          border: const OutlineInputBorder(),
+                        ),
+                        onEditingComplete: () => _maybeFetchTitle(_links[idx]),
+                        onTapOutside: (_) => _maybeFetchTitle(_links[idx]),
+                      ),
+                      const SizedBox(height: 6),
+                      TextField(
+                        key: Key('link_label_$idx'),
+                        controller: _links[idx].label,
+                        decoration: InputDecoration(
+                          hintText: t.linkLabelHint,
+                          isDense: true,
+                          border: const OutlineInputBorder(),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                IconButton(
+                  key: Key('remove_link_$idx'),
+                  icon: const Icon(Icons.close),
+                  onPressed: () =>
+                      setState(() => _links.removeAt(idx).dispose()),
+                ),
+              ],
+            ),
+          ),
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: TextButton.icon(
+            key: const Key('add_link'),
+            onPressed: () => setState(() => _links.add(_LinkRow())),
+            icon: const Icon(Icons.add),
+            label: Text(t.createAddLink),
+          ),
+        ),
+        const SizedBox(height: 16),
         FilledButton(
           key: const Key('save_snapshot'),
           onPressed: _canSave ? _save : null,
-          child: Text(t.createSave),
+          child: Text(widget.saveLabel ?? t.createSave),
         ),
       ],
     );

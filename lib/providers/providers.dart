@@ -33,6 +33,7 @@ import '../services/consent_service.dart';
 import '../services/fln_reminder_notifier.dart';
 import '../services/onboarding_service.dart';
 import '../services/home_widget_gateway.dart';
+import '../services/link_preview_service.dart';
 import '../services/reminder_notifier.dart';
 import '../services/reminder_service.dart';
 import '../services/restamp_service.dart';
@@ -344,10 +345,11 @@ final reminderControllerProvider = Provider<void>((ref) {
   final service = ref.watch(reminderServiceProvider);
 
   if (notifier is FlnReminderNotifier) {
-    notifier.onTap = (payload) {
+    notifier.onTap = (actionId, payload) {
       ref.read(analyticsProvider).track(AnalyticsEvent.reminderTapped);
+      final target = actionId == 'capture' ? '/snapshot/create' : payload;
       WidgetsBinding.instance.addPostFrameCallback(
-        (_) => ref.read(routerProvider).go(payload),
+        (_) => ref.read(routerProvider).go(target),
       );
     };
     unawaited(notifier.init());
@@ -359,10 +361,15 @@ final reminderControllerProvider = Provider<void>((ref) {
   final observer = _ReminderLifecycleObserver(
     onPaused: (activeForeground) async {
       final l = await AppLocalizations.delegate.load(ref.read(localeProvider));
+      final list = ref.read(allSnapshotsProvider).value ?? const <Snapshot>[];
+      final active = currentActiveSnapshot(list);
       final scheduled = await service.onAppPaused(
         activeForeground: activeForeground,
         title: l.reminderTitle,
         body: l.reminderBody,
+        activeSnapshotId: active?.id,
+        resumeActionTitle: l.reminderResume,
+        captureActionTitle: l.reminderCapture,
       );
       if (scheduled) {
         ref.read(analyticsProvider).track(AnalyticsEvent.reminderReceived);
@@ -392,6 +399,12 @@ final widgetGatewayProvider = Provider<WidgetGateway>(
   (ref) => HomeWidgetGateway(ref.watch(envProvider).appGroupId),
 );
 
+/// Fetches a page `<title>` to prefill a link's label. Overridden with a fake
+/// in widget tests so the form never hits the network.
+final linkPreviewServiceProvider = Provider<LinkPreviewService>(
+  (ref) => HttpLinkPreviewService(),
+);
+
 /// Eager — initializes the widget bridge, routes widget taps, and pushes the
 /// current active snapshot to the widget whenever the snapshot stream changes.
 /// Activate via [ref.watch] in bootstrap (like [reminderControllerProvider]).
@@ -417,6 +430,16 @@ final widgetSyncControllerProvider = Provider<void>((ref) {
     unawaited(service.sync(list));
   }, fireImmediately: true);
 });
+
+class SearchQueryNotifier extends Notifier<String> {
+  @override
+  String build() => '';
+  void set(String value) => state = value;
+}
+
+final searchQueryProvider = NotifierProvider<SearchQueryNotifier, String>(
+  SearchQueryNotifier.new,
+);
 
 class StatsPeriodNotifier extends Notifier<StatsPeriod> {
   @override

@@ -117,5 +117,11 @@
   "deleteConfirmWord": "DELETE",
   "deleteConfirmHint": "確認するには DELETE と入力してください",
   "deleteButton": "アカウントを削除する",
-  "deleteError": "アカウントを削除できませんでした。もう一度お試しください。"
+  "deleteError": "アカウントを削除できませんでした。もう一度お試しください。",
+  "searchHint": "スナップショットを検索",
+  "createSaveEdit": "変更を保存",
+  "editTitle": "スナップショットを編集",
+  "detailEdit": "編集",
+  "reminderResume": "再開",
+  "reminderCapture": "記録"
 }

@@ -75,6 +75,38 @@ class SnapshotRepository {
     );
   }
 
+  Future<void> update({
+    required String id,
+    required String task,
+    String? progress,
+    String? nextStep,
+    List<SnapshotLink> links = const [],
+  }) async {
+    final existing = await _db.getSnapshotById(id);
+    if (existing == null) return;
+    final ts = _now();
+    await _db.updateSnapshotRow(
+      existing
+          .copyWith(
+            task: task,
+            progress: Value(progress),
+            nextStep: Value(nextStep),
+            links: encodeLinks(links),
+            updatedAt: ts,
+          )
+          .toCompanion(true),
+    );
+    await _db.enqueue(
+      SyncQueueCompanion.insert(
+        operation: 'update',
+        syncTableName: 'snapshots',
+        rowId: id,
+        payload: '{}',
+        createdAt: ts,
+      ),
+    );
+  }
+
   Stream<List<Snapshot>> watchRecent() => _db.watchRecentSnapshots();
   Stream<List<Snapshot>> watchAll() => _db.watchAllSnapshots();
   Stream<Snapshot?> watchById(String id) => _db.watchSnapshotById(id);
