@@ -33,6 +33,7 @@ import '../services/consent_service.dart';
 import '../services/fln_reminder_notifier.dart';
 import '../services/onboarding_service.dart';
 import '../services/home_widget_gateway.dart';
+import '../services/link_preview_service.dart';
 import '../services/reminder_notifier.dart';
 import '../services/reminder_service.dart';
 import '../services/restamp_service.dart';
@@ -390,6 +391,12 @@ class _ReminderLifecycleObserver extends WidgetsBindingObserver {
 
 final widgetGatewayProvider = Provider<WidgetGateway>(
   (ref) => HomeWidgetGateway(ref.watch(envProvider).appGroupId),
+);
+
+/// Fetches a page `<title>` to prefill a link's label. Overridden with a fake
+/// in widget tests so the form never hits the network.
+final linkPreviewServiceProvider = Provider<LinkPreviewService>(
+  (ref) => HttpLinkPreviewService(),
 );
 
 /// Eager — initializes the widget bridge, routes widget taps, and pushes the
