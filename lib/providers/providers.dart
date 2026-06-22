@@ -8,6 +8,7 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hive_flutter/hive_flutter.dart';
+import 'package:posthog_flutter/posthog_flutter.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../app/env.dart';
@@ -26,6 +27,7 @@ import '../l10n/app_localizations.dart';
 import '../features/widget/current_context.dart';
 import '../services/ai_summary_service.dart';
 import '../services/analytics.dart';
+import '../services/consent_service.dart';
 import '../services/fln_reminder_notifier.dart';
 import '../services/onboarding_service.dart';
 import '../services/home_widget_gateway.dart';
@@ -44,12 +46,45 @@ final supabaseClientProvider = Provider<SupabaseClient>(
   (ref) => throw UnimplementedError('override in bootstrap'),
 );
 
-/// PostHog when a key is configured for this flavor, otherwise a silent no-op.
-/// Selection happens once at first read.
+final consentServiceProvider = Provider<ConsentService>(
+  (ref) => ConsentService(ref.watch(settingsBoxProvider)),
+);
+
+/// PostHog only when a key is configured AND the user has opted in. Watching
+/// consent means flipping it rebuilds this provider and every emit point picks
+/// up the new instance automatically.
 final analyticsProvider = Provider<Analytics>((ref) {
-  final env = ref.watch(envProvider);
-  return env.posthogApiKey.isEmpty ? NoopAnalytics() : PostHogAnalytics();
+  final hasKey = ref.watch(envProvider).posthogApiKey.isNotEmpty;
+  final consent = ref.watch(analyticsConsentProvider);
+  return (hasKey && consent) ? PostHogAnalytics() : NoopAnalytics();
 });
+
+/// Reactive view of the analytics-consent flag for the onboarding slide and the
+/// Settings switch. Toggling also starts/stops the PostHog SDK so nothing is
+/// captured while consent is withdrawn.
+class AnalyticsConsentNotifier extends Notifier<bool> {
+  @override
+  bool build() => ref.watch(consentServiceProvider).isGranted();
+
+  Future<void> set(bool value) async {
+    await ref.read(consentServiceProvider).set(value);
+    final hasKey = ref.read(envProvider).posthogApiKey.isNotEmpty;
+    if (hasKey) {
+      if (value) {
+        await Posthog().enable();
+      } else {
+        await Posthog().disable();
+        await Posthog().reset();
+      }
+    }
+    state = value;
+  }
+}
+
+final analyticsConsentProvider =
+    NotifierProvider<AnalyticsConsentNotifier, bool>(
+      AnalyticsConsentNotifier.new,
+    );
 
 final databaseProvider = Provider<AppDatabase>((ref) {
   final db = AppDatabase(openConnection());

@@ -29,6 +29,10 @@ Future<void> bootstrap(Env env) async {
       ..captureApplicationLifecycleEvents =
           false; // we emit app_opened ourselves
     await Posthog().setup(config);
+    // GDPR: nothing is captured until the user opts in (default false).
+    if (settingsBox.get('analytics_consent') != 'true') {
+      await Posthog().disable();
+    }
   }
 
   Widget app() => ProviderScope(
