@@ -1,0 +1,5 @@
+# Filled in during the iOS deployment phase.
+app_identifier("com.sonhoang.pauz")
+# apple_id("")        # Apple Developer account email
+# itc_team_id("")     # App Store Connect team id
+# team_id("")         # Developer Portal team id

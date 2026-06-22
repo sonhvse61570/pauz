@@ -1,0 +1,15 @@
+default_platform(:ios)
+
+NOT_WIRED = "iOS pipeline not wired yet — see docs/superpowers/specs/2026-06-22-fastlane-cicd-design.md"
+
+platform :ios do
+  desc "Placeholder: build and upload to TestFlight (not implemented)"
+  lane :beta do
+    UI.user_error!(NOT_WIRED)
+  end
+
+  desc "Placeholder: build and submit to the App Store (not implemented)"
+  lane :release do
+    UI.user_error!(NOT_WIRED)
+  end
+end

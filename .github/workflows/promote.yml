@@ -1,0 +1,45 @@
+name: Promote to production
+
+# Promotes the build currently on the Google Play "internal" track to a DRAFT
+# production release (a human completes the rollout in Play Console). Manual
+# trigger only. Requires repo secret PLAY_SERVICE_ACCOUNT_JSON.
+
+on:
+  workflow_dispatch:
+    inputs:
+      version_code:
+        description: 'versionCode of the internal build to promote (e.g. 10)'
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: promote-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  promote:
+    name: Promote internal -> production (draft)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+          bundler-cache: true
+
+      - name: Write Play credentials
+        env:
+          PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+        run: printf '%s' "$PLAY_SERVICE_ACCOUNT_JSON" > "${{ runner.temp }}/play.json"
+
+      - name: Promote to production
+        working-directory: android
+        env:
+          VERSION_CODE: ${{ github.event.inputs.version_code }}
+          PLAY_JSON_KEY_FILE: ${{ runner.temp }}/play.json
+        run: bundle exec fastlane android promote_production
