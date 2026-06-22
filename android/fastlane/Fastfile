@@ -1,0 +1,78 @@
+default_platform(:android)
+
+# Repo root, resolved from android/fastlane/ → ../../
+REPO_ROOT = File.expand_path("../..", __dir__)
+DEFAULT_FIREBASE_APP_ID = "1:122309019551:android:a683e699d4cc7445435faa"
+
+# Runs `flutter build <type>` from the repo root so Dart compiles against
+# pubspec.yaml, then returns to the fastlane working directory.
+def flutter_build(type, flavor:, target:, build_number:, build_name: nil, dart_defines: {})
+  args = ["flutter", "build", type, "--release", "--flavor", flavor, "-t", target]
+  args << "--build-name=#{build_name}" if build_name
+  args << "--build-number=#{build_number}"
+  dart_defines.each { |k, v| args += ["--dart-define", "#{k}=#{v}"] }
+  Dir.chdir(REPO_ROOT) { sh(*args) }
+end
+
+platform :android do
+  desc "Build the QC APK and ship it to Firebase App Distribution (group: internal)"
+  lane :distribute_qc do
+    flutter_build(
+      "apk",
+      flavor: "qc",
+      target: "lib/main_qc.dart",
+      build_number: ENV.fetch("BUILD_NUMBER"),
+      dart_defines: {
+        "SUPABASE_URL_SHARED" => ENV.fetch("SUPABASE_URL_SHARED", ""),
+        "SUPABASE_KEY_SHARED" => ENV.fetch("SUPABASE_KEY_SHARED", ""),
+      }
+    )
+    firebase_app_distribution(
+      app: ENV.fetch("FIREBASE_APP_ID", DEFAULT_FIREBASE_APP_ID),
+      service_credentials_file: ENV.fetch("FIREBASE_CREDENTIALS_FILE"),
+      groups: "internal",
+      release_notes: ENV.fetch("RELEASE_NOTES", "Internal test build"),
+      android_artifact_type: "APK",
+      android_artifact_path: File.join(REPO_ROOT, "build/app/outputs/flutter-apk/app-qc-release.apk")
+    )
+  end
+
+  desc "Build the prod App Bundle and upload it to the Google Play internal track"
+  lane :internal do
+    flutter_build(
+      "appbundle",
+      flavor: "prod",
+      target: "lib/main_prod.dart",
+      build_name: ENV.fetch("VERSION"),
+      build_number: ENV.fetch("BUILD_NUMBER"),
+      dart_defines: {
+        "SUPABASE_URL_PROD" => ENV.fetch("SUPABASE_URL_PROD", ""),
+        "SUPABASE_KEY_PROD" => ENV.fetch("SUPABASE_KEY_PROD", ""),
+      }
+    )
+    upload_to_play_store(
+      track: "internal",
+      aab: File.join(REPO_ROOT, "build/app/outputs/bundle/prodRelease/app-prod-release.aab"),
+      release_status: "completed",
+      skip_upload_apk: true,
+      skip_upload_metadata: true,
+      skip_upload_images: true,
+      skip_upload_screenshots: true
+    )
+  end
+
+  desc "Promote the current internal build to a DRAFT production release"
+  lane :promote_production do
+    upload_to_play_store(
+      track: "internal",
+      track_promote_to: "production",
+      version_code: ENV.fetch("VERSION_CODE").to_i,
+      release_status: "draft",
+      skip_upload_aab: true,
+      skip_upload_apk: true,
+      skip_upload_metadata: true,
+      skip_upload_images: true,
+      skip_upload_screenshots: true
+    )
+  end
+end
