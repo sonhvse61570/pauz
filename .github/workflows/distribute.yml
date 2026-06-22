@@ -1,0 +1,55 @@
+name: Distribute (Firebase App Distribution)
+
+# Builds the QC flavor APK and ships it to Firebase App Distribution testers.
+# Manual trigger only. Requires repo secret FIREBASE_SERVICE_ACCOUNT — a Google
+# service-account JSON with the "Firebase App Distribution Admin" role on project
+# pauz-app-2086. Testers are managed by the "internal" group in the Firebase console.
+
+on:
+  workflow_dispatch:
+    inputs:
+      notes:
+        description: 'Release notes for testers'
+        required: false
+        default: 'Internal test build'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: distribute-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  distribute:
+    name: Build QC & distribute
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.44.2
+          channel: stable
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Build APK (qc)
+        run: >
+          flutter build apk --release --flavor qc -t lib/main_qc.dart
+          --build-number=${{ github.run_number }}
+          --dart-define=SUPABASE_URL_SHARED=${{ secrets.SUPABASE_URL_SHARED }}
+          --dart-define=SUPABASE_KEY_SHARED=${{ secrets.SUPABASE_KEY_SHARED }}
+
+      - name: Upload to Firebase App Distribution
+        uses: wzieba/Firebase-Distribution-Github-Action@v1
+        with:
+          appId: 1:122309019551:android:a683e699d4cc7445435faa
+          serviceCredentialsFileContent: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          groups: internal
+          file: build/app/outputs/flutter-apk/app-qc-release.apk
+          releaseNotes: ${{ github.event.inputs.notes }}
