@@ -117,5 +117,11 @@
   "deleteConfirmWord": "DELETE",
   "deleteConfirmHint": "输入 DELETE 以确认",
   "deleteButton": "删除我的账户",
-  "deleteError": "无法删除您的账户，请重试。"
+  "deleteError": "无法删除您的账户，请重试。",
+  "searchHint": "搜索快照",
+  "createSaveEdit": "保存更改",
+  "editTitle": "编辑快照",
+  "detailEdit": "编辑",
+  "reminderResume": "继续",
+  "reminderCapture": "记录"
 }

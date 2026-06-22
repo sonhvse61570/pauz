@@ -382,4 +382,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get deleteError => 'Could not delete your account. Please try again.';
+
+  @override
+  String get searchHint => 'Search snapshots';
+
+  @override
+  String get createSaveEdit => 'Save changes';
+
+  @override
+  String get editTitle => 'Edit snapshot';
+
+  @override
+  String get detailEdit => 'Edit';
+
+  @override
+  String get reminderResume => 'Resume';
+
+  @override
+  String get reminderCapture => 'Capture';
 }

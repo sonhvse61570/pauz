@@ -15,33 +15,43 @@ class FlnReminderNotifier implements ReminderNotifier {
 
   static const _channelId = 'reminders';
   static const _channelName = 'Reminders';
+  static const _categoryId = 'reminders';
 
-  /// Called with the notification payload when the user taps it.
-  void Function(String payload)? onTap;
+  /// Called with the tapped action id (empty for a body tap) and the payload.
+  void Function(String actionId, String payload)? onTap;
 
   Future<void> init() async {
     tzdata.initializeTimeZones();
-    const settings = InitializationSettings(
-      android: AndroidInitializationSettings('@mipmap/ic_launcher'),
+    final settings = InitializationSettings(
+      android: const AndroidInitializationSettings('@mipmap/ic_launcher'),
       iOS: DarwinInitializationSettings(
         requestAlertPermission: false,
         requestBadgePermission: false,
         requestSoundPermission: false,
+        notificationCategories: [
+          DarwinNotificationCategory(
+            _categoryId,
+            actions: [
+              DarwinNotificationAction.plain('resume', 'Resume'),
+              DarwinNotificationAction.plain('capture', 'Capture'),
+            ],
+          ),
+        ],
       ),
     );
     await _plugin.initialize(
       settings,
       onDidReceiveNotificationResponse: (response) {
         final payload = response.payload;
-        if (payload != null) onTap?.call(payload);
+        if (payload != null) onTap?.call(response.actionId ?? '', payload);
       },
     );
 
-    // Cold start: app launched by tapping a reminder.
+    // Cold start: app launched by tapping a reminder (or one of its actions).
     final launch = await _plugin.getNotificationAppLaunchDetails();
     final payload = launch?.notificationResponse?.payload;
     if (launch?.didNotificationLaunchApp == true && payload != null) {
-      onTap?.call(payload);
+      onTap?.call(launch?.notificationResponse?.actionId ?? '', payload);
     }
   }
 
@@ -52,6 +62,7 @@ class FlnReminderNotifier implements ReminderNotifier {
     required String body,
     required Duration delay,
     required String payload,
+    List<NotificationAction> actions = const [],
   }) {
     final when = tz.TZDateTime.now(tz.local).add(delay);
     return _plugin.zonedSchedule(
@@ -59,14 +70,17 @@ class FlnReminderNotifier implements ReminderNotifier {
       title,
       body,
       when,
-      const NotificationDetails(
+      NotificationDetails(
         android: AndroidNotificationDetails(
           _channelId,
           _channelName,
           importance: Importance.high,
           priority: Priority.high,
+          actions: [
+            for (final a in actions) AndroidNotificationAction(a.id, a.title),
+          ],
         ),
-        iOS: DarwinNotificationDetails(),
+        iOS: const DarwinNotificationDetails(categoryIdentifier: _categoryId),
       ),
       androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
       uiLocalNotificationDateInterpretation:

@@ -117,5 +117,11 @@
   "deleteConfirmWord": "DELETE",
   "deleteConfirmHint": "הקלד DELETE לאישור",
   "deleteButton": "מחק את החשבון שלי",
-  "deleteError": "לא ניתן למחוק את חשבונך. אנא נסה שוב."
+  "deleteError": "לא ניתן למחוק את חשבונך. אנא נסה שוב.",
+  "searchHint": "חיפוש צילומים",
+  "createSaveEdit": "שמור שינויים",
+  "editTitle": "ערוך צילום",
+  "detailEdit": "ערוך",
+  "reminderResume": "המשך",
+  "reminderCapture": "לכוד"
 }

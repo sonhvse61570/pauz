@@ -815,6 +815,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not delete your account. Please try again.'**
   String get deleteError;
+
+  /// No description provided for @searchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search snapshots'**
+  String get searchHint;
+
+  /// No description provided for @createSaveEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Save changes'**
+  String get createSaveEdit;
+
+  /// No description provided for @editTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit snapshot'**
+  String get editTitle;
+
+  /// No description provided for @detailEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get detailEdit;
+
+  /// No description provided for @reminderResume.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume'**
+  String get reminderResume;
+
+  /// No description provided for @reminderCapture.
+  ///
+  /// In en, this message translates to:
+  /// **'Capture'**
+  String get reminderCapture;
 }
 
 class _AppLocalizationsDelegate

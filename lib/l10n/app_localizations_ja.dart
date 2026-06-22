@@ -373,4 +373,22 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get deleteError => 'アカウントを削除できませんでした。もう一度お試しください。';
+
+  @override
+  String get searchHint => 'スナップショットを検索';
+
+  @override
+  String get createSaveEdit => '変更を保存';
+
+  @override
+  String get editTitle => 'スナップショットを編集';
+
+  @override
+  String get detailEdit => '編集';
+
+  @override
+  String get reminderResume => '再開';
+
+  @override
+  String get reminderCapture => '記録';
 }

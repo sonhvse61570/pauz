@@ -30,13 +30,27 @@ class SnapshotDetailScreen extends ConsumerWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Text(
-                  s.task,
-                  style: const TextStyle(
-                    fontSize: 28,
-                    fontWeight: FontWeight.w700,
-                    height: 1.2,
-                  ),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(
+                      child: Text(
+                        s.task,
+                        style: const TextStyle(
+                          fontSize: 28,
+                          fontWeight: FontWeight.w700,
+                          height: 1.2,
+                        ),
+                      ),
+                    ),
+                    if (s.status == 'active')
+                      IconButton(
+                        key: const Key('edit_snapshot'),
+                        icon: const Icon(Icons.edit_outlined),
+                        tooltip: t.detailEdit,
+                        onPressed: () => context.push('/snapshot/$id/edit'),
+                      ),
+                  ],
                 ),
                 const SizedBox(height: 12),
                 Row(
