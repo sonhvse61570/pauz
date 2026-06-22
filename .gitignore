@@ -141,3 +141,7 @@ app.*.symbols
 # Env secrets — never commit (example.json is the committed template)
 /env/*.json
 !/env/example.json
+
+# Fastlane / Ruby
+!Gemfile.lock
+**/play-service-account.json
