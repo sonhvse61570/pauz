@@ -333,4 +333,26 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get settingsAnalyticsSubtitle =>
       'Chỉ sự kiện ẩn danh — không bao giờ là nội dung snapshot.';
+
+  @override
+  String get settingsDeleteAccount => 'Xoá tài khoản';
+
+  @override
+  String get deleteTitle => 'Xoá tài khoản';
+
+  @override
+  String get deleteWarning =>
+      'Thao tác này xoá vĩnh viễn tài khoản cùng toàn bộ snapshot và project của bạn. Không thể hoàn tác.';
+
+  @override
+  String get deleteConfirmWord => 'DELETE';
+
+  @override
+  String get deleteConfirmHint => 'Nhập DELETE để xác nhận';
+
+  @override
+  String get deleteButton => 'Xoá tài khoản của tôi';
+
+  @override
+  String get deleteError => 'Không thể xoá tài khoản. Vui lòng thử lại.';
 }

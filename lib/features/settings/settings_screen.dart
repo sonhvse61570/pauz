@@ -79,6 +79,19 @@ class SettingsScreen extends ConsumerWidget {
               title: Text(t.settingsSignOut),
               onTap: () => ref.read(supabaseAuthProvider).signOut(),
             ),
+            const Divider(height: 0),
+            ListTile(
+              key: const Key('settings_delete_account'),
+              leading: Icon(
+                Icons.delete_forever_outlined,
+                color: Theme.of(context).colorScheme.error,
+              ),
+              title: Text(
+                t.settingsDeleteAccount,
+                style: TextStyle(color: Theme.of(context).colorScheme.error),
+              ),
+              onTap: () => context.push('/settings/delete'),
+            ),
           ],
         ],
       ),
