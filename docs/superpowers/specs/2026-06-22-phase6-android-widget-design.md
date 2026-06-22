@@ -39,8 +39,8 @@ Android-relevant facts confirmed in the codebase:
   prod) → packages `com.sonhoang.pauz.dev`, `com.sonhoang.pauz.qc`, `com.sonhoang.pauz`.
 - Toolchain: Kotlin **2.3.20**, AGP **9.0.1**, JVM 17 — supports Glance + the built-in
   Compose compiler plugin.
-- `AndroidManifest.xml` registers `pauz://login-callback` (and http/https) but **not**
-  `pauz://snapshot/{id}`.
+- `AndroidManifest.xml` registers `pauz://login-callback` on `MainActivity`. Widget
+  taps do **not** need a `pauz://snapshot` VIEW filter — see deep-link mechanism below.
 - `MainActivity` uses `launchMode="singleTop"`.
 - `home_widget: ^0.9.3` is already a dependency; `share_plus` and others are present.
 
@@ -80,25 +80,29 @@ All under `android/app/src/main` unless noted.
    record the chosen versions.
 
 2. **`PauzGlanceWidget.kt`** — a `GlanceAppWidget` that reads `task` / `nextStep` /
-   `snapshotId` from `home_widget`'s prefs (via `HomeWidgetGlanceState` / `currentState`)
-   and renders: a "NOW" label, the task (bold), and `nextStep`. Tapping uses
-   `actionStartActivity` with `home_widget`'s launch intent carrying
-   `pauz://snapshot/{id}`. Empty state (no active snapshot) → "Pauz / No active context"
-   with no click action.
+   `snapshotId` from `home_widget`'s prefs (via `HomeWidgetGlanceState.preferences` /
+   `currentState`) and renders: a "NOW" label, the task (bold), and `nextStep`. Tapping
+   uses home_widget's `actionStartActivity<MainActivity>(context, Uri.parse("pauz://snapshot/{id}"))`.
+   Empty state (no active snapshot) → "Pauz / No active context" with no click action.
 
-3. **`PauzWidgetReceiver.kt`** — a `HomeWidgetGlanceWidgetReceiver` subclass referencing
-   `PauzGlanceWidget`. Its class name must match the `androidName` passed from Dart
+3. **`PauzWidgetReceiver.kt`** — a `HomeWidgetGlanceWidgetReceiver<PauzGlanceWidget>`
+   subclass. Its class name must match the `androidName` passed from Dart
    (`PauzWidgetReceiver`). Registered in `AndroidManifest.xml` as a `<receiver>` with an
    `APPWIDGET_UPDATE` intent-filter and `appwidget-provider` meta-data.
 
-4. **Resources & manifest:**
+4. **Manifest & resources:**
    - `res/xml/pauz_widget_info.xml` — `AppWidgetProviderInfo` (min size, resizable,
-     preview, `initialLayout` loading placeholder).
-   - A preview drawable for the widget picker.
-   - A new `<intent-filter>` on `MainActivity` for
-     `<data android:scheme="pauz" android:host="snapshot"/>` so widget taps resolve to the
-     app and the URI reaches the existing `widgetClicked` / `initiallyLaunchedFromHomeWidget`
-     listeners.
+     `android:initialLayout="@layout/glance_default_loading_layout"` — shipped by the
+     Glance library, so no custom layout needed).
+   - **Deep-link mechanism:** widget taps use home_widget's `actionStartActivity`, which
+     fires an *explicit* intent at `MainActivity` with action
+     `es.antonborri.home_widget.action.LAUNCH` and the `pauz://snapshot/{id}` URI as intent
+     data. Explicit intents need no scheme/host filter. The only manifest addition is an
+     `<intent-filter>` on `MainActivity` for the `LAUNCH` action, so home_widget's plugin
+     receives the intent and emits the URI to the existing `widgetClicked` /
+     `initiallyLaunchedFromHomeWidget` listeners (which feed `widgetRouteForUri`).
+   - `HomeWidgetBackgroundReceiver` registration is **not** needed (no background-callback
+     taps in this design).
 
 ## Testing & verification
 
@@ -124,9 +128,11 @@ Native widget UI cannot be exercised by `flutter test`, mirroring the iOS plan.
 - **home_widget Glance API** must match the installed `home_widget` 0.9.3
   (`HomeWidgetGlanceWidgetReceiver`, `HomeWidgetGlanceState`); verify against the package
   source during implementation.
-- **Tap delivery** relies on `MainActivity` `launchMode=singleTop` + the new `snapshot`
-  intent-filter; confirm the URI arrives in both warm (`widgetClicked`) and cold
+- **Tap delivery** relies on `MainActivity` `launchMode=singleTop` + the new `LAUNCH`
+  action intent-filter; confirm the URI arrives in both warm (`widgetClicked`) and cold
   (`initiallyLaunchedFromHomeWidget`) paths.
+- **minSdk:** Glance requires `minSdk ≥ 23`; the Flutter default may be lower, so the
+  Gradle change must raise it where needed.
 
 ## Branch & integration
 
