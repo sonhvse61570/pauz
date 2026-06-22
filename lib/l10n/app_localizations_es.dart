@@ -335,6 +335,12 @@ class AppLocalizationsEs extends AppLocalizations {
       'Anonymous events only — never your snapshot content.';
 
   @override
+  String get settingsExportData => 'Export my data';
+
+  @override
+  String get exportError => 'Could not export your data. Please try again.';
+
+  @override
   String get settingsDeleteAccount => 'Delete account';
 
   @override

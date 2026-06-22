@@ -335,6 +335,12 @@ class AppLocalizationsVi extends AppLocalizations {
       'Chỉ sự kiện ẩn danh — không bao giờ là nội dung snapshot.';
 
   @override
+  String get settingsExportData => 'Xuất dữ liệu của tôi';
+
+  @override
+  String get exportError => 'Không thể xuất dữ liệu. Vui lòng thử lại.';
+
+  @override
   String get settingsDeleteAccount => 'Xoá tài khoản';
 
   @override

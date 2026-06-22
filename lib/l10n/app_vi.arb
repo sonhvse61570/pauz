@@ -106,6 +106,8 @@
   "onbConsentDecline": "Không, cảm ơn",
   "settingsAnalytics": "Chia sẻ dữ liệu sử dụng",
   "settingsAnalyticsSubtitle": "Chỉ sự kiện ẩn danh — không bao giờ là nội dung snapshot.",
+  "settingsExportData": "Xuất dữ liệu của tôi",
+  "exportError": "Không thể xuất dữ liệu. Vui lòng thử lại.",
   "settingsDeleteAccount": "Xoá tài khoản",
   "deleteTitle": "Xoá tài khoản",
   "deleteWarning": "Thao tác này xoá vĩnh viễn tài khoản cùng toàn bộ snapshot và project của bạn. Không thể hoàn tác.",

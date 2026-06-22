@@ -27,6 +27,7 @@ import '../l10n/app_localizations.dart';
 import '../features/widget/current_context.dart';
 import '../services/account_service.dart';
 import '../services/ai_summary_service.dart';
+import '../services/export_service.dart';
 import '../services/analytics.dart';
 import '../services/consent_service.dart';
 import '../services/fln_reminder_notifier.dart';
@@ -440,6 +441,10 @@ final statsProvider = Provider.autoDispose<PeriodStats>((ref) {
 final launchUrlProvider = Provider<Future<bool> Function(Uri)>(
   (ref) =>
       (uri) => launchUrl(uri, mode: LaunchMode.externalApplication),
+);
+
+final exportServiceProvider = Provider<ExportService>(
+  (ref) => ExportService(ref.watch(databaseProvider)),
 );
 
 final accountServiceProvider = Provider<AccountService>((ref) {

@@ -718,6 +718,18 @@ abstract class AppLocalizations {
   /// **'Anonymous events only — never your snapshot content.'**
   String get settingsAnalyticsSubtitle;
 
+  /// No description provided for @settingsExportData.
+  ///
+  /// In en, this message translates to:
+  /// **'Export my data'**
+  String get settingsExportData;
+
+  /// No description provided for @exportError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not export your data. Please try again.'**
+  String get exportError;
+
   /// No description provided for @settingsDeleteAccount.
   ///
   /// In en, this message translates to:

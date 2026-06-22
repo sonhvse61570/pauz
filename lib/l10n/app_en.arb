@@ -106,6 +106,8 @@
   "onbConsentDecline": "No thanks",
   "settingsAnalytics": "Share usage analytics",
   "settingsAnalyticsSubtitle": "Anonymous events only — never your snapshot content.",
+  "settingsExportData": "Export my data",
+  "exportError": "Could not export your data. Please try again.",
   "settingsDeleteAccount": "Delete account",
   "deleteTitle": "Delete account",
   "deleteWarning": "This permanently deletes your account and all your snapshots and projects. This cannot be undone.",

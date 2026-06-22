@@ -55,6 +55,23 @@ class SettingsScreen extends ConsumerWidget {
                 ref.read(analyticsConsentProvider.notifier).set(v),
           ),
           const Divider(height: 0),
+          ListTile(
+            key: const Key('settings_export'),
+            leading: const Icon(Icons.download_outlined),
+            title: Text(t.settingsExportData),
+            onTap: () async {
+              try {
+                await ref.read(exportServiceProvider).exportToShareSheet();
+              } catch (_) {
+                if (context.mounted) {
+                  ScaffoldMessenger.of(
+                    context,
+                  ).showSnackBar(SnackBar(content: Text(t.exportError)));
+                }
+              }
+            },
+          ),
+          const Divider(height: 0),
           if (user == null)
             ListTile(
               leading: const Icon(Icons.cloud_off_outlined),
