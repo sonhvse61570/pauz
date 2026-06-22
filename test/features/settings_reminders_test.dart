@@ -138,6 +138,9 @@ void main() {
         // authStateProvider is a StreamProvider backed by Supabase; override
         // it with a settled value so pumpAndSettle can finish.
         authStateProvider.overrideWithValue(const AsyncData(null)),
+        // SettingsScreen now watches analyticsConsentProvider which depends on
+        // settingsBoxProvider; provide a fake box to avoid the bootstrap error.
+        settingsBoxProvider.overrideWithValue(_FakeBox()),
       ],
       child: const MaterialApp(
         localizationsDelegates: AppLocalizations.localizationsDelegates,

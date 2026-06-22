@@ -313,4 +313,24 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get statsAiSummaryTitle => 'Resumen de hoy';
+
+  @override
+  String get onbConsentTitle => 'Help improve Pauz';
+
+  @override
+  String get onbConsentBody =>
+      'Share anonymous usage stats so we can make Pauz better. We never collect the contents of your snapshots. You can change this anytime in Settings.';
+
+  @override
+  String get onbConsentAllow => 'Allow analytics';
+
+  @override
+  String get onbConsentDecline => 'No thanks';
+
+  @override
+  String get settingsAnalytics => 'Share usage analytics';
+
+  @override
+  String get settingsAnalyticsSubtitle =>
+      'Anonymous events only — never your snapshot content.';
 }

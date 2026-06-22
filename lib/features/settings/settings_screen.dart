@@ -45,6 +45,16 @@ class SettingsScreen extends ConsumerWidget {
             onTap: () => context.push('/language'),
           ),
           const Divider(height: 0),
+          SwitchListTile(
+            key: const Key('settings_analytics'),
+            secondary: const Icon(Icons.insights_outlined),
+            title: Text(t.settingsAnalytics),
+            subtitle: Text(t.settingsAnalyticsSubtitle),
+            value: ref.watch(analyticsConsentProvider),
+            onChanged: (v) =>
+                ref.read(analyticsConsentProvider.notifier).set(v),
+          ),
+          const Divider(height: 0),
           if (user == null)
             ListTile(
               leading: const Icon(Icons.cloud_off_outlined),

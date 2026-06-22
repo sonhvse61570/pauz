@@ -681,6 +681,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Today’s summary'**
   String get statsAiSummaryTitle;
+
+  /// No description provided for @onbConsentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Help improve Pauz'**
+  String get onbConsentTitle;
+
+  /// No description provided for @onbConsentBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Share anonymous usage stats so we can make Pauz better. We never collect the contents of your snapshots. You can change this anytime in Settings.'**
+  String get onbConsentBody;
+
+  /// No description provided for @onbConsentAllow.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow analytics'**
+  String get onbConsentAllow;
+
+  /// No description provided for @onbConsentDecline.
+  ///
+  /// In en, this message translates to:
+  /// **'No thanks'**
+  String get onbConsentDecline;
+
+  /// No description provided for @settingsAnalytics.
+  ///
+  /// In en, this message translates to:
+  /// **'Share usage analytics'**
+  String get settingsAnalytics;
+
+  /// No description provided for @settingsAnalyticsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Anonymous events only — never your snapshot content.'**
+  String get settingsAnalyticsSubtitle;
 }
 
 class _AppLocalizationsDelegate

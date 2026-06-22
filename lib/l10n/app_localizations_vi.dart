@@ -313,4 +313,24 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get statsAiSummaryTitle => 'Tóm tắt hôm nay';
+
+  @override
+  String get onbConsentTitle => 'Giúp cải thiện Pauz';
+
+  @override
+  String get onbConsentBody =>
+      'Chia sẻ số liệu sử dụng ẩn danh để chúng tôi cải thiện Pauz. Chúng tôi không bao giờ thu thập nội dung snapshot của bạn. Bạn có thể đổi lựa chọn này bất cứ lúc nào trong Cài đặt.';
+
+  @override
+  String get onbConsentAllow => 'Cho phép phân tích';
+
+  @override
+  String get onbConsentDecline => 'Không, cảm ơn';
+
+  @override
+  String get settingsAnalytics => 'Chia sẻ dữ liệu sử dụng';
+
+  @override
+  String get settingsAnalyticsSubtitle =>
+      'Chỉ sự kiện ẩn danh — không bao giờ là nội dung snapshot.';
 }

@@ -99,5 +99,11 @@
   "onbSkip": "Bỏ qua",
   "settingsLanguage": "Ngôn ngữ",
   "languageTitle": "Ngôn ngữ",
-  "statsAiSummaryTitle": "Tóm tắt hôm nay"
+  "statsAiSummaryTitle": "Tóm tắt hôm nay",
+  "onbConsentTitle": "Giúp cải thiện Pauz",
+  "onbConsentBody": "Chia sẻ số liệu sử dụng ẩn danh để chúng tôi cải thiện Pauz. Chúng tôi không bao giờ thu thập nội dung snapshot của bạn. Bạn có thể đổi lựa chọn này bất cứ lúc nào trong Cài đặt.",
+  "onbConsentAllow": "Cho phép phân tích",
+  "onbConsentDecline": "Không, cảm ơn",
+  "settingsAnalytics": "Chia sẻ dữ liệu sử dụng",
+  "settingsAnalyticsSubtitle": "Chỉ sự kiện ẩn danh — không bao giờ là nội dung snapshot."
 }
