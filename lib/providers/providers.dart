@@ -1,5 +1,8 @@
 import 'dart:async';
 import 'dart:developer';
+import 'dart:io' show Platform;
+
+import 'package:firebase_messaging/firebase_messaging.dart';
 
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -16,6 +19,7 @@ import '../app/router.dart';
 import '../data/local/database.dart';
 import '../data/local/device_user.dart';
 import '../data/remote/project_remote.dart';
+import '../data/remote/device_token_remote.dart';
 import '../data/remote/snapshot_remote.dart';
 import '../data/remote/supabase_auth.dart';
 import '../data/remote/supabase_project_remote.dart';
@@ -34,6 +38,8 @@ import '../services/fln_reminder_notifier.dart';
 import '../services/onboarding_service.dart';
 import '../services/home_widget_gateway.dart';
 import '../services/link_preview_service.dart';
+import '../services/push_gateway.dart';
+import '../services/push_token_service.dart';
 import '../services/reminder_notifier.dart';
 import '../services/reminder_service.dart';
 import '../services/restamp_service.dart';
@@ -404,6 +410,70 @@ final widgetGatewayProvider = Provider<WidgetGateway>(
 final linkPreviewServiceProvider = Provider<LinkPreviewService>(
   (ref) => HttpLinkPreviewService(),
 );
+
+final pushGatewayProvider = Provider<PushGateway>(
+  (ref) => FirebaseMessagingPushGateway(FirebaseMessaging.instance),
+);
+
+final deviceTokenRemoteProvider = Provider<DeviceTokenRemote>(
+  (ref) => SupabaseDeviceTokenRemote(ref.watch(supabaseClientProvider)),
+);
+
+final pushTokenServiceProvider = Provider<PushTokenService>((ref) {
+  return PushTokenService(
+    gateway: ref.watch(pushGatewayProvider),
+    remote: ref.watch(deviceTokenRemoteProvider),
+    platform: Platform.isIOS ? 'ios' : 'android',
+  );
+});
+
+/// Eager — registers the FCM token on login, removes it on logout, refreshes it
+/// on rotation, and routes push taps to the snapshot. Resilient: if Firebase is
+/// unavailable the push paths are simply skipped. Activate via [ref.watch] in
+/// bootstrap (like [reminderControllerProvider]).
+final pushControllerProvider = Provider<void>((ref) {
+  final service = ref.watch(pushTokenServiceProvider);
+
+  ref.listen<AsyncValue<User?>>(authStateProvider, (prev, next) async {
+    final user = next.value;
+    try {
+      if (user == null) {
+        await service.unregister();
+      } else {
+        await service.register(user.id);
+      }
+    } catch (e) {
+      log('push register failed', name: 'push', error: e);
+    }
+  }, fireImmediately: true);
+
+  void go(String route) => WidgetsBinding.instance.addPostFrameCallback(
+    (_) => ref.read(routerProvider).go(route),
+  );
+
+  try {
+    final gateway = ref.watch(pushGatewayProvider);
+    final refreshSub = gateway.onTokenRefresh.listen((token) async {
+      final userId = ref.read(supabaseAuthProvider).currentUserId;
+      if (userId == null) return;
+      try {
+        await service.onTokenRefresh(userId, token);
+      } catch (e) {
+        log('push token refresh failed', name: 'push', error: e);
+      }
+    });
+    ref.onDispose(refreshSub.cancel);
+
+    final routeSub = gateway.onNotificationRoute.listen(go);
+    ref.onDispose(routeSub.cancel);
+
+    gateway.initialNotificationRoute().then((route) {
+      if (route != null) go(route);
+    });
+  } catch (e) {
+    log('push routing unavailable', name: 'push', error: e);
+  }
+});
 
 /// Eager — initializes the widget bridge, routes widget taps, and pushes the
 /// current active snapshot to the widget whenever the snapshot stream changes.

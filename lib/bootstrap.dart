@@ -1,3 +1,6 @@
+import 'dart:developer';
+
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive_flutter/hive_flutter.dart';
@@ -22,6 +25,14 @@ Future<void> bootstrap(Env env) async {
       authFlowType: AuthFlowType.pkce,
     ),
   );
+
+  // Firebase backs push notifications. Optional: if native config is missing
+  // (e.g. a build without google-services.json), push is simply disabled.
+  try {
+    await Firebase.initializeApp();
+  } catch (e) {
+    log('Firebase init skipped', name: 'push', error: e);
+  }
 
   if (env.posthogApiKey.isNotEmpty) {
     final config = PostHogConfig(env.posthogApiKey)
@@ -64,6 +75,7 @@ class PauzApp extends ConsumerWidget {
     ref.watch(syncControllerProvider); // eagerly start auth listener + triggers
     ref.watch(reminderControllerProvider); // eagerly start reminder scheduler
     ref.watch(widgetSyncControllerProvider); // eagerly start widget bridge
+    ref.watch(pushControllerProvider); // eagerly start FCM token + routing
     final env = ref.watch(envProvider);
     final locale = ref.watch(localeProvider);
     final themeMode = ref.watch(themeModeProvider);

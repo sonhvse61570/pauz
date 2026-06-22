@@ -1,0 +1,67 @@
+{
+  "project_info": {
+    "project_number": "122309019551",
+    "project_id": "pauz-app-2086",
+    "storage_bucket": "pauz-app-2086.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:122309019551:android:3fa9b99027ef772c435faa",
+        "android_client_info": {
+          "package_name": "com.sonhoang.pauz"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAppj9-RcMvh4GIVNfkIPbD1eZNqfe3Vbc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:122309019551:android:3b9a470fe077c374435faa",
+        "android_client_info": {
+          "package_name": "com.sonhoang.pauz.dev"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAppj9-RcMvh4GIVNfkIPbD1eZNqfe3Vbc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:122309019551:android:a683e699d4cc7445435faa",
+        "android_client_info": {
+          "package_name": "com.sonhoang.pauz.qc"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAppj9-RcMvh4GIVNfkIPbD1eZNqfe3Vbc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
