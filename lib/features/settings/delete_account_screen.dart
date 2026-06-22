@@ -1,6 +1,7 @@
 // lib/features/settings/delete_account_screen.dart
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../../providers/providers.dart';
@@ -23,24 +24,25 @@ class _DeleteAccountScreenState extends ConsumerState<DeleteAccountScreen> {
     super.dispose();
   }
 
+  Future<void> _onDelete() async {
+    setState(() => _busy = true);
+    final messenger = ScaffoldMessenger.of(context);
+    try {
+      await ref.read(accountServiceProvider).deleteAccount();
+      if (mounted) context.go('/onboarding');
+    } catch (_) {
+      if (!mounted) return;
+      setState(() => _busy = false);
+      final t = AppLocalizations.of(context);
+      messenger.showSnackBar(SnackBar(content: Text(t.deleteError)));
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context);
     final scheme = Theme.of(context).colorScheme;
     final confirmed = _controller.text == t.deleteConfirmWord;
-
-    Future<void> onDelete() async {
-      setState(() => _busy = true);
-      final messenger = ScaffoldMessenger.of(context);
-      try {
-        await ref.read(accountServiceProvider).deleteAccount();
-        // Router redirect (cleared onboarding flag + signed out) handles nav.
-      } catch (_) {
-        if (!mounted) return;
-        setState(() => _busy = false);
-        messenger.showSnackBar(SnackBar(content: Text(t.deleteError)));
-      }
-    }
 
     return Scaffold(
       appBar: AppBar(title: Text(t.deleteTitle)),
@@ -64,7 +66,7 @@ class _DeleteAccountScreenState extends ConsumerState<DeleteAccountScreen> {
             FilledButton(
               key: const Key('delete_confirm_button'),
               style: FilledButton.styleFrom(backgroundColor: scheme.error),
-              onPressed: (confirmed && !_busy) ? onDelete : null,
+              onPressed: (confirmed && !_busy) ? _onDelete : null,
               child: _busy
                   ? const SizedBox(
                       height: 20,

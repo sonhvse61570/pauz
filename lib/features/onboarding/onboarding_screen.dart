@@ -20,6 +20,8 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
 
   // Pages 0..2 slides; 3 = analytics consent; 4 = notification pre-permission.
   static const _lastIndex = 4;
+  // Consent slide sits after the 3 value slides.
+  static const _consentIndex = 3;
 
   @override
   void dispose() {
@@ -101,7 +103,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
             const SizedBox(height: 16),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 24),
-              child: _page == 3
+              child: _page == _consentIndex
                   ? const SizedBox.shrink() // consent slide has its own buttons
                   : _page < _lastIndex
                   ? SizedBox(
