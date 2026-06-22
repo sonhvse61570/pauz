@@ -159,6 +159,29 @@ final localeProvider = NotifierProvider<LocaleNotifier, Locale>(
   LocaleNotifier.new,
 );
 
+/// Persists the user's theme choice in the shared `settings` box. Defaults to
+/// [ThemeMode.system] (follow the OS) until the user picks Light or Dark.
+class ThemeModeNotifier extends Notifier<ThemeMode> {
+  static const _key = 'theme_mode';
+  @override
+  ThemeMode build() => _parse(ref.watch(settingsBoxProvider).get(_key));
+
+  void setMode(ThemeMode mode) {
+    ref.read(settingsBoxProvider).put(_key, mode.name);
+    state = mode;
+  }
+
+  static ThemeMode _parse(String? value) => switch (value) {
+    'light' => ThemeMode.light,
+    'dark' => ThemeMode.dark,
+    _ => ThemeMode.system,
+  };
+}
+
+final themeModeProvider = NotifierProvider<ThemeModeNotifier, ThemeMode>(
+  ThemeModeNotifier.new,
+);
+
 final routerProvider = Provider<GoRouter>((ref) {
   final onboarding = ref.watch(onboardingServiceProvider);
   return buildRouter(isOnboardingDone: onboarding.isDone);

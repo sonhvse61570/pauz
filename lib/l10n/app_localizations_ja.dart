@@ -310,6 +310,21 @@ class AppLocalizationsJa extends AppLocalizations {
   String get languageTitle => '言語';
 
   @override
+  String get settingsTheme => 'テーマ';
+
+  @override
+  String get themeTitle => 'テーマ';
+
+  @override
+  String get themeSystem => 'システムに従う';
+
+  @override
+  String get themeLight => 'ライト';
+
+  @override
+  String get themeDark => 'ダーク';
+
+  @override
   String get statsAiSummaryTitle => '今日のまとめ';
 
   @override

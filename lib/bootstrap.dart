@@ -66,6 +66,7 @@ class PauzApp extends ConsumerWidget {
     ref.watch(widgetSyncControllerProvider); // eagerly start widget bridge
     final env = ref.watch(envProvider);
     final locale = ref.watch(localeProvider);
+    final themeMode = ref.watch(themeModeProvider);
     final router = ref.watch(routerProvider);
     if (env.sentryDsn.isNotEmpty) {
       // Keep crash reports tagged with the active language (updates on change).
@@ -76,7 +77,7 @@ class PauzApp extends ConsumerWidget {
       debugShowCheckedModeBanner: false,
       theme: lightTheme,
       darkTheme: darkTheme,
-      themeMode: ThemeMode.system,
+      themeMode: themeMode,
       locale: locale,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
