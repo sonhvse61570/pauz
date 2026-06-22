@@ -50,6 +50,11 @@ platform :android do
         "SUPABASE_KEY_PROD" => ENV.fetch("SUPABASE_KEY_PROD", ""),
       }
     )
+    play_internal
+  end
+
+  desc "Upload the already-built prod App Bundle to the Google Play internal track"
+  lane :play_internal do
     upload_to_play_store(
       track: "internal",
       aab: File.join(REPO_ROOT, "build/app/outputs/bundle/prodRelease/app-prod-release.aab"),

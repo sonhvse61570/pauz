@@ -7,7 +7,8 @@ Run lanes from the `android/` directory: `bundle exec fastlane android <lane>`.
 | Lane | Trigger | What it does |
 |------|---------|--------------|
 | `distribute_qc` | `.github/workflows/distribute.yml` (manual) | Builds the QC APK and ships it to Firebase App Distribution (group `internal`). |
-| `internal` | `.github/workflows/release.yml` (tag `v*.*.*`) | Builds the prod AAB and uploads it to Google Play `internal` (`release_status: completed`). |
+| `internal` | local / manual | Builds the prod AAB **and** uploads it to Google Play `internal` (build + `play_internal`). |
+| `play_internal` | `.github/workflows/release.yml` (tag `v*.*.*`, when Play is configured) | Uploads an already-built prod AAB to Google Play `internal` (`release_status: completed`). The release workflow builds the AAB itself, then calls this only when `KEYSTORE_BASE64` + `PLAY_SERVICE_ACCOUNT_JSON` are set; otherwise the Play step is skipped and only the GitHub Release is published. |
 | `promote_production` | `.github/workflows/promote.yml` (manual, input `version_code`) | Promotes the internal build to a **draft** production release; finish the rollout in Play Console. |
 
 iOS lanes (`ios/fastlane/Fastfile`) are placeholders that error until the iOS phase.

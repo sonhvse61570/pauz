@@ -108,15 +108,35 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
-      - name: Build & upload prod AAB to Play (internal)
+      - name: Build prod AAB
+        run: >
+          flutter build appbundle --release --flavor prod -t lib/main_prod.dart
+          --build-name=${{ steps.version.outputs.version }}
+          --build-number=${{ github.run_number }}
+          --dart-define=SUPABASE_URL_PROD=${{ secrets.SUPABASE_URL_PROD }}
+          --dart-define=SUPABASE_KEY_PROD=${{ secrets.SUPABASE_KEY_PROD }}
+
+      # Play upload only runs once release signing + Play credentials are configured.
+      # Until then it is skipped so the GitHub Release below still publishes.
+      - name: Detect Play readiness
+        id: play
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ] && [ -n "$PLAY_SERVICE_ACCOUNT_JSON" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Play upload skipped — set KEYSTORE_BASE64 and PLAY_SERVICE_ACCOUNT_JSON (and finish Play Console setup) to enable it."
+          fi
+
+      - name: Upload prod AAB to Play (internal)
+        if: steps.play.outputs.ready == 'true'
         working-directory: android
         env:
-          VERSION: ${{ steps.version.outputs.version }}
-          BUILD_NUMBER: ${{ github.run_number }}
           PLAY_JSON_KEY_FILE: ${{ runner.temp }}/play.json
-          SUPABASE_URL_PROD: ${{ secrets.SUPABASE_URL_PROD }}
-          SUPABASE_KEY_PROD: ${{ secrets.SUPABASE_KEY_PROD }}
-        run: bundle exec fastlane android internal
+        run: bundle exec fastlane android play_internal
 
       - name: Build prod APK (archive)
         run: >
