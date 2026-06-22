@@ -95,5 +95,20 @@
   "onbSkip": "スキップ",
   "settingsLanguage": "言語",
   "languageTitle": "言語",
-  "statsAiSummaryTitle": "今日のまとめ"
+  "statsAiSummaryTitle": "今日のまとめ",
+  "onbConsentTitle": "Pauzの改善にご協力ください",
+  "onbConsentBody": "匿名の利用状況データを共有することで、Pauzをより良くできます。スナップショットの内容を収集することはありません。設定からいつでも変更できます。",
+  "onbConsentAllow": "分析を許可する",
+  "onbConsentDecline": "結構です",
+  "settingsAnalytics": "利用状況の共有",
+  "settingsAnalyticsSubtitle": "匿名のイベントのみ — スナップショットの内容は含まれません。",
+  "settingsExportData": "データをエクスポート",
+  "exportError": "データをエクスポートできませんでした。もう一度お試しください。",
+  "settingsDeleteAccount": "アカウントを削除",
+  "deleteTitle": "アカウントを削除",
+  "deleteWarning": "アカウントとすべてのスナップショット・プロジェクトが完全に削除されます。この操作は元に戻せません。",
+  "deleteConfirmWord": "DELETE",
+  "deleteConfirmHint": "確認するには DELETE と入力してください",
+  "deleteButton": "アカウントを削除する",
+  "deleteError": "アカウントを削除できませんでした。もう一度お試しください。"
 }

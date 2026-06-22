@@ -681,6 +681,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Today’s summary'**
   String get statsAiSummaryTitle;
+
+  /// No description provided for @onbConsentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Help improve Pauz'**
+  String get onbConsentTitle;
+
+  /// No description provided for @onbConsentBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Share anonymous usage stats so we can make Pauz better. We never collect the contents of your snapshots. You can change this anytime in Settings.'**
+  String get onbConsentBody;
+
+  /// No description provided for @onbConsentAllow.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow analytics'**
+  String get onbConsentAllow;
+
+  /// No description provided for @onbConsentDecline.
+  ///
+  /// In en, this message translates to:
+  /// **'No thanks'**
+  String get onbConsentDecline;
+
+  /// No description provided for @settingsAnalytics.
+  ///
+  /// In en, this message translates to:
+  /// **'Share usage analytics'**
+  String get settingsAnalytics;
+
+  /// No description provided for @settingsAnalyticsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Anonymous events only — never your snapshot content.'**
+  String get settingsAnalyticsSubtitle;
+
+  /// No description provided for @settingsExportData.
+  ///
+  /// In en, this message translates to:
+  /// **'Export my data'**
+  String get settingsExportData;
+
+  /// No description provided for @exportError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not export your data. Please try again.'**
+  String get exportError;
+
+  /// No description provided for @settingsDeleteAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account'**
+  String get settingsDeleteAccount;
+
+  /// No description provided for @deleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account'**
+  String get deleteTitle;
+
+  /// No description provided for @deleteWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'This permanently deletes your account and all your snapshots and projects. This cannot be undone.'**
+  String get deleteWarning;
+
+  /// No description provided for @deleteConfirmWord.
+  ///
+  /// In en, this message translates to:
+  /// **'DELETE'**
+  String get deleteConfirmWord;
+
+  /// No description provided for @deleteConfirmHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Type DELETE to confirm'**
+  String get deleteConfirmHint;
+
+  /// No description provided for @deleteButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete my account'**
+  String get deleteButton;
+
+  /// No description provided for @deleteError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not delete your account. Please try again.'**
+  String get deleteError;
 }
 
 class _AppLocalizationsDelegate

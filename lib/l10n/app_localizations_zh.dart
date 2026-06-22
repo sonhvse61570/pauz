@@ -303,4 +303,50 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get statsAiSummaryTitle => '今日总结';
+
+  @override
+  String get onbConsentTitle => '帮助改进 Pauz';
+
+  @override
+  String get onbConsentBody =>
+      '分享匿名使用统计数据，帮助我们改进 Pauz。我们绝不收集您快照的内容。您可以随时在设置中更改此选项。';
+
+  @override
+  String get onbConsentAllow => '允许分析';
+
+  @override
+  String get onbConsentDecline => '不，谢谢';
+
+  @override
+  String get settingsAnalytics => '共享使用分析';
+
+  @override
+  String get settingsAnalyticsSubtitle => '仅限匿名事件——绝不包含您的快照内容。';
+
+  @override
+  String get settingsExportData => '导出我的数据';
+
+  @override
+  String get exportError => '无法导出您的数据，请重试。';
+
+  @override
+  String get settingsDeleteAccount => '删除账户';
+
+  @override
+  String get deleteTitle => '删除账户';
+
+  @override
+  String get deleteWarning => '此操作将永久删除您的账户及所有快照和项目，且无法撤销。';
+
+  @override
+  String get deleteConfirmWord => 'DELETE';
+
+  @override
+  String get deleteConfirmHint => '输入 DELETE 以确认';
+
+  @override
+  String get deleteButton => '删除我的账户';
+
+  @override
+  String get deleteError => '无法删除您的账户，请重试。';
 }

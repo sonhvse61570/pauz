@@ -313,4 +313,52 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get statsAiSummaryTitle => 'Tóm tắt hôm nay';
+
+  @override
+  String get onbConsentTitle => 'Giúp cải thiện Pauz';
+
+  @override
+  String get onbConsentBody =>
+      'Chia sẻ số liệu sử dụng ẩn danh để chúng tôi cải thiện Pauz. Chúng tôi không bao giờ thu thập nội dung snapshot của bạn. Bạn có thể đổi lựa chọn này bất cứ lúc nào trong Cài đặt.';
+
+  @override
+  String get onbConsentAllow => 'Cho phép phân tích';
+
+  @override
+  String get onbConsentDecline => 'Không, cảm ơn';
+
+  @override
+  String get settingsAnalytics => 'Chia sẻ dữ liệu sử dụng';
+
+  @override
+  String get settingsAnalyticsSubtitle =>
+      'Chỉ sự kiện ẩn danh — không bao giờ là nội dung snapshot.';
+
+  @override
+  String get settingsExportData => 'Xuất dữ liệu của tôi';
+
+  @override
+  String get exportError => 'Không thể xuất dữ liệu. Vui lòng thử lại.';
+
+  @override
+  String get settingsDeleteAccount => 'Xoá tài khoản';
+
+  @override
+  String get deleteTitle => 'Xoá tài khoản';
+
+  @override
+  String get deleteWarning =>
+      'Thao tác này xoá vĩnh viễn tài khoản cùng toàn bộ snapshot và project của bạn. Không thể hoàn tác.';
+
+  @override
+  String get deleteConfirmWord => 'DELETE';
+
+  @override
+  String get deleteConfirmHint => 'Nhập DELETE để xác nhận';
+
+  @override
+  String get deleteButton => 'Xoá tài khoản của tôi';
+
+  @override
+  String get deleteError => 'Không thể xoá tài khoản. Vui lòng thử lại.';
 }

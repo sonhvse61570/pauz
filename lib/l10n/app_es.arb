@@ -95,5 +95,20 @@
   "onbSkip": "Omitir",
   "settingsLanguage": "Idioma",
   "languageTitle": "Idioma",
-  "statsAiSummaryTitle": "Resumen de hoy"
+  "statsAiSummaryTitle": "Resumen de hoy",
+  "onbConsentTitle": "Ayuda a mejorar Pauz",
+  "onbConsentBody": "Comparte estadísticas de uso anónimas para que podamos mejorar Pauz. Nunca recopilamos el contenido de tus capturas. Puedes cambiar esto en cualquier momento en Ajustes.",
+  "onbConsentAllow": "Permitir analíticas",
+  "onbConsentDecline": "No, gracias",
+  "settingsAnalytics": "Compartir analíticas de uso",
+  "settingsAnalyticsSubtitle": "Solo eventos anónimos — nunca el contenido de tus capturas.",
+  "settingsExportData": "Exportar mis datos",
+  "exportError": "No se pudieron exportar tus datos. Inténtalo de nuevo.",
+  "settingsDeleteAccount": "Eliminar cuenta",
+  "deleteTitle": "Eliminar cuenta",
+  "deleteWarning": "Esto elimina permanentemente tu cuenta, todas tus capturas y proyectos. Esta acción no se puede deshacer.",
+  "deleteConfirmWord": "DELETE",
+  "deleteConfirmHint": "Escribe DELETE para confirmar",
+  "deleteButton": "Eliminar mi cuenta",
+  "deleteError": "No se pudo eliminar tu cuenta. Inténtalo de nuevo."
 }

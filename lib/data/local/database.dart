@@ -149,6 +149,23 @@ class AppDatabase extends _$AppDatabase {
         const ProjectsCompanion(isSynced: Value(true)),
       );
 
+  Future<List<Snapshot>> getAllSnapshots() {
+    return (select(
+      snapshots,
+    )..orderBy([(t) => OrderingTerm.desc(t.createdAt)])).get();
+  }
+
+  Future<List<Project>> getAllProjects() {
+    return (select(projects)..orderBy([(t) => OrderingTerm.asc(t.name)])).get();
+  }
+
+  /// Removes every locally-stored row. Used after server-side account deletion.
+  Future<void> wipe() => transaction(() async {
+    await delete(snapshots).go();
+    await delete(syncQueue).go();
+    await delete(projects).go();
+  });
+
   /// Nulls [projectId] on its snapshots (bump updatedAt, mark unsynced) and
   /// returns the affected snapshot ids so the caller can enqueue their sync.
   Future<List<String>> clearSnapshotsProject(String projectId, int now) async {

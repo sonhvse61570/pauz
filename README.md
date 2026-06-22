@@ -14,24 +14,27 @@
 
 ## Tech Stack
 - **Framework**: Flutter
-- **Backend & Auth**: Supabase (Postgres + RLS + Auth) + Google OAuth (Apple Sign In deferred)
+- **Backend & Auth**: Supabase (Postgres + RLS + Auth + Edge Functions) + Google & Apple Sign In
 - **State Management**: Riverpod
 - **Local Database**: Drift (SQLite) + Hive (for settings/cache)
 - **Routing**: `go_router`
 - **Sync**: local-first with watermark-based background sync (last-write-wins)
-- **Multilingual**: `intl` (en, vi)
+- **AI**: Claude (Anthropic) daily summary via a Supabase Edge Function (key server-side only)
+- **Analytics & Monitoring**: PostHog (opt-in consent) + Sentry, both no-op until keys configured
+- **Multilingual**: `intl` (en, vi, zh, ja, es, he — incl. RTL)
 - **Environments**: 3 flavors (dev, qc, prod)
 
 ## Current Status
 
-Latest release: **[v1.1.0](https://github.com/sonhvse61570/pauz/releases/tag/v1.1.0)**.
+Latest release: **[v1.4.0](https://github.com/sonhvse61570/pauz/releases/tag/v1.4.0)**.
 
 - **Phase 1 — Offline Core Loop** ✅ Create / View / Confirm snapshots, timeline, stats, local-first Drift storage, flavors, i18n, tests.
 - **Phase 2 — Cloud, Auth & Sync** ✅ Supabase backend (profiles/projects/snapshots + RLS), anonymous-first identity, Google sign-in, device→account re-stamp, push/pull sync.
-- **Phase 3 — Reminders, Stats, Links & Widget** ✅ Interrupt reminders (Settings toggle, daily cap), Stats v2 (Today/Week/All + tag chart), snapshot links (capture + open), iOS lock-screen/home widget.
-  - **Projects** (local table + CRUD + cross-device sync) is deferred to a later release.
+- **Phase 3 — Reminders, Stats, Links, Projects & Widget** ✅ Interrupt reminders (Settings toggle, daily cap), Stats v2 (Today/Week/All + tag chart), snapshot links (capture + open), Projects (local table + CRUD + cross-device sync), iOS lock-screen/home widget.
+- **Phase 4 — AI, Analytics, Onboarding & i18n** ✅ Claude AI daily summary (Edge Function), PostHog + Sentry wiring, 3-slide onboarding, all 6 languages incl. RTL, icons/splash, polish.
+- **Phase 5 — Compliance & Launch** ✅ In-app account deletion (Apple-required; `delete-account` Edge Function + type-to-confirm), GDPR data export (JSON via share sheet), opt-in analytics consent gate, privacy policy.
 
-See design specs + plans in [docs/superpowers](docs/superpowers).
+See design specs + plans in [docs/superpowers](docs/superpowers). Full feature & setup docs live in the [project Wiki](https://github.com/sonhvse61570/pauz/wiki).
 
 ## Getting Started
 
