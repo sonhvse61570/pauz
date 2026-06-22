@@ -348,6 +348,15 @@ class AppLocalizationsKo extends AppLocalizations {
   String get settingsAnalyticsSubtitle => '익명 이벤트만 수집해요 — 스냅샷 내용은 절대 아니에요.';
 
   @override
+  String get settingsSectionPreferences => '환경설정';
+
+  @override
+  String get settingsSectionData => '데이터';
+
+  @override
+  String get settingsSectionAccount => '계정';
+
+  @override
   String get settingsExportData => '내 데이터 내보내기';
 
   @override
