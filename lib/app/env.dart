@@ -59,6 +59,19 @@ class Env {
       ),
       sentryDsn = const String.fromEnvironment('SENTRY_DSN_PROD');
 
+  /// Test-only: lets unit tests vary individual fields. Not used at runtime.
+  const Env.test({
+    this.flavor = Flavor.dev,
+    this.appName = 'Pauz Test',
+    this.bannerColor = const Color(0xFFB7472A),
+    this.supabaseUrl = '',
+    this.supabaseAnonKey = '',
+    this.appGroupId = 'group.app.pauz.test',
+    this.posthogApiKey = '',
+    this.posthogHost = 'https://us.i.posthog.com',
+    this.sentryDsn = '',
+  });
+
   final Flavor flavor;
   final String appName;
   final Color bannerColor;

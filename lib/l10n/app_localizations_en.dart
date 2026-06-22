@@ -313,4 +313,52 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get statsAiSummaryTitle => 'Today’s summary';
+
+  @override
+  String get onbConsentTitle => 'Help improve Pauz';
+
+  @override
+  String get onbConsentBody =>
+      'Share anonymous usage stats so we can make Pauz better. We never collect the contents of your snapshots. You can change this anytime in Settings.';
+
+  @override
+  String get onbConsentAllow => 'Allow analytics';
+
+  @override
+  String get onbConsentDecline => 'No thanks';
+
+  @override
+  String get settingsAnalytics => 'Share usage analytics';
+
+  @override
+  String get settingsAnalyticsSubtitle =>
+      'Anonymous events only — never your snapshot content.';
+
+  @override
+  String get settingsExportData => 'Export my data';
+
+  @override
+  String get exportError => 'Could not export your data. Please try again.';
+
+  @override
+  String get settingsDeleteAccount => 'Delete account';
+
+  @override
+  String get deleteTitle => 'Delete account';
+
+  @override
+  String get deleteWarning =>
+      'This permanently deletes your account and all your snapshots and projects. This cannot be undone.';
+
+  @override
+  String get deleteConfirmWord => 'DELETE';
+
+  @override
+  String get deleteConfirmHint => 'Type DELETE to confirm';
+
+  @override
+  String get deleteButton => 'Delete my account';
+
+  @override
+  String get deleteError => 'Could not delete your account. Please try again.';
 }

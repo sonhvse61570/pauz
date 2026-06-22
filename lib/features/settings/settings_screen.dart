@@ -45,6 +45,33 @@ class SettingsScreen extends ConsumerWidget {
             onTap: () => context.push('/language'),
           ),
           const Divider(height: 0),
+          SwitchListTile(
+            key: const Key('settings_analytics'),
+            secondary: const Icon(Icons.insights_outlined),
+            title: Text(t.settingsAnalytics),
+            subtitle: Text(t.settingsAnalyticsSubtitle),
+            value: ref.watch(analyticsConsentProvider),
+            onChanged: (v) =>
+                ref.read(analyticsConsentProvider.notifier).set(v),
+          ),
+          const Divider(height: 0),
+          ListTile(
+            key: const Key('settings_export'),
+            leading: const Icon(Icons.download_outlined),
+            title: Text(t.settingsExportData),
+            onTap: () async {
+              try {
+                await ref.read(exportServiceProvider).exportToShareSheet();
+              } catch (_) {
+                if (context.mounted) {
+                  ScaffoldMessenger.of(
+                    context,
+                  ).showSnackBar(SnackBar(content: Text(t.exportError)));
+                }
+              }
+            },
+          ),
+          const Divider(height: 0),
           if (user == null)
             ListTile(
               leading: const Icon(Icons.cloud_off_outlined),
@@ -68,6 +95,19 @@ class SettingsScreen extends ConsumerWidget {
               leading: const Icon(Icons.logout),
               title: Text(t.settingsSignOut),
               onTap: () => ref.read(supabaseAuthProvider).signOut(),
+            ),
+            const Divider(height: 0),
+            ListTile(
+              key: const Key('settings_delete_account'),
+              leading: Icon(
+                Icons.delete_forever_outlined,
+                color: Theme.of(context).colorScheme.error,
+              ),
+              title: Text(
+                t.settingsDeleteAccount,
+                style: TextStyle(color: Theme.of(context).colorScheme.error),
+              ),
+              onTap: () => context.push('/settings/delete'),
             ),
           ],
         ],

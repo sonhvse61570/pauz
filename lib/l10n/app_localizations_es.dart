@@ -313,4 +313,54 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get statsAiSummaryTitle => 'Resumen de hoy';
+
+  @override
+  String get onbConsentTitle => 'Ayuda a mejorar Pauz';
+
+  @override
+  String get onbConsentBody =>
+      'Comparte estadísticas de uso anónimas para que podamos mejorar Pauz. Nunca recopilamos el contenido de tus capturas. Puedes cambiar esto en cualquier momento en Ajustes.';
+
+  @override
+  String get onbConsentAllow => 'Permitir analíticas';
+
+  @override
+  String get onbConsentDecline => 'No, gracias';
+
+  @override
+  String get settingsAnalytics => 'Compartir analíticas de uso';
+
+  @override
+  String get settingsAnalyticsSubtitle =>
+      'Solo eventos anónimos — nunca el contenido de tus capturas.';
+
+  @override
+  String get settingsExportData => 'Exportar mis datos';
+
+  @override
+  String get exportError =>
+      'No se pudieron exportar tus datos. Inténtalo de nuevo.';
+
+  @override
+  String get settingsDeleteAccount => 'Eliminar cuenta';
+
+  @override
+  String get deleteTitle => 'Eliminar cuenta';
+
+  @override
+  String get deleteWarning =>
+      'Esto elimina permanentemente tu cuenta, todas tus capturas y proyectos. Esta acción no se puede deshacer.';
+
+  @override
+  String get deleteConfirmWord => 'DELETE';
+
+  @override
+  String get deleteConfirmHint => 'Escribe DELETE para confirmar';
+
+  @override
+  String get deleteButton => 'Eliminar mi cuenta';
+
+  @override
+  String get deleteError =>
+      'No se pudo eliminar tu cuenta. Inténtalo de nuevo.';
 }

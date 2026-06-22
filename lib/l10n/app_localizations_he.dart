@@ -309,4 +309,52 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get statsAiSummaryTitle => 'סיכום היום';
+
+  @override
+  String get onbConsentTitle => 'עזור לשפר את Pauz';
+
+  @override
+  String get onbConsentBody =>
+      'שתף נתוני שימוש אנונימיים כדי שנוכל לשפר את Pauz. אנחנו אף פעם לא אוספים את תוכן תמונות המצב שלך. תוכל לשנות זאת בכל עת בהגדרות.';
+
+  @override
+  String get onbConsentAllow => 'אפשר ניתוח';
+
+  @override
+  String get onbConsentDecline => 'לא תודה';
+
+  @override
+  String get settingsAnalytics => 'שתף נתוני שימוש';
+
+  @override
+  String get settingsAnalyticsSubtitle =>
+      'אירועים אנונימיים בלבד — לעולם לא תוכן תמונות המצב שלך.';
+
+  @override
+  String get settingsExportData => 'ייצא את הנתונים שלי';
+
+  @override
+  String get exportError => 'לא ניתן לייצא את הנתונים שלך. אנא נסה שוב.';
+
+  @override
+  String get settingsDeleteAccount => 'מחק חשבון';
+
+  @override
+  String get deleteTitle => 'מחק חשבון';
+
+  @override
+  String get deleteWarning =>
+      'פעולה זו מוחקת לצמיתות את חשבונך ואת כל תמונות המצב והפרויקטים שלך. לא ניתן לבטל פעולה זו.';
+
+  @override
+  String get deleteConfirmWord => 'DELETE';
+
+  @override
+  String get deleteConfirmHint => 'הקלד DELETE לאישור';
+
+  @override
+  String get deleteButton => 'מחק את החשבון שלי';
+
+  @override
+  String get deleteError => 'לא ניתן למחוק את חשבונך. אנא נסה שוב.';
 }

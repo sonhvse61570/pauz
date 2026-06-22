@@ -305,4 +305,51 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get statsAiSummaryTitle => '今日のまとめ';
+
+  @override
+  String get onbConsentTitle => 'Pauzの改善にご協力ください';
+
+  @override
+  String get onbConsentBody =>
+      '匿名の利用状況データを共有することで、Pauzをより良くできます。スナップショットの内容を収集することはありません。設定からいつでも変更できます。';
+
+  @override
+  String get onbConsentAllow => '分析を許可する';
+
+  @override
+  String get onbConsentDecline => '結構です';
+
+  @override
+  String get settingsAnalytics => '利用状況の共有';
+
+  @override
+  String get settingsAnalyticsSubtitle => '匿名のイベントのみ — スナップショットの内容は含まれません。';
+
+  @override
+  String get settingsExportData => 'データをエクスポート';
+
+  @override
+  String get exportError => 'データをエクスポートできませんでした。もう一度お試しください。';
+
+  @override
+  String get settingsDeleteAccount => 'アカウントを削除';
+
+  @override
+  String get deleteTitle => 'アカウントを削除';
+
+  @override
+  String get deleteWarning =>
+      'アカウントとすべてのスナップショット・プロジェクトが完全に削除されます。この操作は元に戻せません。';
+
+  @override
+  String get deleteConfirmWord => 'DELETE';
+
+  @override
+  String get deleteConfirmHint => '確認するには DELETE と入力してください';
+
+  @override
+  String get deleteButton => 'アカウントを削除する';
+
+  @override
+  String get deleteError => 'アカウントを削除できませんでした。もう一度お試しください。';
 }
