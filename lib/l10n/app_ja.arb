@@ -1,6 +1,8 @@
 {
   "@@locale": "ja",
   "appTitle": "Pauz",
+  "homeGreetingMorning": "おはようございます",
+  "homeGreetingAfternoon": "こんにちは",
   "homeGreetingEvening": "こんばんは",
   "homeFocusToday": "今日の集中",
   "homeInterrupted": "中断",

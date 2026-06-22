@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../app/theme.dart';
 import '../../l10n/app_localizations.dart';
@@ -26,6 +27,14 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
   @override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context);
+
+    // OAuth completes out-of-process (browser → deep link), so sign-in success
+    // arrives asynchronously via the auth stream rather than from the button's
+    // future. Pop back to where this screen was opened from once a user lands.
+    ref.listen(authStateProvider, (prev, next) {
+      if (next.value != null && context.canPop()) context.pop();
+    });
+
     return Scaffold(
       body: SafeArea(
         child: Padding(

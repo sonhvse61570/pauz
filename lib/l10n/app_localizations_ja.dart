@@ -12,6 +12,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get appTitle => 'Pauz';
 
   @override
+  String get homeGreetingMorning => 'おはようございます';
+
+  @override
+  String get homeGreetingAfternoon => 'こんにちは';
+
+  @override
   String get homeGreetingEvening => 'こんばんは';
 
   @override

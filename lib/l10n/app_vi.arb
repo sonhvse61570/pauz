@@ -1,6 +1,8 @@
 {
   "@@locale": "vi",
   "appTitle": "Pauz",
+  "homeGreetingMorning": "Chào buổi sáng",
+  "homeGreetingAfternoon": "Chào buổi chiều",
   "homeGreetingEvening": "Chào buổi tối",
   "homeFocusToday": "Tập trung hôm nay",
   "homeInterrupted": "Bị ngắt",

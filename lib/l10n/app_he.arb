@@ -1,6 +1,8 @@
 {
   "@@locale": "he",
   "appTitle": "Pauz",
+  "homeGreetingMorning": "בוקר טוב",
+  "homeGreetingAfternoon": "צהריים טובים",
   "homeGreetingEvening": "ערב טוב",
   "homeFocusToday": "מיקוד היום",
   "homeInterrupted": "הופרעת",
