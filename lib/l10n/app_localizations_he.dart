@@ -12,6 +12,12 @@ class AppLocalizationsHe extends AppLocalizations {
   String get appTitle => 'Pauz';
 
   @override
+  String get homeGreetingMorning => 'בוקר טוב';
+
+  @override
+  String get homeGreetingAfternoon => 'צהריים טובים';
+
+  @override
   String get homeGreetingEvening => 'ערב טוב';
 
   @override

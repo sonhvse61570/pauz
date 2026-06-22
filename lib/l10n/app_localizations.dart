@@ -112,6 +112,18 @@ abstract class AppLocalizations {
   /// **'Pauz'**
   String get appTitle;
 
+  /// No description provided for @homeGreetingMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'Good morning'**
+  String get homeGreetingMorning;
+
+  /// No description provided for @homeGreetingAfternoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Good afternoon'**
+  String get homeGreetingAfternoon;
+
   /// No description provided for @homeGreetingEvening.
   ///
   /// In en, this message translates to:

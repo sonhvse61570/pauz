@@ -1,6 +1,8 @@
 {
   "@@locale": "zh",
   "appTitle": "Pauz",
+  "homeGreetingMorning": "早上好",
+  "homeGreetingAfternoon": "下午好",
   "homeGreetingEvening": "晚上好",
   "homeFocusToday": "今日专注",
   "homeInterrupted": "被打断",

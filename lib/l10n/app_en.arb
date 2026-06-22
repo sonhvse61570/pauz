@@ -1,6 +1,8 @@
 {
   "@@locale": "en",
   "appTitle": "Pauz",
+  "homeGreetingMorning": "Good morning",
+  "homeGreetingAfternoon": "Good afternoon",
   "homeGreetingEvening": "Good evening",
   "homeFocusToday": "Focus today",
   "homeInterrupted": "Interrupted",
