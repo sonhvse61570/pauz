@@ -1,6 +1,5 @@
-Pauz — pause the chaos, resume with clarity.
-• Snapshot your work context in seconds when you're interrupted
-• Resume right where you left off — your next step at a glance
-• Home-screen widget for one-tap pause & resume
-• Private, and synced across your devices
+A calmer, clearer Pauz.
+• Refreshed home, capture, confirm and resume screens
+• Cleaner typography and refined dark & light themes
+• The same fast pause-and-resume flow, now more focused
 Thanks for using Pauz!
