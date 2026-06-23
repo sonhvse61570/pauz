@@ -69,12 +69,25 @@ See design specs + plans in [docs/superpowers](docs/superpowers). Full feature &
 ## Quality & Releases
 
 - **CI** (`.github/workflows/ci.yml`) runs `dart format`, `flutter analyze`, `flutter test`, and a debug **Android build** on every PR and push to `main`/`develop` — the Android build catches gradle/AGP/desugaring breaks before release.
-- **Releases** (`.github/workflows/release.yml`) are tag-driven: pushing a `vX.Y.Z` tag builds the production Android APK + AAB and publishes a GitHub Release with an auto-generated changelog.
+- **Releases** (`.github/workflows/release.yml`) are tag-driven: pushing a `vX.Y.Z` tag builds the production Android APK + AAB, uploads the AAB to the Google Play **internal** track (when signing + Play are configured), and publishes a GitHub Release with an auto-generated changelog.
 
 ```bash
 # cut a release from main (after the release PR is merged)
 git tag vX.Y.Z && git push origin vX.Y.Z
 ```
+
+### Distribution (Fastlane)
+
+| Channel | Workflow | Fastlane | Status |
+|---------|----------|----------|--------|
+| Firebase App Distribution (QC) | `distribute.yml` (manual) | `android distribute_qc` | ✅ live |
+| Google Play internal | `release.yml` (tag `v*`) | `android play_internal` | 🟡 needs one-time Play Console setup |
+| Google Play production (draft) | `promote.yml` (manual) | `android promote_production` | 🟡 after internal |
+| iOS TestFlight / App Store | `ios-release.yml` (manual) | `ios beta` / `ios release` | 🟡 scaffolded, gated on Apple account |
+
+Runbooks: [android/fastlane/README.md](android/fastlane/README.md) · [ios/fastlane/README.md](ios/fastlane/README.md).
+Local secret files (keystores, service accounts, `.env`) can be backed up to one
+base64 blob with [scripts/secrets.sh](scripts/secrets.sh) (`encode` / `decode`).
 
 ## Contributing
 

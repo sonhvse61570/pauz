@@ -1,0 +1,2 @@
+# Plugins loaded for the Android platform.
+gem "fastlane-plugin-firebase_app_distribution"

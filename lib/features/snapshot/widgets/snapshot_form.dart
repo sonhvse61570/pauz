@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../../app/text_styles.dart';
 import '../../../data/local/converters.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../providers/providers.dart';
+import '../../../shared/widgets/primary_cta.dart';
 
 class SnapshotDraft {
   const SnapshotDraft({
@@ -197,10 +199,10 @@ class _SnapshotFormState extends ConsumerState<SnapshotForm> {
           ),
         ),
         const SizedBox(height: 16),
-        FilledButton(
+        PrimaryCta(
           key: const Key('save_snapshot'),
+          label: widget.saveLabel ?? t.createSave,
           onPressed: _canSave ? _save : null,
-          child: Text(widget.saveLabel ?? t.createSave),
         ),
       ],
     );
@@ -213,9 +215,6 @@ class _Label extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.only(bottom: 8),
-    child: Text(
-      text,
-      style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w500),
-    ),
+    child: Text(text, style: AppText.fieldLabel),
   );
 }

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../app/theme.dart';
+import '../../app/tokens.dart';
 import '../../l10n/app_localizations.dart';
 import '../../providers/providers.dart';
 
@@ -42,6 +43,21 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
           child: Column(
             children: [
               const Spacer(),
+              Container(
+                width: 64,
+                height: 64,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: AppColors.primary,
+                  borderRadius: BorderRadius.circular(17),
+                  boxShadow: context.tokens.ctaShadow,
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: const [_Bar(), SizedBox(width: 6), _Bar()],
+                ),
+              ),
+              const SizedBox(height: 18),
               Text(
                 'Pauz',
                 style: TextStyle(
@@ -80,4 +96,17 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
       ),
     );
   }
+}
+
+class _Bar extends StatelessWidget {
+  const _Bar();
+  @override
+  Widget build(BuildContext context) => Container(
+    width: 8,
+    height: 28,
+    decoration: BoxDecoration(
+      color: Colors.white,
+      borderRadius: BorderRadius.circular(3),
+    ),
+  );
 }

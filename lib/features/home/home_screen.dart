@@ -3,10 +3,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
+import '../../app/text_styles.dart';
 import '../../app/theme.dart';
+import '../../app/tokens.dart';
 import '../../l10n/app_localizations.dart';
 import '../../providers/providers.dart';
 import '../../shared/extensions/datetime_ext.dart';
+import '../../shared/widgets/primary_cta.dart';
+import '../../shared/widgets/section_header.dart';
 import '../../shared/widgets/snapshot_card.dart';
 import '../../shared/widgets/stat_card.dart';
 import '../stats/today_stats.dart';
@@ -18,6 +22,8 @@ class HomeScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final t = AppLocalizations.of(context);
+    final tok = context.tokens;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     final recent = ref.watch(recentSnapshotsProvider);
     final now = DateTime.now();
     final name =
@@ -30,21 +36,60 @@ class HomeScreen extends ConsumerWidget {
       evening: t.homeGreetingEvening,
       name: name,
     );
+    final initial = (name == null || name.trim().isEmpty)
+        ? '?'
+        : name.trim().characters.first.toUpperCase();
+
     return Scaffold(
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 8),
           children: [
-            Text(
-              greeting,
-              style: const TextStyle(fontSize: 23, fontWeight: FontWeight.w700),
-            ),
-            Text(
-              DateFormat.MMMMEEEEd().format(now),
-              style: const TextStyle(
-                fontSize: 14,
-                color: AppColors.textSecondary,
-              ),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        greeting,
+                        style: AppText.greetingTitle.copyWith(
+                          color: isDark
+                              ? AppColors.textPrimaryDark
+                              : AppColors.textPrimaryLight,
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        DateFormat.MMMMEEEEd().format(now),
+                        style: TextStyle(
+                          fontSize: 14,
+                          color: tok.secondaryText,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                Container(
+                  width: 42,
+                  height: 42,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: isDark ? AppColors.cardDark : AppColors.cardLight,
+                    border: Border.all(width: 0.5, color: tok.cardBorder),
+                  ),
+                  child: Text(
+                    initial,
+                    style: TextStyle(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w600,
+                      color: tok.secondaryText,
+                    ),
+                  ),
+                ),
+              ],
             ),
             const SizedBox(height: 20),
             recent.maybeWhen(
@@ -68,19 +113,16 @@ class HomeScreen extends ConsumerWidget {
               orElse: () => const SizedBox(height: 92),
             ),
             const SizedBox(height: 18),
-            FilledButton.icon(
+            PrimaryCta(
+              label: t.homeSnapshotNow,
+              icon: Icons.pause,
               onPressed: () => context.push('/snapshot/create'),
-              icon: const Icon(Icons.pause),
-              label: Text(t.homeSnapshotNow),
             ),
             const SizedBox(height: 22),
-            Text(
-              t.homeRecent.toUpperCase(),
-              style: const TextStyle(
-                fontSize: 12.5,
-                fontWeight: FontWeight.w600,
-                color: AppColors.textSecondary,
-              ),
+            SectionHeader(
+              label: t.homeRecent,
+              actionLabel: t.homeSeeAll,
+              onAction: () => context.go('/timeline'),
             ),
             const SizedBox(height: 12),
             recent.when(

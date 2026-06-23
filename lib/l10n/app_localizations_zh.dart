@@ -345,6 +345,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsAnalyticsSubtitle => '仅限匿名事件——绝不包含您的快照内容。';
 
   @override
+  String get settingsSectionPreferences => '偏好设置';
+
+  @override
+  String get settingsSectionData => '数据';
+
+  @override
+  String get settingsSectionAccount => '账户';
+
+  @override
   String get settingsExportData => '导出我的数据';
 
   @override

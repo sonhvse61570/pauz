@@ -75,13 +75,30 @@ class _State extends ConsumerState<SnapshotCreateScreen> {
         actions: [
           Padding(
             padding: const EdgeInsetsDirectional.only(end: 16),
-            child: Chip(
-              avatar: const Icon(
-                Icons.timer_outlined,
-                size: 16,
-                color: AppColors.primary,
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+              decoration: BoxDecoration(
+                color: AppColors.primary.withValues(alpha: 0.10),
+                borderRadius: BorderRadius.circular(20),
               ),
-              label: Text('0:${_remaining.toString().padLeft(2, '0')}'),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Icon(
+                    Icons.timer_outlined,
+                    size: 16,
+                    color: AppColors.primary,
+                  ),
+                  const SizedBox(width: 6),
+                  Text(
+                    '0:${_remaining.toString().padLeft(2, '0')}',
+                    style: const TextStyle(
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.primary,
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
         ],

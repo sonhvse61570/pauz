@@ -356,6 +356,15 @@ class AppLocalizationsVi extends AppLocalizations {
       'Chỉ sự kiện ẩn danh — không bao giờ là nội dung snapshot.';
 
   @override
+  String get settingsSectionPreferences => 'Tuỳ chọn';
+
+  @override
+  String get settingsSectionData => 'Dữ liệu';
+
+  @override
+  String get settingsSectionAccount => 'Tài khoản';
+
+  @override
   String get settingsExportData => 'Xuất dữ liệu của tôi';
 
   @override

@@ -141,3 +141,22 @@ app.*.symbols
 # Env secrets — never commit (example.json is the committed template)
 /env/*.json
 !/env/example.json
+
+# Fastlane / Ruby
+!Gemfile.lock
+**/*-service-account.json
+
+# Fastlane run artifacts
+**/fastlane/report.xml
+**/fastlane/Preview.html
+**/fastlane/test_output/
+
+# Encoded secrets bundle (scripts/secrets.sh) — contains credentials
+secrets.bundle.b64
+
+# Build artifacts staged for store upload
+/dist/
+*.aab
+
+# Subagent-driven-development scratch (ledger, briefs, reports, diffs)
+.superpowers/

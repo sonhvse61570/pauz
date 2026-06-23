@@ -2,7 +2,7 @@ name: pauz
 description: "Pauz - Focus & Resume"
 publish_to: 'none'
 
-version: 1.8.0+10
+version: 1.10.0+12
 
 environment:
   sdk: ^3.12.2

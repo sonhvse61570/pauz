@@ -356,6 +356,15 @@ class AppLocalizationsEs extends AppLocalizations {
       'Solo eventos anónimos — nunca el contenido de tus capturas.';
 
   @override
+  String get settingsSectionPreferences => 'Preferencias';
+
+  @override
+  String get settingsSectionData => 'Datos';
+
+  @override
+  String get settingsSectionAccount => 'Cuenta';
+
+  @override
   String get settingsExportData => 'Exportar mis datos';
 
   @override
