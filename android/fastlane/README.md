@@ -80,6 +80,24 @@ The Play API cannot create or first-publish an app. Before the first `internal` 
 
 Until these are done, `internal` succeeds at build but fails at upload.
 
+## Release notes (changelogs)
+
+Per-locale release notes live in `metadata/android/<lang>/changelogs/`:
+
+- `<versionCode>.txt` — notes for that exact build (e.g. `11.txt`).
+- `default.txt` — fallback used for any versionCode without its own file. Because
+  CI sets `versionCode = github.run_number`, **`default.txt` is what most CI
+  releases upload** — keep it evergreen.
+
+`play_internal` and `promote_production` upload these (`skip_upload_changelogs: false`)
+while leaving the store listing text untouched (`skip_upload_metadata: true`).
+
+Locales: `en-US`, `vi`, `iw-IL` (Hebrew — Play's legacy code), `es-ES`, `ko-KR`,
+`ja-JP`, `zh-CN`. **Every locale here must also exist in the Play store listing**,
+otherwise `supply` errors on the missing language — add them under *Store presence
+→ Main store listing → Manage translations*, or delete the unused locale folder.
+Each file is capped at 500 characters.
+
 ## Firebase App Distribution setup
 
 - Firebase project: `pauz-app-2086`; app id `1:122309019551:android:a683e699d4cc7445435faa`.
