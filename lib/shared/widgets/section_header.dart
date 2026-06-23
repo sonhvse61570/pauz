@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import '../../app/text_styles.dart';
-import '../../app/theme.dart';
 import '../../app/tokens.dart';
 
 /// Uppercase section label with an optional trailing action link (e.g. "See all").
@@ -32,10 +31,10 @@ class SectionHeader extends StatelessWidget {
             onTap: onAction,
             child: Text(
               actionLabel!,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w500,
-                color: AppColors.primary,
+                color: context.tokens.nextAccent,
               ),
             ),
           ),
