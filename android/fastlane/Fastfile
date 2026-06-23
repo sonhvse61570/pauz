@@ -77,7 +77,13 @@ platform :android do
       track: "internal",
       track_promote_to: "production",
       version_code: ENV.fetch("VERSION_CODE").to_i,
-      release_status: "draft",
+      # For a promote, the promoted release's status is controlled by
+      # track_promote_release_status (NOT release_status, which only applies to
+      # an uploaded artifact). "draft" creates a non-rolled-out production
+      # release a human completes in Play Console; "completed" would attempt a
+      # full rollout and fail the API precondition check until production setup
+      # (countries, review) is done.
+      track_promote_release_status: "draft",
       metadata_path: METADATA_PATH,
       skip_upload_aab: true,
       skip_upload_apk: true,
