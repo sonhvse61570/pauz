@@ -150,3 +150,10 @@ app.*.symbols
 **/fastlane/report.xml
 **/fastlane/Preview.html
 **/fastlane/test_output/
+
+# Encoded secrets bundle (scripts/secrets.sh) — contains credentials
+secrets.bundle.b64
+
+# Build artifacts staged for store upload
+/dist/
+*.aab

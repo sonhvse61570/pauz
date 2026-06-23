@@ -12,3 +12,11 @@ GeneratedPluginRegistrant.java
 key.properties
 **/*.keystore
 **/*.jks
+
+# Local fastlane secrets — service-account JSONs and dotenv files.
+# Never commit these; only .env.example is tracked.
+fastlane/.env
+fastlane/.env.*
+!fastlane/.env.example
+fastlane/*-service-account.json
+fastlane/play-service-account.json
