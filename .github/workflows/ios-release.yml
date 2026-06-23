@@ -1,0 +1,129 @@
+name: iOS Release
+
+# Builds the prod IPA and uploads it to TestFlight (lane: ios beta) or App Store
+# Connect (lane: ios release) via Fastlane. Manual trigger only.
+#
+# This pipeline is GATED: until the Apple secrets below are set it SKIPS every
+# build step and finishes green, so it never blocks CI before an Apple Developer
+# account exists. Set these repo secrets to activate it:
+#   ASC_KEY_ID         App Store Connect API key id
+#   ASC_ISSUER_ID      App Store Connect API issuer id
+#   ASC_KEY_P8         the AuthKey_<id>.p8 contents, base64-encoded
+#   APPLE_TEAM_ID      10-char Apple Developer team id (for signing)
+#   (reuses SUPABASE_URL_PROD / SUPABASE_KEY_PROD already configured)
+
+on:
+  workflow_dispatch:
+    inputs:
+      lane:
+        description: 'Fastlane lane'
+        required: true
+        default: 'beta'
+        type: choice
+        options: [beta, release]
+      notes:
+        description: 'TestFlight changelog / release notes'
+        required: false
+        default: 'Internal test build'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  ios:
+    name: Build & upload (iOS)
+    runs-on: macos-15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Detect Apple credentials
+        id: gate
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          if [ -n "$ASC_KEY_ID" ] && [ -n "$ASC_ISSUER_ID" ] && [ -n "$ASC_KEY_P8" ] && [ -n "$APPLE_TEAM_ID" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::iOS upload skipped — set ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8 and APPLE_TEAM_ID to enable it."
+          fi
+
+      - name: Set up Flutter
+        if: steps.gate.outputs.ready == 'true'
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.44.2
+          channel: stable
+          cache: true
+
+      - name: Set up Ruby
+        if: steps.gate.outputs.ready == 'true'
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+          bundler-cache: true
+
+      - name: Install dependencies
+        if: steps.gate.outputs.ready == 'true'
+        run: flutter pub get
+
+      - name: Write App Store Connect API key
+        if: steps.gate.outputs.ready == 'true'
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          # xcodebuild auto-discovers the key here for automatic provisioning.
+          mkdir -p "$HOME/.appstoreconnect/private_keys"
+          echo "$ASC_KEY_P8" | base64 --decode > "$HOME/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID}.p8"
+          # Fastlane reads the same file via ASC_KEY_FILEPATH for the upload.
+          cp "$HOME/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID}.p8" "${{ runner.temp }}/AuthKey.p8"
+
+      - name: Resolve version
+        id: version
+        if: steps.gate.outputs.ready == 'true'
+        run: |
+          VERSION=$(grep '^version:' pubspec.yaml | sed -E 's/^version:[[:space:]]*([^+]+).*/\1/' | tr -d '[:space:]')
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "iOS version $VERSION (build ${{ github.run_number }})"
+
+      - name: Write ExportOptions.plist
+        if: steps.gate.outputs.ready == 'true'
+        env:
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          cat > "${{ runner.temp }}/ExportOptions.plist" <<EOF
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>method</key><string>app-store</string>
+            <key>signingStyle</key><string>automatic</string>
+            <key>teamID</key><string>${APPLE_TEAM_ID}</string>
+            <key>destination</key><string>export</string>
+          </dict>
+          </plist>
+          EOF
+
+      - name: Build & upload
+        if: steps.gate.outputs.ready == 'true'
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+          BUILD_NUMBER: ${{ github.run_number }}
+          RELEASE_NOTES: ${{ github.event.inputs.notes }}
+          EXPORT_OPTIONS_PLIST: ${{ runner.temp }}/ExportOptions.plist
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_FILEPATH: ${{ runner.temp }}/AuthKey.p8
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          SUPABASE_URL_PROD: ${{ secrets.SUPABASE_URL_PROD }}
+          SUPABASE_KEY_PROD: ${{ secrets.SUPABASE_KEY_PROD }}
+        run: bundle exec fastlane ios ${{ github.event.inputs.lane }}

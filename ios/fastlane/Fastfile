@@ -1,15 +1,71 @@
 default_platform(:ios)
 
-NOT_WIRED = "iOS pipeline not wired yet — see docs/superpowers/specs/2026-06-22-fastlane-cicd-design.md"
+# Repo root, resolved from ios/fastlane/ → ../../
+REPO_ROOT = File.expand_path("../..", __dir__)
+# iOS flavors are not wired (single Runner scheme), so build the prod entrypoint.
+TARGET = "lib/main_prod.dart"
+
+# Loads the App Store Connect API key (p8) for keychain-less auth — used for the
+# TestFlight/App Store upload. Signing during the build is automatic: xcodebuild
+# resolves the cert + provisioning profile from Apple using the same key, which
+# CI places at ~/.appstoreconnect/private_keys/AuthKey_<id>.p8.
+def app_store_api_key
+  app_store_connect_api_key(
+    key_id: ENV.fetch("ASC_KEY_ID"),
+    issuer_id: ENV.fetch("ASC_ISSUER_ID"),
+    key_filepath: ENV.fetch("ASC_KEY_FILEPATH"),
+    in_house: false
+  )
+end
+
+# Builds the signed App Store IPA with Flutter from the repo root so Dart
+# compiles against pubspec.yaml. Signing style + team come from the
+# ExportOptions plist that CI writes (automatic signing, app-store method).
+def build_prod_ipa
+  args = [
+    "flutter", "build", "ipa", "--release",
+    "-t", TARGET,
+    "--build-name=#{ENV.fetch('VERSION')}",
+    "--build-number=#{ENV.fetch('BUILD_NUMBER')}",
+    "--export-options-plist=#{ENV.fetch('EXPORT_OPTIONS_PLIST')}",
+    "--dart-define", "SUPABASE_URL_PROD=#{ENV.fetch('SUPABASE_URL_PROD', '')}",
+    "--dart-define", "SUPABASE_KEY_PROD=#{ENV.fetch('SUPABASE_KEY_PROD', '')}",
+  ]
+  Dir.chdir(REPO_ROOT) { sh(*args) }
+end
+
+# Flutter names the IPA after the app; pick the freshest one rather than guess.
+def built_ipa
+  Dir[File.join(REPO_ROOT, "build/ios/ipa/*.ipa")].max_by { |f| File.mtime(f) } ||
+    UI.user_error!("No .ipa found under build/ios/ipa/ — did the build succeed?")
+end
 
 platform :ios do
-  desc "Placeholder: build and upload to TestFlight (not implemented)"
+  desc "Build the prod IPA and upload it to TestFlight"
   lane :beta do
-    UI.user_error!(NOT_WIRED)
+    key = app_store_api_key
+    build_prod_ipa
+    upload_to_testflight(
+      api_key: key,
+      ipa: built_ipa,
+      skip_waiting_for_build_processing: true,
+      changelog: ENV.fetch("RELEASE_NOTES", "Internal test build")
+    )
   end
 
-  desc "Placeholder: build and submit to the App Store (not implemented)"
+  desc "Build the prod IPA and upload it to App Store Connect (no auto-submit)"
   lane :release do
-    UI.user_error!(NOT_WIRED)
+    key = app_store_api_key
+    build_prod_ipa
+    upload_to_app_store(
+      api_key: key,
+      ipa: built_ipa,
+      submit_for_review: false,
+      automatic_release: false,
+      precheck_include_in_app_purchases: false,
+      force: true,
+      skip_metadata: true,
+      skip_screenshots: true
+    )
   end
 end
