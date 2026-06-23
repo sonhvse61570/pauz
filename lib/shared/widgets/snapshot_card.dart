@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import '../../app/text_styles.dart';
 import '../../app/theme.dart';
+import '../../app/tokens.dart';
 import '../../data/local/database.dart';
 import '../../l10n/app_localizations.dart';
 
@@ -17,13 +19,20 @@ class SnapshotCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
+    final tok = context.tokens;
     final textPrimary = isDark
         ? AppColors.textPrimaryDark
         : AppColors.textPrimaryLight;
-    return Card(
+    return Container(
+      margin: const EdgeInsets.only(bottom: 10),
+      decoration: BoxDecoration(
+        color: isDark ? AppColors.cardDark : AppColors.cardLight,
+        borderRadius: BorderRadius.circular(13),
+        border: Border.all(width: 0.5, color: tok.cardBorder),
+      ),
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(kCardRadius),
+        borderRadius: BorderRadius.circular(13),
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
           child: Column(
@@ -36,20 +45,13 @@ class SnapshotCard extends StatelessWidget {
                       snapshot.task,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontSize: 15,
-                        fontWeight: FontWeight.w600,
-                        color: textPrimary,
-                      ),
+                      style: AppText.cardTitle.copyWith(color: textPrimary),
                     ),
                   ),
                   if (trailing != null)
                     Text(
                       trailing!,
-                      style: const TextStyle(
-                        fontSize: 12,
-                        color: AppColors.textSecondary,
-                      ),
+                      style: TextStyle(fontSize: 12, color: tok.secondaryText),
                     ),
                 ],
               ),
@@ -59,10 +61,10 @@ class SnapshotCard extends StatelessWidget {
                   children: [
                     Text(
                       AppLocalizations.of(context).cardNextPrefix,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w600,
-                        color: AppColors.primary,
+                        color: tok.nextAccent,
                       ),
                     ),
                     Expanded(
@@ -70,9 +72,9 @@ class SnapshotCard extends StatelessWidget {
                         snapshot.nextStep!,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 13,
-                          color: AppColors.textSecondary,
+                          color: tok.secondaryText,
                         ),
                       ),
                     ),
