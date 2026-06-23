@@ -26,4 +26,30 @@ void main() {
     await tester.tap(find.byType(PrimaryCta));
     expect(tapped, isTrue);
   });
+
+  testWidgets('PrimaryCta no-icon path renders label with no Icon widget', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: darkTheme,
+        home: Scaffold(
+          body: PrimaryCta(label: 'Save', onPressed: () {}),
+        ),
+      ),
+    );
+    expect(find.text('Save'), findsOneWidget);
+    expect(find.byType(Icon), findsNothing);
+  });
+
+  testWidgets('PrimaryCta disabled path has null onPressed', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: darkTheme,
+        home: const Scaffold(body: PrimaryCta(label: 'Save', onPressed: null)),
+      ),
+    );
+    final btn = tester.widget<FilledButton>(find.byType(FilledButton));
+    expect(btn.onPressed, isNull);
+  });
 }
