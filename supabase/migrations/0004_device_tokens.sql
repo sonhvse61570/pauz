@@ -12,6 +12,7 @@ create index if not exists idx_device_tokens_user on device_tokens(user_id);
 alter table device_tokens enable row level security;
 
 -- A user may only see and manage their own device tokens.
+drop policy if exists "own device tokens" on device_tokens;
 create policy "own device tokens" on device_tokens
   for all using (auth.uid() = user_id) with check (auth.uid() = user_id);
 
