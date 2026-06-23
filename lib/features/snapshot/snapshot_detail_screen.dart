@@ -2,12 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../app/text_styles.dart';
 import '../../app/theme.dart';
+import '../../app/tokens.dart';
 import '../../data/local/converters.dart';
 import '../../l10n/app_localizations.dart';
 import '../../providers/providers.dart';
 import '../../services/analytics.dart';
 import '../../shared/extensions/datetime_ext.dart';
+import '../../shared/widgets/tint_box.dart';
 
 class SnapshotDetailScreen extends ConsumerWidget {
   const SnapshotDetailScreen({super.key, required this.id});
@@ -33,16 +36,7 @@ class SnapshotDetailScreen extends ConsumerWidget {
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Expanded(
-                      child: Text(
-                        s.task,
-                        style: const TextStyle(
-                          fontSize: 28,
-                          fontWeight: FontWeight.w700,
-                          height: 1.2,
-                        ),
-                      ),
-                    ),
+                    Expanded(child: Text(s.task, style: AppText.taskHero)),
                     if (s.status == 'active')
                       IconButton(
                         key: const Key('edit_snapshot'),
@@ -55,17 +49,17 @@ class SnapshotDetailScreen extends ConsumerWidget {
                 const SizedBox(height: 12),
                 Row(
                   children: [
-                    const Icon(
+                    Icon(
                       Icons.timer_outlined,
                       size: 14,
-                      color: AppColors.textSecondary,
+                      color: context.tokens.secondaryText,
                     ),
                     const SizedBox(width: 6),
                     Text(
                       t.resumePausedAgo(
                         relativeTime(t, s.createdAt, nowMillis: now),
                       ),
-                      style: const TextStyle(color: AppColors.textSecondary),
+                      style: TextStyle(color: context.tokens.secondaryText),
                     ),
                   ],
                 ),
@@ -73,33 +67,26 @@ class SnapshotDetailScreen extends ConsumerWidget {
                   const SizedBox(height: 30),
                   Text(
                     t.resumeWhereLeftOff.toUpperCase(),
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w600,
-                      color: AppColors.textSecondary,
+                      color: context.tokens.secondaryText,
                     ),
                   ),
                   const SizedBox(height: 8),
                   Text(
                     s.progress!,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 15,
                       height: 1.55,
-                      color: AppColors.textSecondary,
+                      color: context.tokens.secondaryText,
                     ),
                   ),
                 ],
                 if ((s.nextStep ?? '').isNotEmpty) ...[
                   const SizedBox(height: 24),
-                  Container(
-                    padding: const EdgeInsets.all(18),
-                    decoration: BoxDecoration(
-                      color: AppColors.success.withValues(alpha: 0.10),
-                      borderRadius: BorderRadius.circular(kCardRadius),
-                      border: Border.all(
-                        color: AppColors.success.withValues(alpha: 0.35),
-                      ),
-                    ),
+                  TintBox(
+                    variant: TintVariant.success,
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -108,18 +95,12 @@ class SnapshotDetailScreen extends ConsumerWidget {
                           style: const TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.w700,
+                            letterSpacing: 0.6,
                             color: AppColors.success,
                           ),
                         ),
                         const SizedBox(height: 10),
-                        Text(
-                          s.nextStep!,
-                          style: const TextStyle(
-                            fontSize: 20,
-                            fontWeight: FontWeight.w600,
-                            height: 1.4,
-                          ),
-                        ),
+                        Text(s.nextStep!, style: AppText.nextStepHero),
                       ],
                     ),
                   ),
