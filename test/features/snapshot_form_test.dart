@@ -7,6 +7,7 @@ import 'package:pauz/features/snapshot/widgets/snapshot_form.dart';
 import 'package:pauz/l10n/app_localizations.dart';
 import 'package:pauz/providers/providers.dart';
 import 'package:pauz/services/link_preview_service.dart';
+import 'package:pauz/shared/widgets/primary_cta.dart';
 
 Widget _host(Widget child, {LinkPreviewService? preview}) => ProviderScope(
   overrides: [
@@ -33,7 +34,7 @@ void main() {
     await tester.pump();
 
     final saveButton = find.byKey(const Key('save_snapshot'));
-    expect(tester.widget<FilledButton>(saveButton).onPressed, isNull);
+    expect(tester.widget<PrimaryCta>(saveButton).onPressed, isNull);
 
     // Scroll back up to type in the task field
     await tester.drag(find.byType(ListView).first, const Offset(0, 500));
@@ -49,7 +50,7 @@ void main() {
     await tester.drag(find.byType(ListView).first, const Offset(0, -500));
     await tester.pump();
 
-    expect(tester.widget<FilledButton>(saveButton).onPressed, isNotNull);
+    expect(tester.widget<PrimaryCta>(saveButton).onPressed, isNotNull);
 
     await tester.tap(saveButton);
     await tester.pump();

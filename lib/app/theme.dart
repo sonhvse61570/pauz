@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'tokens.dart';
 
 const double kCardRadius = 12.0;
 const double kButtonRadius = 8.0;
@@ -69,6 +70,9 @@ ThemeData _base(Brightness brightness) {
         );
       }),
     ),
+    extensions: <ThemeExtension<dynamic>>[
+      isDark ? AppTokens.dark : AppTokens.light,
+    ],
   );
 }
 

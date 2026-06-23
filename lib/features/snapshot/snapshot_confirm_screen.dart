@@ -3,8 +3,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../app/theme.dart';
+import '../../app/tokens.dart';
 import '../../l10n/app_localizations.dart';
 import '../../providers/providers.dart';
+import '../../shared/widgets/primary_cta.dart';
+import '../../shared/widgets/tint_box.dart';
 
 class SnapshotConfirmScreen extends ConsumerWidget {
   const SnapshotConfirmScreen({super.key, required this.id});
@@ -70,41 +73,36 @@ class SnapshotConfirmScreen extends ConsumerWidget {
                       ),
                 orElse: () => const SizedBox(),
               ),
-              Container(
-                margin: const EdgeInsets.only(top: 14),
-                padding: const EdgeInsets.all(14),
-                decoration: BoxDecoration(
-                  color: AppColors.primary.withValues(alpha: 0.10),
-                  borderRadius: BorderRadius.circular(kCardRadius),
-                  border: Border.all(
-                    color: AppColors.primary.withValues(alpha: 0.25),
-                  ),
-                ),
-                child: Row(
-                  children: [
-                    const Icon(
-                      Icons.lock_outline,
-                      size: 20,
-                      color: AppColors.primary,
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: Text(
-                        t.confirmWidgetHint,
-                        style: const TextStyle(
-                          fontSize: 12.5,
-                          color: AppColors.textSecondary,
-                          height: 1.45,
+              Padding(
+                padding: const EdgeInsets.only(top: 14),
+                child: TintBox(
+                  padding: const EdgeInsets.all(14),
+                  child: Row(
+                    children: [
+                      const Icon(
+                        Icons.lock_outline,
+                        size: 20,
+                        color: AppColors.primary,
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Text(
+                          t.confirmWidgetHint,
+                          style: TextStyle(
+                            fontSize: 12.5,
+                            color: context.tokens.secondaryText,
+                            height: 1.45,
+                          ),
                         ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
               const Spacer(),
-              FilledButton(
+              PrimaryCta(
+                label: t.confirmDone,
                 onPressed: () => context.go('/'),
-                child: Text(t.confirmDone),
               ),
             ],
           ),

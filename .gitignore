@@ -157,3 +157,6 @@ secrets.bundle.b64
 # Build artifacts staged for store upload
 /dist/
 *.aab
+
+# Subagent-driven-development scratch (ledger, briefs, reports, diffs)
+.superpowers/
